@@ -29,7 +29,7 @@ const pickVariant=id=>{const s=st(id),n=Q[id].v.length;return n>1?(s.lv+1)%n:0};
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const color=t=>`var(--${t.id})`;
 const app=document.getElementById("app");
-const LET=["א","ב","ג","ד"];
+const LET=["א","ב","ג","ד","ה"];
 const strength=t=>Math.round(100*t.qids.filter(id=>S.q[id]&&S.q[id].n&&S.q[id].c>0).length/t.qids.length);
 const COURSE=window.COURSE_ID||"mgmt",COURSE_NAME=window.COURSE_NAME||"";
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
