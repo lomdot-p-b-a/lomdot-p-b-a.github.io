@@ -60,3 +60,7 @@
 - schedule.json "focus": {hubKey:{sec,t}} -> weekly bar links lomda to #topic-t and summary to #sum-sec (engine scrolls to the h3 starting "sec."). Used for phys ch2 across weeks 3-8.
 - #abs view: SUM may contain <div id="abs">…</div> (title + abstract only). Hash #abs shows only that block; weekly bar uses focus {abs:true} (intro lesson 5: singles, ritalin). Full summary keeps everything.
 - Myers vol B on Lamda: pdfViewerGlance/7187 (PDF page = book page - 360). Vol A: 7202 (PDF = book + 15).
+
+## Review agent (Nov 30 2026)
+- On-demand module review: see _engine/REVIEW_GUIDE.md. First run: m20 (dev ch6): expanded dense text, experiment stories (xp helper in helpers.js = visible .ex box with custom label), new exam-level H (31 questions).
+- worker.js now optionally logs helper questions to KV (binding QLOG, read with /log?token=LOG_TOKEN). Needs to be deployed in Cloudflare by Shlomi.

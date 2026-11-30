@@ -12,3 +12,4 @@ document.head.insertAdjacentHTML("beforeend",'<style>.yn svg{width:16px;height:1
 
 
 const LEC=`<span class="lec">${ic("doc")}מהשיעור (מצגת)</span>`;
+const xp=(t,h)=>`<div class="ex"><span class="lbl">${t}</span><p>${h}</p></div>`;

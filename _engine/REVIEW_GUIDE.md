@@ -1,0 +1,45 @@
+# Module review ("סוכן בדיקה") — runs only when Shlomi asks for it
+
+Trigger examples: "תבדוק את לומדת X", "תריץ בדיקה על פרק 6". Never scheduled.
+Fix directly (Shlomi approved direct fixes, Nov 30 2026), then report a short list of what changed.
+Text only: never touch design files (design/, mod-base.css, app.js look). A content helper in helpers.js is OK.
+
+## Before
+1. Read SUMMARY_GUIDE.md (source rule: only the assigned reading pages; mark everyday illustrations as illustrations).
+2. Get the source text (Drive: "מקור - ..." txt for the module) and check every expansion against it.
+3. If the helper question log is enabled (see "Helper questions" below), read the questions for this module key.
+
+## Checks (Shlomi's three first)
+1. **Unclear or over-dense wording** → expand. A sentence that packs 3+ facts, a list of findings separated by commas,
+   or a parenthesis that hides the actual example ("(גרייס מסובבת ומשתמשת במקל)") → split and write it out.
+2. **Definitions shortened until they hurt understanding** → expand: definition + "במילים פשוטות" + book example (+ everyday example).
+   For two related concepts (assimilation/accommodation, organization/adaptation) add "ההבדל מ..." in one line.
+3. **Experiment figures without a story** → before every figure of a study, a visible block
+   `${xp("הניסוי: <name>", ...)}` with: who / participants, what they did (① ② ③), what happened, what it teaches.
+   Caption says "הניסוי של X (תרשים N)" and how to read it (which side is which).
+   Use xp (visible .ex box), NOT def(): def boxes become click-to-open concept cards.
+   Charts that are not experiments (bell curve, outcome graphs) get a one-paragraph "איך לקרוא את התרשים".
+4. Terms used before they are defined (e.g. "קדם־אופרציונלי") → explain in place.
+5. Tables / ideas without an example → add one.
+6. Jumps between ideas with no transition → add the question that connects them ("אז למה...?").
+7. Text that says the chapter covers things outside the reading pages → say what is in the reading and what is not.
+8. Quiz rule: every question must be answerable from the module text, using the module's exact terms.
+9. Tiles with only a short line (3-element tiles) for a central idea → give the 5-element form (plain explanation + example).
+
+## Round-2 questions (mN_H.js) — exam level
+- Exam style multiple choice, 4 options, one correct. Scenarios, interpreting a study result, distinguishing
+  close concepts (same age different concept, swapped pairs), "what follows / what does NOT follow".
+- Distractors must be real module concepts that look right. No "all of the above" / letter references (options are shuffled).
+- Answer length <= 1.1 x longest distractor (check with a script). 2 phrasings per question where possible.
+- If the course has sample exam questions in Drive, match their style. (Dev psych: none found Nov 2026;
+  "שיעור חזרה למבחן.docx" shows the lecturer's emphasis: equilibrium/disequilibrium, habituation vs dishabituation
+  logic in violation-of-expectation, object concept, critical vs sensitive periods.)
+
+## Helper questions (optional, free)
+worker.js logs each student question (module key + text, no IP, 120 days) when a KV namespace is bound as QLOG.
+Read with GET <worker-url>/log?token=<LOG_TOKEN>&src=<module key>.
+Group questions by concept; a concept asked about repeatedly = the module text there is not clear → expand it.
+
+## After
+Rebuild the module (build.py), open every block at width 400 (no errors, no horizontal scroll), screenshot the
+experiment blocks, commit, push, and send Shlomi a short list of changes per topic.
