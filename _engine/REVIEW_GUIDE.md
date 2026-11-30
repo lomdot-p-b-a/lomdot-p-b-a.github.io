@@ -31,13 +31,19 @@ Text only: never touch design files (design/, mod-base.css, app.js look). A cont
   close concepts (same age different concept, swapped pairs), "what follows / what does NOT follow".
 - Distractors must be real module concepts that look right. No "all of the above" / letter references (options are shuffled).
 - Answer length <= 1.1 x longest distractor (check with a script). 2 phrasings per question where possible.
-- If the course has sample exam questions in Drive, match their style. (Dev psych: none found Nov 2026;
+- Dev psych exam format (lecturer's "דגשים למבחן", in Drive: סיכום שיעורים נעמה והילי): 30 questions, 5 options each,
+  knowledge questions (definition / study finding) + application questions (case description). Study questions give
+  researcher name + topic and ask for the main finding (no sample size/year). So round 2 for dev = 5 options (a + 4 w),
+  with two options close enough that the student must decide between them.
+- Every explanation (e) ends with: 📖 לחזרה: בספר עמ׳ <pages> · בלומדה: נושא <n · title>. Pages from the [עמ׳ N] markers in the source txt.
+- If the course has sample exam questions in Drive, match their style. (Dev psych: no question bank found Nov 2026;
   "שיעור חזרה למבחן.docx" shows the lecturer's emphasis: equilibrium/disequilibrium, habituation vs dishabituation
   logic in violation-of-expectation, object concept, critical vs sensitive periods.)
 
 ## Helper questions (optional, free)
 worker.js logs each student question (module key + text, no IP, 120 days) when a KV namespace is bound as QLOG.
-Read with GET <worker-url>/log?token=<LOG_TOKEN>&src=<module key>.
+Live since Nov 30 2026 on worker red-mode-c752 (KV lomdot-qlog). Read with GET https://red-mode-c752.shlomib054.workers.dev/log?token=<LOG_TOKEN>&src=<module key> (ask Shlomi for the token).
+NOTE: the deployed worker is newer than _engine/worker.js (it also has the SRC reading-text KV and /stash). Never overwrite it from the repo file; edit in the Cloudflare editor.
 Group questions by concept; a concept asked about repeatedly = the module text there is not clear → expand it.
 
 ## After
