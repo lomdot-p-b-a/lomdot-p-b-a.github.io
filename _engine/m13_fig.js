@@ -3,7 +3,7 @@ const FIG={
   <circle cx="200" cy="112" r="90" class="f-soft"/>
   ${[[150,150],[200,160],[250,150],[175,120],[225,120],[200,90]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="24" class="${i==5?"f-c":"f-surf"}"/><circle cx="${x}" cy="${y}" r="16" fill="none" class="s-line"/>`).join("")}
   <path d="M200 76l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" class="f-inv"/></svg>`,
- phases:()=>{const P=[["A1","קו בסיס","שבועיים",false],["B1","פרסים מוחשיים","5 שבועות",true],["A2","הפסקה","יומיים",false],["B2","פרסים חברתיים","שבועות 9 עד 16",true]];
+ phases:()=>{const P=[["A1","קו בסיס","שבועיים",false],["B1","פרסים מוחשיים","5 שבועות",true],["A2","הפסקה","יומיים",false],["B2","פרסים חברתיים","8 שבועות",true]];
   return `<svg viewBox="0 0 400 168" role="img" aria-label="ארבעת שלבי הניסוי">${arrowDef("ph")}
   <line x1="390" y1="96" x2="12" y2="96" class="s-line" marker-end="url(#ph)"/>
   ${P.map(([c,h,d,on],i)=>{const x=342-i*94;return `<rect x="${x-44}" y="18" width="88" height="62" rx="12" class="${on?"f-c":"f-soft"}"/><text x="${x}" y="44" text-anchor="middle" font-size="17" font-weight="800" class="${on?"f-inv":"f-ink"}">${c}</text><text x="${x}" y="66" text-anchor="middle" font-size="10.5" class="${on?"f-inv":"f-mut"}">${d}</text><text x="${x}" y="120" text-anchor="middle" font-size="11" font-weight="700" class="f-ink">${h}</text>`}).join("")}</svg>`},
