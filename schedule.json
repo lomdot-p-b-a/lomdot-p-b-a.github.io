@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-18",
+ "updated": "2026-12-02",
  "note": "cancellations: status=בוטל; postponed: status=נדחה + newDate (YYYY-MM-DD)",
  "lessons": [
   {
@@ -793,9 +793,9 @@
    "mods": [
     "lomda-mgmt-ch7"
    ],
-   "status": "",
+   "status": "בוטל",
    "newDate": "",
-   "note": "תאריך משוער - הסילבוס לא נותן תאריכים",
+   "note": "חופשת חנוכה - הודעת המזכירות 2/12",
    "est": true
   },
   {
