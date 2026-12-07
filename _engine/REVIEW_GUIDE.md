@@ -40,6 +40,24 @@ Text only: never touch design files (design/, mod-base.css, app.js look). A cont
   "שיעור חזרה למבחן.docx" shows the lecturer's emphasis: equilibrium/disequilibrium, habituation vs dishabituation
   logic in violation-of-expectation, object concept, critical vs sensitive periods.)
 
+### Round-2 audit (do this on EVERY update, not only when adding questions) — added Dec 2026
+Shlomi: round 2 must be clearly harder than round 1 ("too obvious" questions are the main complaint).
+The end-of-module exam: round 1 = base Q only; round 2+ = H first, then Q. So H is what makes round 2 harder.
+1. Audit EVERY existing H question, not just new ones. Mark as too easy if any of these hold:
+   - the answer can be picked without the material (only sensible option; distractors absurd/joke/obviously false);
+   - the answer echoes words from the stem, or the stem names the concept the answer defines;
+   - answer clearly longer/more detailed/more hedged than distractors;
+   - it is pure recall of a definition that round 1 (Q) already asks the same way;
+   - two options are defensible by the book (then it's broken, not easy — fix).
+2. Fix by rewriting (same id, keep t): turn recall into application (new scenario not copied from the module text),
+   swap absurd distractors for close module concepts (the classic confusable pair), or test a moderator/condition/
+   exception ("when does X NOT hold", "what finding would contradict"). Delete true duplicates of other H/Q items.
+3. Target 12–15 hard H questions per module, covering every topic; add new ones until reached.
+4. Keep format rules above (options count per course, length ≤1.1×, no HTML in q/a/w/e, 📖 page ref at end of e,
+   explanations say why the answer is right AND why the closest distractor is wrong).
+5. Tools: /home/claude/work/hfix.py (fix(m, substring, q=,a=,w=,wrep=,e=,erep=,pg=)) for edits;
+   hq.py mN pages.json new.py for appending. Log the result in UPDATE_LOG.md (column "סבב 2").
+
 ## Helper questions (optional, free)
 worker.js logs each student question (module key + text, no IP, 120 days) when a KV namespace is bound as QLOG.
 Live since Nov 30 2026 on worker red-mode-c752 (KV lomdot-qlog). Read with GET https://red-mode-c752.shlomib054.workers.dev/log?token=<LOG_TOKEN>&src=<module key> (ask Shlomi for the token).
