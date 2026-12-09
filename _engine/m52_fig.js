@@ -11,7 +11,7 @@ const FIG={
   <text x="200" y="240" text-anchor="middle" font-size="12" font-weight="700" class="f-ink">תהליך החלטת הקנייה</text>
   ${st.map(([a,b],i)=>{const x=322-i*78;return `<rect x="${x}" y="248" width="72" height="44" rx="10" class="f-surf s-line"/><text x="${x+36}" y="266" text-anchor="middle" font-size="10.5" font-weight="700" class="f-ink">${a}</text><text x="${x+36}" y="281" text-anchor="middle" font-size="10" class="f-ink">${b}</text>`}).join("")}
   <line x1="200" y1="294" x2="200" y2="308" class="s-c" stroke-width="2" marker-end="url(#sr)"/>
-  <rect x="10" y="310" width="380" height="38" rx="19" class="f-c"/><text x="200" y="326" text-anchor="middle" font-size="12.5" font-weight="700" class="f-inv">החלטות קנייה</text><text x="200" y="341" text-anchor="middle" font-size="10.5" class="f-inv">מוצר · מותג · סוכן · כמות · שיטת תשלום</text>
+  <rect x="10" y="310" width="380" height="38" rx="19" class="f-c"/><text x="200" y="326" text-anchor="middle" font-size="12.5" font-weight="700" class="f-inv">החלטות קנייה</text><text x="200" y="341" text-anchor="middle" font-size="9.5" class="f-inv">מוצר · מותג · סוכן · כמות · הערכת הקנייה · שיטת תשלום</text>
  </svg>`},
  cover52:()=>`<svg viewBox="0 0 400 228" role="img" aria-label="עגלת קניות וצרכן">
   <circle cx="200" cy="114" r="96" class="f-soft"/>
