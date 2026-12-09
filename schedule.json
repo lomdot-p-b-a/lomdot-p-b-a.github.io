@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-09",
  "note": "cancellations: status=בוטל; postponed: status=נדחה + newDate (YYYY-MM-DD)",
  "lessons": [
   {
@@ -423,9 +423,9 @@
     "lomda-intro-sp8",
     "lomda-intro-tokens"
    ],
-   "status": "",
+   "status": "בוטל",
    "newDate": "",
-   "note": "",
+   "note": "הודעת המזכירות 9/12",
    "focus": {
     "lomda-intro-tokens": {
      "sec": 4,
