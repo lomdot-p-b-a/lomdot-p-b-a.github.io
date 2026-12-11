@@ -10,7 +10,7 @@ const FIG={
   <text x="390" y="20" text-anchor="start" font-size="12" font-weight="800" class="f-ink">גל ארוך, משרעת נמוכה</text>
   <path d="M20 60 q40 -26 80 0 t80 0 t80 0 t80 0" class="s-c" stroke-width="3"/>
   <path d="M20 60 h340" class="s-line" stroke-dasharray="4 4"/>
-  <path d="M60 30 h80" class="s-line"/><text x="100" y="26" text-anchor="middle" font-size="10" class="f-mut">אורך גל</text>
+  <path d="M60 26 v8 M60 30 h160 M220 26 v8" class="s-line"/><text x="140" y="24" text-anchor="middle" font-size="10" class="f-mut">אורך גל</text>
   <text x="390" y="106" text-anchor="start" font-size="12" font-weight="800" class="f-ink">גל קצר, משרעת גבוהה</text>
   <path d="M20 150 q15 -40 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" class="s-c" stroke-width="3"/>
   <path d="M20 150 h340" class="s-line" stroke-dasharray="4 4"/>
