@@ -58,6 +58,22 @@ The end-of-module exam: round 1 = base Q only; round 2+ = H first, then Q. So H 
 5. Tools: /home/claude/work/hfix.py (fix(m, substring, q=,a=,w=,wrep=,e=,erep=,pg=)) for edits;
    hq.py mN pages.json new.py for appending. Log the result in UPDATE_LOG.md (column "סבב 2").
 
+### Sample exams → round-2 questions (Shlomi, Dec 11 2026) — do this on EVERY module update
+Before writing round-2 questions, look in Drive for sample exams / sample questions of THAT course. For every sample
+question that touches the module's topic: build 1–2 NEW round-2 questions at the same difficulty and style (same kind
+of stem, same trap, same number of options) — on the module's material, not copies of the sample. Mention in the
+report which sample questions you used.
+Drive inventory (checked Dec 11 2026; search again by title: מבחן / לדוגמא / לדוגמה / חזרה / דגשים):
+- mgmt (מבוא לניהול והתנהגות ארגונית): folder "מבחנים ושאלות לדוגמא" (id 1E8Lvj10B8vXrW39eF2kSYC-OjXtMUfVC):
+  1cJDXZb-Z8X_F7lc2YUa57q5zeiNyxsu8 (שאלות לדוגמא למבחן תשפא), 15YCBRS4nmvqo8PaQ42LOpUj6s64uW5uK (ארגונית 2),
+  1StJjxQL_tbN41SYX2PSZbz3Ftee7_wel (ממבחנים בהתנהגות ארגונית), and 105pmCnOt0JAaDE3fm47ox7xY3aEpNiqR (pdf).
+- dev: no question bank; lecturer's emphasis: "שיעור חזרה למבחן.docx" (1kYw3MYTrfx7ouqBTLhYcVfR9X8dr-TSO) + the
+  "דגשים למבחן" in סיכום שיעורים נעמה והילי. Format: 30 q, 5 options, knowledge + application, researcher+topic → finding.
+- social, intro, phys, mkt: none found yet — if none, keep the exam-style rules above; ask Shlomi if he has some.
+  (The "מבחנים משנים קודמות" folder is micro-economics, not a site course.)
+Also: expand the module text wherever a concept is not clear enough to answer an exam-level question (Shlomi:
+"איפה שצריך להרחיב לצורך הסבר יותר טוב").
+
 ## Helper questions (optional, free)
 worker.js logs each student question (module key + text, no IP, 120 days) when a KV namespace is bound as QLOG.
 Live since Nov 30 2026 on worker red-mode-c752 (KV lomdot-qlog). Read with GET https://red-mode-c752.shlomib054.workers.dev/log?token=<LOG_TOKEN>&src=<module key> (ask Shlomi for the token).
