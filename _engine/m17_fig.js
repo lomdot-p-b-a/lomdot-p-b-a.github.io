@@ -21,13 +21,22 @@ const FIG={
   <text x="200" y="125" text-anchor="middle" font-size="12" font-weight="800" class="f-inv">הילד</text>
   ${R.map(([h,d,r],i)=>`<text x="200" y="${120-r*1.15+15}" text-anchor="middle" font-size="10.5" font-weight="700" class="f-ink">${i<3?h:""}</text>`).join("")}
   <text x="200" y="234" text-anchor="middle" font-size="10.5" class="f-mut">ומערכת הכרונו: ממד הזמן, הסביבה משתנה כל הזמן</text></svg>`},
+ anger17:()=>`<svg viewBox="0 0 400 220" role="img" aria-label="אחוז הילדים שהראו ירידה במצוקה: 10 אחוז בכעס לא פתור ו־42 אחוז בכעס פתור">
+  ${[0,10,20,30,40,50].map(v=>`<line x1="70" y1="${180-v*2.8}" x2="350" y2="${180-v*2.8}" class="s-line" ${v?'stroke-dasharray="2 4"':''}/><text x="50" y="${184-v*2.8}" text-anchor="middle" font-size="10" class="f-mut">⁦${v}%⁩</text>`).join("")}
+  <rect x="230" y="${180-42*2.8}" width="80" height="${42*2.8}" rx="6" class="f-c"/>
+  <rect x="110" y="${180-10*2.8}" width="80" height="${10*2.8}" rx="6" class="f-soft" stroke="var(--c)" stroke-width="1.5"/>
+  <text x="270" y="${172-42*2.8}" text-anchor="middle" font-size="13" font-weight="800" class="f-ink">⁦42%⁩</text>
+  <text x="150" y="${172-10*2.8}" text-anchor="middle" font-size="13" font-weight="800" class="f-ink">⁦10%⁩</text>
+  <text x="270" y="198" text-anchor="middle" font-size="11.5" font-weight="700" class="f-ink">כעס פתור</text>
+  <text x="150" y="198" text-anchor="middle" font-size="11.5" font-weight="700" class="f-ink">כעס לא פתור</text>
+  <text x="210" y="216" text-anchor="middle" font-size="10" class="f-mut">אחוז הילדים שהראו ירידה במצוקה בסכסוך הנוסף</text></svg>`,
  corr:()=>`<svg viewBox="0 0 400 130" role="img" aria-label="סולם מקדם המתאם">
   <rect x="30" y="40" width="340" height="16" rx="8" class="f-soft"/>
   <rect x="198" y="34" width="4" height="28" class="f-ink"/>
   <text x="370" y="80" text-anchor="middle" font-size="12" font-weight="800" class="f-c">⁦+1.00⁩</text><text x="200" y="80" text-anchor="middle" font-size="12" font-weight="800" class="f-ink">0</text><text x="30" y="80" text-anchor="middle" font-size="12" font-weight="800" class="f-c">⁦−1.00⁩</text>
   <text x="340" y="100" text-anchor="middle" font-size="10.5" class="f-mut">קשר חיובי חזק</text><text x="200" y="100" text-anchor="middle" font-size="10.5" class="f-mut">אין קשר</text><text x="60" y="100" text-anchor="middle" font-size="10.5" class="f-mut">קשר שלילי חזק</text>
   <text x="200" y="22" text-anchor="middle" font-size="11" class="f-mut">גודל המספר = עוצמה · הסימן = כיוון</text></svg>`,
- seq:()=>{const rows=[["עוקבה 1 (1985)",["ו","ז","ח"]],["עוקבה 2 (1986)",["ז","ח","ט"]],["עוקבה 3 (1987)",["ח","ט","י"]]];
+ seq:()=>{const rows=[["נולדו ב־1987",["ו","ז","ח"]],["נולדו ב־1986",["ז","ח","ט"]],["נולדו ב־1985",["ח","ט","י"]]];
   return `<svg viewBox="0 0 400 170" role="img" aria-label="מערך משלב: שלוש עוקבות במעקב של שלוש שנים">
   ${["1998","1999","2000"].map((y,i)=>`<text x="${250-i*80}" y="20" text-anchor="middle" font-size="11" font-weight="700" class="f-mut">${y}</text>`).join("")}
   ${rows.map(([n,c],j)=>`<text x="390" y="${52+j*42}" text-anchor="start" font-size="10.5" font-weight="700" class="f-ink">${n}</text>${c.map((g,i)=>`<rect x="${226-i*80}" y="${34+j*42}" width="48" height="28" rx="8" class="${g=="ח"?"f-c":"f-soft"}"/><text x="${250-i*80}" y="${53+j*42}" text-anchor="middle" font-size="12" font-weight="800" class="${g=="ח"?"f-inv":"f-ink"}">כיתה ${g}</text>`).join("")}`).join("")}
