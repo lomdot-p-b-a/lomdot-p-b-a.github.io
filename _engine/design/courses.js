@@ -58,6 +58,7 @@ const COURSES=[
   {title:"פרק 5 - שיטות וגישות במחקר",sub:"עמ' \u2066185–226\u2069",href:"phys/ch5.html",key:"lomda-phys-ch5",total:46,ord:5,when:"שבוע 12"}
  ]},
  {id:"mkt",name:"מבוא לניהול השיווק",tag:"מנהל עסקים",items:[
+  {cat:"s",title:"שיעור 1 - מהו שיווק: מושגי יסוד וגישות",sub:"מצגת · צורך, רצון וביקוש, שוק וענף, פילוסופיות שיווק",href:"mkt/lec1.html",key:"lomda-mkt-lec1",total:24,ord:1,when:"מצגת שיעור 1 · מבוא"},
   {cat:"s",title:"שיעור 2 - ניתוח הסביבה העסקית",sub:"מצגת · PESTEL, פורטר, מבנה ענפי, 5C וחזון",href:"mkt/lec2.html",key:"lomda-mkt-lec2",total:26,ord:2,when:"מצגת שיעור 2 · ניתוח סביבות"},
   {title:"פרק 1 - הגדרת השיווק על פי המציאות החדשה",sub:"עמ' \u206623–41\u2069",href:"mkt/ch1.html",key:"lomda-mkt-ch1",total:18,ord:1,when:"שיעור 25.10 · מבוא ומושגי יסוד"},
   {title:"ניתוח הסביבה והתכנון האסטרטגי",sub:"פרק 2 עמ' \u206647–55\u2069 · פרק 3 עמ' \u206678–85\u2069 · פרק 7 עמ' \u2066170–176\u2069",href:"mkt/env.html",key:"lomda-mkt-env",total:16,ord:2,when:"שיעור 1.11 · SWOT, PEST ותחרות"},
