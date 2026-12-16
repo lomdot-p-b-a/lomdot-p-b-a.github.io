@@ -1,0 +1,13 @@
+const sl=n=>`<span class="lec">${ic("doc")}במצגת: ${n}</span>`;
+const svgX=(vb,label,body)=>`<svg viewBox="${vb}" role="img" aria-label="${label}">${body}</svg>`;
+const tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${o.s||14}" font-weight="${o.w||700}" ${o.fill?`fill="${o.fill}"`:`class="${o.c||"f-ink"}"`}>${t}</text>`;
+const box=(x,y,w,h,t,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r||10}" class="${o.on?"f-c":"f-soft"}"/>${(Array.isArray(t)?t:[t]).map((l,i,a)=>tx(x+w/2,y+h/2+5-(a.length-1)*9+i*18,l,{s:o.s||14,c:o.on?"f-inv":"f-ink",w:i&&o.sub?400:700})).join("")}`;
+const arr=(d)=>`<path d="${d}" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#ah)"/>`;
+const defsA=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>`;
+const FIG={
+ cover79:()=>svgX("0 0 400 228","מראה",`<rect x="0" y="0" width="400" height="228" class="f-soft"/><ellipse cx="200" cy="114" rx="70" ry="92" class="f-c" opacity=".3"/><ellipse cx="200" cy="114" rx="56" ry="78" class="f-c"/>${tx(200,122,"עצמי",{s:24,c:"f-inv"})}`),
+ update79:()=>svgX("0 0 360 280","עדכון סכמות",`${defsA}${box(105,8,150,54,["מידע חדש"],{s:15})}${box(195,130,155,74,["הטמעה","מתאים לסכמה קיימת"],{on:1,s:15,sub:1})}${box(10,130,155,74,["התאמה","הסכמה משתנה"],{on:1,s:15,sub:1})}${arr("M210 64L262 126")}${arr("M150 64L98 126")}${tx(272,232,"״עוד כלב נובח״",{s:13,w:400})}${tx(88,232,"״יש גם כלבים שקטים״",{s:13,w:400})}${tx(180,270,"הבעיה: סכמה נוקשה שלא מתעדכנת",{s:13,c:"f-mut"})}`),
+ four79:()=>svgX("0 0 360 280","ארבעת מרכיבי סכמת העצמי",`${[["ידע על העצמי","מי אני?"],["הערכה עצמית","כמה אני שווה?"],["הצגה עצמית","איך אני נראה לאחרים?"],["שליטה עצמית","איך אני מוציא לפועל?"]].map(([h,d],i)=>box(i%2?10:185,10+Math.floor(i/2)*135,165,122,[h,d],{on:i==0,s:15,sub:1})).join("")}`),
+ two79:()=>svgX("0 0 360 230","התפיסה הדו־גורמית של רגש",`${defsA}${box(250,40,104,70,["עוררות","גופנית"],{s:15})}${box(128,40,104,70,["+ פרשנות"],{s:15})}${box(6,40,104,70,["= רגש"],{on:1,s:16})}${arr("M248 75H236")}${arr("M126 75H114")}${box(30,150,300,60,["דופק מהיר על גשר + אישה מושכת","← ״אני נמשך אליה״"],{s:13.5,sub:1})}`),
+ cmp79:()=>svgX("0 0 360 280","כיווני השוואה חברתית",`${defsA}${box(110,8,140,56,["כלפי מעלה","השראה / תסכול"],{s:13.5,sub:1})}${box(110,216,140,56,["כלפי מטה","הרגשה טובה"],{s:13.5,sub:1})}${box(250,112,105,56,["לדומים","דיוק"],{s:13.5,sub:1})}${box(5,112,105,56,["לעצמי","בעבר"],{s:13.5,sub:1})}<circle cx="180" cy="140" r="34" class="f-c"/>${tx(180,146,"אני",{s:15,c:"f-inv"})}${arr("M180 104V68")}${arr("M180 176V212")}${arr("M216 140H246")}${arr("M144 140H114")}`)
+};
