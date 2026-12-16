@@ -1,0 +1,13 @@
+const sl=n=>`<span class="lec">${ic("doc")}במצגת: ${n}</span>`;
+const svgX=(vb,label,body)=>`<svg viewBox="${vb}" role="img" aria-label="${label}">${body}</svg>`;
+const tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${o.s||14}" font-weight="${o.w||700}" ${o.fill?`fill="${o.fill}"`:`class="${o.c||"f-ink"}"`}>${t}</text>`;
+const box=(x,y,w,h,t,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r||10}" class="${o.on?"f-c":"f-soft"}"/>${(Array.isArray(t)?t:[t]).map((l,i,a)=>tx(x+w/2,y+h/2+5-(a.length-1)*9+i*18,l,{s:o.s||14,c:o.on?"f-inv":"f-ink",w:i&&o.sub?400:700})).join("")}`;
+const arr=(d)=>`<path d="${d}" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#ah)"/>`;
+const defsA=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>`;
+const FIG={
+ cover83:()=>svgX("0 0 400 228","זכוכית מגדלת",`<rect x="0" y="0" width="400" height="228" class="f-soft"/><circle cx="175" cy="100" r="62" style="fill:none;stroke:var(--c);stroke-width:12"/><path d="M220 145L290 205" style="stroke:var(--c);stroke-width:18;stroke-linecap:round"/>${tx(175,110,"?",{s:40})}`),
+ reg83:()=>svgX("0 0 360 250","רגרסיה לממוצע",`<line x1="20" y1="125" x2="345" y2="125" style="stroke:var(--line);stroke-width:2;stroke-dasharray:6 5"/>${tx(345,118,"ממוצע",{s:12,a:"start",c:"f-mut"})}${[[320,30],[270,110],[220,140],[170,60],[120,118],[70,205],[30,138]].map(([x,y],i,a)=>(i?`<line x1="${a[i-1][0]}" y1="${a[i-1][1]}" x2="${x}" y2="${y}" style="stroke:var(--ink);stroke-width:1.5"/>`:"")+`<circle cx="${x}" cy="${y}" r="7" class="${(i==0||i==3||i==5)?"f-c":"f-soft"}" style="stroke:var(--ink);stroke-width:1.2"/>`).join("")}${tx(320,20,"שיא ← שבח",{s:12.5})}${tx(270,136,"ירידה",{s:12,w:400})}${tx(70,228,"שפל ← נזיפה",{s:12.5})}${tx(12,165,"עלייה",{s:12,w:400,a:"end"})}`),
+ fae83:()=>svgX("0 0 360 250","טעות הייחוס הבסיסית",`${box(185,8,165,52,"כשאחר צועק",{on:1,s:15})}${box(10,8,165,52,"כשאני צועק",{on:1,s:15})}${box(185,72,165,74,["״הוא אדם","מגעיל ועצבני״"],{s:14})}${box(10,72,165,74,["״הייתי רעב","והוא היה איטי״"],{s:14})}${box(185,158,165,46,"ייחוס פנימי (לאדם)",{s:13})}${box(10,158,165,46,"ייחוס חיצוני (למצב)",{s:13})}${tx(180,236,"הדוגמה משקף 14",{s:12,c:"f-mut",w:400})}`),
+ sfp83:()=>svgX("0 0 360 300","נבואה המגשימה את עצמה",`${defsA}${box(110,10,140,54,["אמונה","התחלתית"],{on:1,s:14})}${box(220,123,135,54,"ציפיות",{s:14})}${box(110,236,140,54,"התנהגות",{s:14})}${box(5,123,135,54,"תוצאה",{s:14})}
+  ${arr("M252 50Q300 70 290 118")}${arr("M290 182Q300 230 254 260")}${arr("M106 260Q60 230 70 182")}${arr("M70 118Q60 70 106 50")}`)
+};
