@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>לומדת מצגת: ניתוח הסביבה העסקית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+/* Structure and motion shared by every style. Skins set tokens and surface treatment. */
+@property --p{syntax:"<number>";inherits:true;initial-value:0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:var(--fs,18px);font-weight:400;line-height:1.75;direction:rtl;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 72px}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0;font-weight:var(--hw,700)}
+p{margin:0}
+a{color:var(--accent)}
+.stack{display:flex;flex-direction:column;gap:18px}
+.muted{color:var(--muted)}
+mark{background:linear-gradient(transparent 40%,var(--mark) 40%,var(--mark) 90%,transparent 90%);color:inherit;padding:0 2px;font-weight:600}
+svg{flex:none}
+button{font:inherit;cursor:pointer;border-radius:var(--r-btn);border:var(--bw) solid var(--line);background:var(--surface);color:var(--ink);padding:11px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),color var(--dur) var(--ease)}
+button svg{width:18px;height:18px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button[disabled]{opacity:.5;cursor:default}
+button:not([disabled]):active{transform:scale(.98)}
+.primary{background:var(--c,var(--accent));border-color:var(--c,var(--accent));color:var(--on-accent,#fff);font-weight:600}
+.primary:not([disabled]):hover{filter:brightness(1.08)}
+.ghost{background:transparent;border-color:transparent;color:var(--muted);padding:8px 4px}
+.ghost:hover{color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:var(--track,.02em);color:var(--c,var(--muted))}
+.badge{display:inline-block;align-self:flex-start;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
+.entitle{display:block;unicode-bidi:isolate;text-align:right;font-family:var(--latin,var(--body))}
+.hetitle{font-weight:600;font-size:1.08rem;color:var(--muted)}
+.cite{text-align:right;font-size:.82rem;color:var(--muted);line-height:1.6}
+.cite a{color:var(--accent)}
+
+/* crumbs */
+.crumbs{display:flex;gap:8px;align-items:center;font-size:.86rem;color:var(--muted);flex-wrap:wrap}
+.crumbs a{color:var(--muted);text-decoration:none;font-weight:600}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span:last-child{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40ch}
+
+/* module home */
+.mod-home{display:flex;flex-direction:column;gap:20px}
+.mhero{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
+.mhero-art{background:var(--art-bg,var(--raised));border-bottom:var(--bw) solid var(--line);padding:10px 10px 0}
+.mhero-art svg{display:block;width:100%;height:auto;max-height:200px}
+.mhero-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px}
+.mhero h1{font-size:clamp(1.7rem,5vw,2.3rem)}
+.h1pre{display:block;font-family:var(--body);font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:var(--track,.02em);margin-bottom:6px}
+.about{line-height:1.7}
+.progress-panel{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:18px 20px}
+.pp-text{display:flex;flex-direction:column;line-height:1.4;min-width:0}
+.pp-text b{font-size:1.05rem}.pp-text span{font-size:.9rem;color:var(--muted)}
+.big-cta{padding:13px 20px}
+@media (max-width:560px){.progress-panel{grid-template-columns:auto 1fr}.big-cta{grid-column:1/-1}}
+.ring{--p:0;width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--c,var(--accent)) calc(var(--p)*1%),var(--track-bg,var(--line)) 0);display:grid;place-items:center;flex:none;transition:--p 1s cubic-bezier(.2,.7,.2,1)}
+.ring>span{width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;background:var(--surface);display:grid;place-items:center;align-content:center;line-height:1.05;font-variant-numeric:tabular-nums;text-align:center}
+.ring b{font-weight:700;font-size:.95rem}.ring small{font-size:.62rem;color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tool{justify-content:flex-start;text-align:right;gap:12px;padding:14px;border-radius:var(--r-card-s);background:var(--surface);box-shadow:var(--shadow-s);align-items:center}
+.tool .ti,.pod-head .ti{width:40px;height:40px;border-radius:var(--r-icon);display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 11%,var(--surface));color:var(--accent);flex:none}
+.tool .ti svg,.pod-head .ti svg{width:21px;height:21px}
+.tool .tt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.tool b{font-size:.98rem;font-weight:600}.tool small{font-size:.8rem;color:var(--muted)}
+.tool:not([disabled]):hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-1px)}
+.tool.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.podbox{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.podbox:not([hidden]){animation:drop var(--dur-l) var(--ease) both}
+.pod-head{display:flex;gap:12px;align-items:flex-start}
+.pod-head div{display:flex;flex-direction:column;line-height:1.45}
+.pod-head small{font-size:.8rem;color:var(--muted)}
+.podframe iframe{width:100%;height:96px;border:0;border-radius:var(--r-btn);display:block}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.sec-h h2{font-size:1.35rem}.sec-h span{font-size:.85rem;color:var(--muted)}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--list-gap,8px)}
+.trow-btn{width:100%;display:grid;grid-template-columns:auto 1fr minmax(90px,26%);gap:14px;align-items:center;text-align:right;padding:14px 16px;border-radius:var(--r-card-s);background:var(--surface);box-shadow:var(--shadow-s)}
+.trow-btn:hover{border-color:color-mix(in srgb,var(--c) 50%,var(--line))}
+.tn{width:34px;height:34px;border-radius:var(--r-icon);display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--c) 12%,var(--surface));color:var(--c)}
+.tn svg{width:20px;height:20px}
+.trow-btn.done .tn{background:var(--c);color:var(--on-accent,#fff)}
+.tb{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.tb b{font-weight:600}.tb small{font-size:.8rem;color:var(--muted)}
+.tm{display:flex;flex-direction:column;gap:6px;align-items:stretch;font-size:.75rem;color:var(--muted);text-align:left}
+@media (max-width:520px){.trow-btn{grid-template-columns:auto 1fr}.tm{grid-column:2}}
+.bar{display:block;height:6px;background:var(--track-bg,var(--line));border-radius:var(--r-pill);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--accent));border-radius:inherit}
+.trow .bar i{width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.trow .bar i.go{width:var(--w)}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);border-top:var(--bw) solid var(--line);padding-top:14px}
+.foot a{font-weight:600;text-decoration:none}
+
+/* reading */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-block:8px 10px;margin-inline:-6px;padding-inline:6px;display:flex;flex-direction:column;gap:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{font-weight:600}
+.steps{display:flex;gap:4px}
+.steps i{flex:1;height:4px;border-radius:var(--r-pill);background:var(--track-bg,var(--line));position:relative;overflow:hidden}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--c);transform:scaleX(0);transform-origin:right;transition:transform var(--dur-l) var(--ease)}
+.steps i.on::after{transform:none}
+.steps i.now::after{animation:fill var(--dur-l) var(--ease) both}
+.prog{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ctx{margin-top:-6px}
+.card{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;gap:14px}
+.page .ph{font-size:1.45rem;color:var(--c)}
+.card h3{font-size:1.2rem;color:var(--c)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pager .primary{padding:13px 22px}
+.fig{background:var(--raised);border-radius:var(--r-card-s);padding:10px;margin-inline:-4px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:4px}
+figure{margin:0}
+.def{border:var(--bw) solid color-mix(in srgb,var(--c) 30%,var(--line));border-inline-start:3px solid var(--c);background:color-mix(in srgb,var(--c) 5%,var(--surface));border-radius:var(--r-card-s);padding:14px 16px}
+.lbl{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:var(--track,.02em);color:var(--c);margin-bottom:4px}
+.who{display:flex;gap:12px;align-items:flex-start}
+.who .av{flex:none;width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--c);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.1rem}
+.who .yr{font-size:.8rem;color:var(--muted)}
+.lec{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:var(--r-pill);padding:2px 10px;margin:0 0 8px}.lec svg{width:14px;height:14px}
+.cpt{border:var(--bw) solid var(--line);border-inline-start:3px solid var(--c,var(--accent));border-radius:var(--r-card-s);padding:14px 16px;margin:12px 0;background:var(--surface)}
+.cpt-h{display:flex;gap:10px;align-items:center;font-size:1.05rem}.cpt-h svg{width:24px;height:24px;color:var(--c,var(--accent))}
+.cpt p{margin:.5rem 0 .7rem;line-height:1.75}.cpt p.cpt-d{font-weight:600;margin-bottom:.3rem}
+.cpt-ex{background:var(--raised);border-radius:var(--r-btn);padding:10px 12px;line-height:1.7;font-size:.96rem}.cpt-ex b{color:var(--c,var(--accent))}
+.tiles>.cpt{grid-column:1/-1;margin:0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--raised);border-radius:var(--r-card-s);padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile svg{width:28px;height:28px;color:var(--c)}
+.tile b{font-size:.98rem;font-weight:600}
+.tile span{font-size:.88rem;color:var(--muted);line-height:1.5}
+.ex{background:var(--raised);border-radius:var(--r-card-s);padding:12px 14px;font-size:.96rem}
+.ex .lbl{color:var(--muted)}
+.yesno{display:flex;flex-wrap:wrap;gap:8px}
+.yn{padding:5px 12px;border-radius:var(--r-pill);font-size:.88rem;display:inline-flex;gap:6px;align-items:center}
+.yn.y{background:var(--good-soft);color:var(--good)} .yn.n{background:var(--bad-soft);color:var(--bad)}
+.spectrum{display:flex;flex-direction:column;gap:6px}
+.spectrum .track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--bad),var(--line) 50%,var(--good));position:relative}
+.spectrum .dot{position:absolute;top:50%;left:50%;width:18px;height:18px;border-radius:50%;background:var(--surface);border:3px solid var(--ink);transform:translate(-50%,-50%)}
+.spectrum .ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);gap:10px}
+.remember{display:flex;gap:10px;align-items:flex-start;font-size:.96rem;border-top:1px dashed var(--line);padding-top:12px}
+.remember svg{width:22px;height:22px;color:var(--c)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card-s);overflow:hidden}
+.tbl th,.tbl td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl th{background:color-mix(in srgb,var(--c) 8%,var(--surface));color:var(--c);font-weight:700;font-size:.85rem}
+.tbl .in{color:var(--c);font-weight:700}.tbl .out{color:var(--muted);font-weight:700}
+.tblwrap,.tw{overflow-x:auto}
+.card table:not(.tbl){border-collapse:collapse;width:100%;font-size:.93rem}
+.card table:not(.tbl) th,.card table:not(.tbl) td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+.card table:not(.tbl) th{background:color-mix(in srgb,var(--c) 8%,var(--surface))}
+.en{font-size:.82em;color:var(--muted);font-weight:500;direction:ltr;unicode-bidi:isolate}
+.ak{white-space:nowrap}
+.acr{font-size:.82em;color:var(--muted)}
+.acrnote{font-size:.85rem;color:var(--muted);background:color-mix(in srgb,var(--c,var(--accent)) 6%,var(--surface));border-radius:var(--r-btn);padding:8px 12px;line-height:1.6}
+
+/* term cards: name only, tap for the explanation */
+.terms{display:flex;flex-direction:column;gap:10px;margin:4px 0}
+.terms-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.terms-count{font-variant-numeric:tabular-nums;background:var(--raised);border-radius:var(--r-pill);padding:1px 10px}
+.term-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.term-grid[data-n="1"]{grid-template-columns:1fr}
+.term-grid[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.term-grid[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.term-grid[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.term-grid[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.term-grid[data-n="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.term{position:relative;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:right;gap:10px;min-height:104px;padding:14px 14px 16px;border-radius:var(--r-card-s);background:var(--term-bg,var(--surface));border:var(--bw) solid color-mix(in srgb,var(--c) 22%,var(--line));box-shadow:var(--shadow-s)}
+.term-grid[data-n="1"] .term{flex-direction:row;align-items:center;min-height:0}
+.term:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:var(--shadow)}
+.term-ic{width:40px;height:40px;border-radius:var(--r-icon);display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,var(--surface));color:var(--c);flex:none;transition:inherit}
+.term-ic svg{width:22px;height:22px}
+.term-t{display:flex;flex-direction:column;gap:2px;min-width:0;padding-inline-end:22px}
+.term-name{font-weight:700;font-size:1.02rem;line-height:1.3}
+.term-en{font-size:.76rem;color:var(--muted);font-weight:500;text-align:right;unicode-bidi:isolate}
+.term-go{position:absolute;top:12px;left:12px;width:22px;height:22px;border-radius:50%;background:var(--raised);color:var(--c);display:grid;place-items:center;transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.term-go::before{content:"+";font-weight:700;font-size:15px;line-height:1}
+.term.seen .term-go{background:color-mix(in srgb,var(--good) 15%,var(--surface));color:var(--good)}
+.term.seen .term-go::before{content:"✓";font-size:12px}
+.term[aria-expanded="true"]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 8px 24px color-mix(in srgb,var(--c) 30%,transparent)}
+.term[aria-expanded="true"] .term-ic{background:rgba(255,255,255,.18);color:#fff}
+.term[aria-expanded="true"] .term-en{color:rgba(255,255,255,.8)}
+.term[aria-expanded="true"] .term-go{background:rgba(255,255,255,.22);color:#fff;transform:rotate(45deg)}
+.term[aria-expanded="true"] .term-go::before{content:"+";font-size:15px}
+.term-panel{display:grid;grid-template-rows:1fr}
+.tp-in{min-height:0;overflow:hidden;background:color-mix(in srgb,var(--c) 5%,var(--surface));border:var(--bw) solid color-mix(in srgb,var(--c) 30%,var(--line));border-top:3px solid var(--c);border-radius:var(--r-card-s);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.tp-head{display:flex;gap:12px;align-items:center}
+.tp-title{flex:1;display:flex;flex-direction:column;min-width:0}
+.tp-title h4{font-size:1.2rem;color:var(--c);font-family:var(--display)}
+.tp-x{width:34px;height:34px;padding:0;border-radius:50%;font-size:20px;line-height:1;color:var(--muted);background:var(--surface)}
+.tp-body{display:flex;flex-direction:column;gap:10px;line-height:1.8}
+.tp-body p{margin:0}
+.td-lead,.tp-body .cpt-d{font-weight:600}
+.tp-body .cpt-ex{background:var(--surface)}
+.tp-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px;font-size:.84rem;color:var(--muted)}
+.tp-next{padding:8px 14px;font-size:.9rem;font-weight:600;color:var(--c);border-color:color-mix(in srgb,var(--c) 35%,var(--line))}
+.tp-next:hover{background:var(--c);color:#fff;border-color:var(--c)}
+.tp-done{color:var(--good);font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  .enter .term{animation:rise var(--dur-l) var(--ease) both;animation-delay:calc(var(--i,0) * 60ms + 200ms)}
+  .term-panel.show{animation:open var(--dur-l) var(--ease) both}
+  .term-panel.show .tp-body>*{animation:rise var(--dur-l) var(--ease) both}
+  .term-panel.show .tp-body>*:nth-child(2){animation-delay:60ms}
+  .term-panel.show .tp-body>*:nth-child(3){animation-delay:120ms}
+}
+
+/* mind map */
+.mm-cta{justify-content:flex-start;text-align:right;gap:12px;padding:14px 16px;border-radius:var(--r-card-s);border:1.5px dashed color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 5%,var(--surface))}
+.mm-cta .ti{width:40px;height:40px;border-radius:var(--r-icon);display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
+.mm-cta .ti svg{width:22px;height:22px}
+.mm-cta .tt{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.mm-cta small{font-size:.8rem;color:var(--muted)}
+.mm-cta>svg{color:var(--c)}
+.mm-cta:hover{border-style:solid;border-color:var(--c)}
+.mm-head h2{font-size:1.7rem;margin:2px 0 4px}
+.mm-head p{font-size:.9rem}
+.mm-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.88rem;color:var(--muted);min-height:28px}
+.mm-crumbs button{padding:3px 12px;border-radius:var(--r-pill);font-size:.85rem;font-weight:600}
+.mm-crumbs b{color:var(--ink)}
+.mm{position:relative;height:clamp(460px,62vw,560px);background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden;background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.3px);background-size:22px 22px}
+.mm-lines{position:absolute;inset:0;width:100%;height:100%}
+.mm-lines path{fill:none;stroke:var(--c);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.55;stroke-dasharray:1;stroke-dashoffset:0}
+.mm-node{position:absolute;left:var(--x,50%);top:var(--y,50%);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;line-height:1.25;padding:10px 14px;max-width:min(30%,190px);border-radius:var(--r-card-s);z-index:1}
+.mm-node.center{width:clamp(112px,22%,150px);height:auto;aspect-ratio:1;max-width:none;border-radius:50%;background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 14%,transparent),var(--shadow);z-index:2}
+.mm-node.center .mm-n{font-family:var(--display);font-weight:700;font-size:clamp(1rem,2.6vw,1.25rem)}
+.mm-node.center .mm-en{color:rgba(255,255,255,.75)}
+.mm-up{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;opacity:.8;margin-top:4px}
+.mm-up svg{width:12px;height:12px}
+.mm-n{font-weight:700;font-size:.93rem}
+.mm-en{font-size:.68rem;color:var(--muted);unicode-bidi:isolate}
+.mm-cnt{font-size:.7rem;opacity:.85}
+.mm-node.branch{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--c) 28%,transparent)}
+.mm-node.branch:hover{transform:translate(-50%,-50%) scale(1.05)}
+.mm-node.leaf{background:var(--surface);border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:var(--shadow-s)}
+.mm-node.leaf:hover{border-color:var(--c);transform:translate(-50%,-50%) scale(1.04)}
+.mm-node.leaf.seen{border-color:var(--c)}
+.mm-node.leaf.seen::after{content:"✓";position:absolute;top:-8px;left:-8px;width:20px;height:20px;border-radius:50%;background:var(--good);color:#fff;font-size:11px;display:grid;place-items:center}
+.mm-node.leaf.sel{background:var(--c);color:#fff;border-color:var(--c)}
+.mm-node.leaf.sel .mm-en{color:rgba(255,255,255,.8)}
+.mm-node:not([disabled]):active{transform:translate(-50%,-50%) scale(.97)}
+@media (max-width:560px){.mm{height:500px}.mm-node{max-width:31%;padding:8px 8px}.mm-n{font-size:.82rem}.mm-en{display:none}.mm-node.center .mm-en{display:block}}
+.mm-detail:empty{display:none}
+.mmd-in{background:var(--surface);border-radius:var(--r-card);border-top:4px solid var(--c);box-shadow:var(--shadow);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.mmd-h{display:flex;gap:12px;align-items:center}
+.mmd-dot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 18%,transparent)}
+.mmd-h h3{font-size:1.25rem;color:var(--c);margin:0}
+.mmd-h .mm-en{display:block;font-size:.78rem}
+.mmd-in>p,.mmd-body{line-height:1.8}
+.mmd-body{display:flex;flex-direction:column;gap:8px}
+.mmd-body p{margin:0}.mmd-body .cpt-d,.mmd-body .td-lead{font-weight:600}.mmd-body .cpt-ex{background:var(--raised)}
+.mmd-ex{background:var(--raised);border-radius:var(--r-btn);padding:10px 14px;font-size:.95rem;line-height:1.7}
+.mmd-ex b{color:var(--c)}
+.mmd-note{font-size:.86rem;color:var(--muted)}
+.mmd-next{align-self:flex-start;flex-direction:row-reverse;font-weight:600;color:var(--c);border-color:color-mix(in srgb,var(--c) 35%,var(--line));padding:8px 14px}
+.mmd-next:hover{background:var(--c);color:#fff}
+@keyframes mmIn{from{left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) scale(.4)}}
+@keyframes mmDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mmPop{from{transform:translate(-50%,-50%) scale(.6);opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .mm.mm-go .mm-node.kid{animation:mmIn .55s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--i) * 55ms + 80ms)}
+  .mm.mm-go .mm-node.center{animation:mmPop .45s cubic-bezier(.3,1.4,.5,1) both}
+  .mm.mm-go .mm-lines path{animation:mmDraw .5s ease-out both;animation-delay:calc(var(--i) * 55ms + 40ms)}
+  .mm-detail.show .mmd-in{animation:rise var(--dur-l) var(--ease) both}
+}
+
+/* flashcards */
+.fc-stage{perspective:1400px}
+.fc{display:grid;width:100%;padding:0;border:none;background:none;box-shadow:none;border-radius:var(--r-card);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.2,.4,1)}
+.fc:not([disabled]):active{transform:scale(.99)}
+.fc.flipped{transform:rotateY(180deg)}
+.fc.flipped:not([disabled]):active{transform:rotateY(180deg) scale(.99)}
+.fc-face{grid-area:1/1;min-height:320px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:32px 28px;border-radius:var(--r-card);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow)}
+.fc-front{background:var(--c);color:#fff}
+.fc-back{background:var(--surface);border:var(--bw) solid color-mix(in srgb,var(--c) 30%,var(--line));border-top:4px solid var(--c);transform:rotateY(180deg);align-items:stretch;text-align:right;justify-content:flex-start}
+.fc-topic{font-size:.8rem;font-weight:600;letter-spacing:var(--track,.02em);opacity:.85}
+.fc-back .fc-topic{color:var(--c);opacity:1;font-size:1.1rem;font-family:var(--display);font-weight:700}
+.fc-term{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.2;text-wrap:balance}
+.fc-q{font-size:1.02rem;opacity:.9}
+.fc-hint{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.82rem;background:rgba(255,255,255,.16);border-radius:var(--r-pill);padding:5px 12px}
+.fc-hint svg{width:15px;height:15px}
+.fc-ans{font-size:1.05rem;line-height:1.85}
+.fc-ex{background:var(--raised);border-radius:var(--r-btn);padding:10px 14px;font-size:.95rem;line-height:1.7}
+.fc-ex b{color:var(--c)}
+.fc-actions{min-height:56px;display:flex;justify-content:center;align-items:center}
+.fc-tip{font-size:.88rem;color:var(--muted);text-align:center}
+.fc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.fc-btns button{padding:14px;font-weight:600}
+.fc-no{background:var(--surface);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+.fc-no:hover{background:var(--bad-soft)}
+.fc-yes{--c:var(--good)}
+@media (prefers-reduced-motion:reduce){.fc{transition:none}}
+@media (prefers-reduced-motion:no-preference){.fc-btns{animation:rise var(--dur-l) var(--ease) both}}
+
+/* questions */
+.q{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:14px}
+.qtext{font-weight:600;font-size:1.1rem;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{justify-content:flex-start;text-align:right;line-height:1.5;gap:12px;align-items:flex-start;padding:13px 14px;background:var(--opt-bg,var(--raised));border:var(--bw-opt,1.5px) solid var(--opt-line,transparent);border-radius:var(--r-opt)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:var(--r-k);background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--c,var(--accent));transition:inherit}
+.opt .k svg{width:18px;height:18px}
+.opt .ot{padding-top:1px}
+.opt:hover:not([disabled]):not([aria-disabled]){border-color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 5%,var(--opt-bg,var(--raised)))}
+.opt.sel{border-color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 10%,var(--surface))}
+.opt.sel .k{background:var(--c,var(--accent));border-color:var(--c,var(--accent));color:var(--on-accent,#fff)}
+.answered .opt:not(.right):not(.wrong){opacity:.55}
+.opt[disabled]{opacity:1}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.right .k{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt[aria-disabled]{cursor:default}
+.fb{display:grid;grid-template-rows:1fr;border-radius:var(--r-card-s);border-inline-start:3px solid;font-size:.96rem}
+.fbi{padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-height:0;overflow:hidden}
+.fb.ok{background:var(--good-soft);border-color:var(--good)}.fb.ok strong{color:var(--good)}
+.fb.no{background:var(--bad-soft);border-color:var(--bad)}.fb.no strong{color:var(--bad)}
+.next{align-self:flex-start}
+.ckq{border-style:dashed;border-color:color-mix(in srgb,var(--c,var(--accent)) 45%,var(--line));box-shadow:none}
+.cknote{font-size:.86rem;color:var(--muted)}
+
+/* results */
+.score{align-items:stretch}
+.score-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.score .ring{width:112px;height:112px}
+.score .ring b{font-size:1.9rem;font-family:var(--display)}
+.big{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}
+.big small{font-family:var(--body);font-size:.95rem;color:var(--muted);margin-inline-start:4px}
+.score-row p{max-width:44ch}
+.trows{display:flex;flex-direction:column;gap:10px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,32%) auto;gap:12px;align-items:center}
+.trow .tt{font-size:.98rem;font-weight:600;line-height:1.35}
+.trow .sc{font-variant-numeric:tabular-nums;font-weight:700;min-width:3ch;text-align:left}
+.sec-title{font-size:1.2rem}
+.card.rev{align-items:stretch}
+.go{align-self:flex-start}
+.tag{align-self:flex-start;font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);background:var(--raised)}
+.tag.good{background:var(--good-soft);color:var(--good)} .tag.low{background:var(--bad-soft);color:var(--bad)} .tag.mid{background:color-mix(in srgb,var(--mark) 50%,var(--raised))}
+
+/* summary */
+.card.sum{gap:6px;align-items:stretch}
+.card.sum h2{font-size:1.5rem;margin:6px 0 2px;color:var(--accent)}
+.card.sum h3{margin:22px 0 6px;color:var(--ink);border-bottom:var(--bw) solid var(--line);padding-bottom:6px;font-size:1.2rem}
+.card.sum h4{margin:12px 0 2px}
+.card.sum p,.card.sum li{line-height:1.8}
+.card.sum ul,.card.sum ol{margin:4px 0;padding-inline-start:22px}
+.card.sum .key{background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-inline-start:3px solid var(--accent);border-radius:var(--r-btn);padding:10px 14px;margin:8px 0}
+.card.sum .trap{background:var(--bad-soft);border-inline-start:3px solid var(--bad);border-radius:var(--r-btn);padding:10px 14px;margin:8px 0}
+
+/* svg figure classes */
+.s-line{stroke:var(--muted);stroke-width:1.5;fill:none}
+.s-c{stroke:var(--c);stroke-width:2;fill:none}
+.f-c{fill:var(--c)}
+.f-soft{fill:color-mix(in srgb,var(--c) 16%,var(--surface))}
+.f-surf{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.f-ink{fill:var(--ink)}
+.f-mut{fill:var(--muted)}
+.f-inv{fill:var(--surface)}
+svg text{font-family:var(--body)}
+.ai-fab{font-family:var(--body)!important;background:var(--fab-bg,var(--ink))!important;border-radius:var(--r-pill)!important}
+
+/* motion */
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(var(--dist))}to{opacity:1;transform:none}}
+@keyframes inFwd{from{opacity:0;transform:translateX(calc(var(--dist) * -2))}to{opacity:1;transform:none}}
+@keyframes inBack{from{opacity:0;transform:translateX(calc(var(--dist) * 2))}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes open{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}
+@keyframes check{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference){
+  .enter.up>*{animation:rise var(--dur-l) var(--ease) both}
+  .enter.up>*:nth-child(2){animation-delay:40ms}.enter.up>*:nth-child(3){animation-delay:80ms}.enter.up>*:nth-child(4){animation-delay:120ms}.enter.up>*:nth-child(5){animation-delay:160ms}.enter.up>*:nth-child(n+6){animation-delay:200ms}
+  .enter.fwd .card,.enter.fwd .q,.enter.fwd #slot{animation:inFwd var(--dur-l) var(--ease) both}
+  .enter.back .card,.enter.back .q,.enter.back #slot{animation:inBack var(--dur-l) var(--ease) both}
+  .enter.back.mod-home>*{animation:rise var(--dur-l) var(--ease) both}
+  .enter .tool,.enter .tlist li,.card.rev{animation:rise var(--dur-l) var(--ease) both;animation-delay:calc(var(--i,0) * 35ms + 120ms)}
+  .enter .opt:not([aria-disabled]){animation:rise var(--dur) var(--ease) both;animation-delay:calc(var(--i,0) * 45ms + 140ms)}
+  .answered .opt.right{animation:pop .4s var(--ease)}
+  .answered .opt.wrong{animation:shake .38s ease-out}
+  .answered .opt.right .k path:last-child{stroke-dasharray:24;animation:check .35s .1s ease-out both}
+  .fb{animation:open var(--dur-l) var(--ease) both}
+  .next{animation:rise var(--dur) var(--ease) .12s both}
+}
+
+/* Style 3 · צבעוני: the original course colours, carried with confidence; soft depth and springy motion */
+:root{
+  --display:"Rubik","Segoe UI",Arial,sans-serif; --body:"Rubik","Segoe UI",Arial,sans-serif; --latin:"Rubik","Segoe UI",Arial,sans-serif;
+  --hw:700; --track:.02em; --fs:17.5px;
+  --bg:#eef1f6; --surface:#ffffff; --raised:#f4f6fa; --ink:#111827; --muted:#596275; --line:#e2e6ee; --track-bg:#e6e9f0;
+  --accent:#2457a6; --on-accent:#fff; --mark:#ffe27a;
+  --good:#1f8a52; --good-soft:#e3f5eb; --bad:#c8402b; --bad-soft:#fde9e5;
+  --mgmt:#2457a6; --intro:#6a46c2; --social:#d0532c; --dev:#2b8546; --phys:#b5305a; --mkt:#0e7c86;
+  --t1:#d35d36; --t2:#3667cf; --t3:#0e8a7c; --t4:#8448c9; --t5:#b9800c; --t6:#2a7fa6; --t7:#b4436c; --t8:#5a6b2e;
+  --bar-bg:#111827; --bar-ink:#fff; --bar-line:#111827; --mark-bg:linear-gradient(135deg,#2457a6,#6a46c2); --mark-ink:#fff;
+  --r-card:20px; --r-card-s:16px; --r-btn:12px; --r-icon:14px; --r-pill:999px; --r-opt:14px; --r-k:9px;
+  --bw:1px; --shadow:0 1px 2px rgba(17,24,39,.05),0 12px 32px rgba(17,24,39,.07); --shadow-s:0 1px 2px rgba(17,24,39,.05),0 4px 14px rgba(17,24,39,.05);
+  --dur:220ms; --dur-l:440ms; --ease:cubic-bezier(.22,1.2,.36,1); --dist:14px;
+  --fab-bg:#111827; --art-bg:color-mix(in srgb,var(--accent) 8%,#fff);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1018; --surface:#141b26; --raised:#1a2330; --ink:#eef2f7; --muted:#9aa6b8; --line:#243042; --track-bg:#243042;
+  --accent:#7fa6ec; --on-accent:#0b1018; --mark:rgba(255,214,77,.3);
+  --good:#5fd197; --good-soft:#123222; --bad:#f08a72; --bad-soft:#3b1f1a;
+  --mgmt:#7fa6ec; --intro:#ad90f2; --social:#f28a64; --dev:#6dcf8e; --phys:#f07a9e; --mkt:#4cc9d4;
+  --t1:#f08a64; --t2:#7ea4f5; --t3:#4fcab9; --t4:#b58cf0; --t5:#e8b445; --t6:#6cc0e6; --t7:#ef8fb2; --t8:#b8cc7a;
+  --bar-bg:#070b11; --bar-line:#1a2230; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.3); --shadow-s:0 1px 2px rgba(0,0,0,.35);
+  --fab-bg:#243042; --art-bg:#1a2330; color-scheme:dark}}
+.mark{background:var(--mark-bg)}
+
+/* hub */
+.intro{background:var(--ink);color:#fff;border-radius:var(--r-card);padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.intro::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,var(--mgmt) 0 16.6%,var(--intro) 0 33.3%,var(--social) 0 50%,var(--dev) 0 66.6%,var(--phys) 0 83.3%,var(--mkt) 0)}
+.intro .lede{color:rgba(255,255,255,.75)}
+.facts{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);box-shadow:none}
+.facts div+div{border-color:rgba(255,255,255,.12)}
+.facts dt{color:#fff}.facts dd{color:rgba(255,255,255,.65)}
+@media (prefers-color-scheme:dark){.intro{background:#18212e}}
+.course{padding:0;border:none;gap:0}
+.course .cicon{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.18);color:#fff}
+.course .ctag{background:var(--c);color:rgba(255,255,255,.85);padding:20px 20px 4px}
+.course .cstats{margin-top:14px}.course .cprog{margin-top:10px}.course .copen{margin-top:10px}
+.course h3{background:var(--c);color:#fff;padding:0 20px 22px 76px;min-height:72px;display:flex;align-items:flex-end}
+.course .cstats,.course .cprog,.course .copen{padding-inline:20px}
+.course .copen{padding-bottom:18px}
+.week{border:none}
+.wh{background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.lmod{background:color-mix(in srgb,var(--c) 6%,var(--surface))}
+.chero{--chero-bg:var(--c);--chero-ink:#fff;--chero-line:transparent;box-shadow:var(--shadow)}
+.chero .ctag{color:rgba(255,255,255,.8)}
+.chero .cstats{color:rgba(255,255,255,.8)}
+.chero .cicon{background:rgba(255,255,255,.16);color:#fff}
+.chero .bar{background:rgba(255,255,255,.22)}.chero .bar i{background:#fff}
+.mrow{border:none}
+.act{border-color:color-mix(in srgb,var(--c) 30%,var(--line))}
+
+/* module */
+.mhero{border:none}
+.mhero-art{border-bottom:none}
+.mhero h1 .entitle,.mhero h1{color:var(--ink)}
+.h1pre{color:var(--accent)}
+.tool{border:none}
+.trow-btn{border:none}
+.card,.q{border:none}
+.page .ph{font-size:1.5rem}
+.opt{--opt-bg:var(--raised)}
+.big{color:var(--c)}
+
+</style>
+<style>:root{--accent:var(--mkt)}</style>
+<script>window.COURSE_ID="mkt";window.COURSE_NAME="מבוא לניהול השיווק";</script>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const CONFIG={pre:"לומדת מצגת",slides:1,noCards:1,noMaps:1,sumT:"סיכום המצגת",sumD:"כל השיעור בעמוד אחד, לחזרה לפני מבחן",key:"lomda-mkt-lec2",cover:"cover60",eyebrow:"מבוא לניהול השיווק · שיעור 2",title:"ניתוח הסביבה העסקית",about:"לפני שמחליטים מה למכור ולמי, צריך להבין איפה פועלים. הלומדה עוברת על שלוש רמות הסביבה, מגמות ו־PESTEL, חמשת הכוחות של פורטר, מבנה הענף והניידות בו, וניתוח החברה: 5C, ייעוד, ערכים וחזון.",note:"מבוסס על מצגת שיעור 2 של ד״ר מירב ויס־סידי. הסבב הראשון שואל רק על מה שבלומדה. בסבב השני יש גם שאלות שחורגות מהמצגת, והן מסומנות בהסבר."};
+const I={
+ building:'<path d="M4 21V5l8-3 8 3v16M2 21h20M8 8h2M14 8h2M8 12h2M14 12h2M10 21v-4h4v4"/>',
+ people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/>',
+ cycle:'<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+ pyramid:'<path d="M12 3L2.5 20h19z"/><path d="M8.2 10.5h7.6M5.5 15.2h13"/>',
+ chart:'<path d="M4 20V10M9.5 20V4M15 20v-7M20.5 20V8M2 20h20"/>',
+ gear:'<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7.5" stroke-dasharray="3.2 2.7" stroke-width="3.2"/>',
+ sprout:'<path d="M12 21v-9"/><path d="M12 14C7 14 4.5 11 4.5 6.5 9 6.5 12 9 12 14z"/><path d="M12 12c0-4.5 3-7 7.5-7 0 4.5-3 7-7.5 7z"/>',
+ scales:'<path d="M12 3v17M7 20h10M4 7h16"/><path d="M4 7l-2.5 6h5zM20 7l-2.5 6h5z"/>',
+ factory:'<path d="M3 21V10l5 3v-3l5 3V5h4v16zM1.5 21h21M17 9h4v12"/>',
+ question:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8"/><path d="M12 17h.01"/>',
+ data:'<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-6M4.5 11.5v6c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-6"/>',
+ doc:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',
+ split:'<circle cx="12" cy="4.5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 6.7v10M12 11l-6 6M12 11l6 6"/>',
+ grad:'<path d="M1.5 9L12 4l10.5 5L12 14z"/><path d="M6 11.2V16c3.3 2.4 8.7 2.4 12 0v-4.8M21 10v5"/>',
+ copies:'<rect x="3" y="7" width="12" height="14" rx="2"/><path d="M7 4h11a2 2 0 0 1 2 2v12"/>',
+ link:'<rect x="2" y="8" width="11" height="8" rx="4"/><rect x="11" y="8" width="11" height="8" rx="4"/>',
+ hand:'<circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6 1.6 0 3 .7 4 1.9 1-1.2 2.4-1.9 4-1.9 3 0 5.5 2.7 5.5 6"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+ id:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.3"/><path d="M5 16c.6-1.6 2-2.4 3.5-2.4S11.4 14.4 12 16M14.5 10h4M14.5 13.5h3"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+ cart:'<path d="M2 3h3l2.5 12h11l2-8H6.5"/><circle cx="9" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+ check:'<circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/>',
+ x:'<circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>',
+ lock:'<rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',
+ moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
+ brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+ phone:'<rect x="6.5" y="2" width="11" height="20" rx="2.5"/><path d="M10.5 18.5h3"/>',
+ flask:'<path d="M9 2.5h6M10 2.5v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 8.5v-6"/><path d="M7 15h10"/>',
+ leaf:'<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19l8-8"/>'
+};
+const ic=(k,cls="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${I[k]}</svg>`;
+
+const arrowDef=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-c"/></marker></defs>`;
+
+const sl=n=>`<span class="lec">${ic("doc")}במצגת: ${n}</span>`;
+const svg60=(vb,label,body)=>`<svg viewBox="${vb}" role="img" aria-label="${label}">${body}</svg>`;
+const tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${o.s||12}" font-weight="${o.w||700}" ${o.fill?`fill="${o.fill}"`:`class="${o.c||"f-ink"}"`}>${t}</text>`;
+/* the lecturer's three rings, with the current level lit */
+const rings60=on=>{const lit=k=>on===0||on===k;
+  const row=(y,k,t,d1,d2)=>`${tx(180,y,t,{s:16})}${tx(180,y+19,d1,{s:13.5,w:400,c:"f-mut"})}${d2?tx(180,y+36,d2,{s:13.5,w:400,c:"f-mut"}):""}`;
+  return svg60("0 0 360 390","שלוש רמות של ניתוח סביבות",
+  `<circle cx="180" cy="120" r="115" class="${lit(3)?"f-c":"f-soft"}" opacity="${lit(3)?.45:1}"/>
+   <circle cx="180" cy="120" r="78" class="${lit(2)?"f-c":"f-soft"}" opacity="${lit(2)?.75:1}" style="stroke:var(--surface);stroke-width:3"/>
+   <circle cx="180" cy="120" r="40" class="${lit(1)?"f-c":"f-surf"}" style="stroke:var(--surface);stroke-width:3"/>
+   ${tx(180,125,"חברה",{s:15,c:on===0||on===1?"f-inv":"f-ink"})}${tx(180,65,"קרובה",{s:15})}${tx(180,28,"רחוקה",{s:15})}
+   ${row(262,3,"סביבה רחוקה","כלכלית · פוליטית · חוקית","טבעית · טכנולוגית · חברתית")}
+   ${row(318,2,"סביבה קרובה","לקוחות · ספקים · שותפים · מפיצים · מתחרים")}
+   ${row(362,1,"חברה","חזון · ייעוד · בעלים · משאבים")}`)};
+/* porter cross; on = 0 all, 1 rivalry, 2 entrants, 3 suppliers, 4 customers, 5 substitutes */
+const porter60=on=>{const N=(k,cx,cy,a,b)=>{const h=on===k;return `<ellipse cx="${cx}" cy="${cy}" rx="62" ry="33" class="${h?"f-c":"f-soft"}" style="stroke:var(--c);stroke-width:1.5"/>${tx(cx,cy-3,a,{s:13.5,c:h?"f-inv":"f-ink"})}${tx(cx,cy+13,b,{s:13.5,c:h?"f-inv":"f-ink"})}`};
+  return svg60("0 0 400 250","חמשת הכוחות של פורטר",
+  `<g style="stroke:var(--muted);stroke-width:2;fill:none"><path d="M200 74v16M200 176v-16M122 125h14M278 125h-14"/></g>
+   ${N(2,200,40,"מתמודדים","חדשים")}${N(4,62,125,"כוח המיקוח","של הלקוחות")}${N(1,200,125,"יריבות בין","המתחרים")}${N(3,338,125,"כוח המיקוח","של הספקים")}${N(5,200,210,"מוצרים","תחליפיים")}`)};
+const FIG={
+ cover60:()=>svg60("0 0 400 228","שלוש טבעות של סביבה עסקית",`<circle cx="200" cy="114" r="100" class="f-soft"/><circle cx="200" cy="114" r="68" class="f-c" opacity=".45"/><circle cx="200" cy="114" r="34" class="f-c"/>`),
+ plan60:()=>svg60("0 0 400 190","ארבעה שלבים: ניתוח, אסטרטגיה, טקטיקה ובקרה",
+  `${[[268,"1. ניתוח","5C · SWOT","פורטר · לקוחות"],[139,"2. אסטרטגיה","פילוח · טרגוט","מיצוב"],[10,"3. טקטיקה","תמהיל השיווק","4P"]].map(([x,t,a,b])=>`<rect x="${x}" y="16" width="122" height="84" rx="10" class="f-soft"/>${tx(x+61,42,t,{s:15})}${tx(x+61,66,a,{s:13,w:400})}${tx(x+61,86,b,{s:13,w:400})}`).join("")}
+   <g style="stroke:var(--ink);stroke-width:1.8;fill:none"><path d="M269 58h-7M140 58h-7M71 100v48h258v-44"/><path d="M325 110l4-8 4 8M266 54l-5 4 5 4M137 54l-5 4 5 4"/></g>
+   ${tx(200,170,"4. בקרה: חוזרים לניתוח",{s:15})}`),
+ rings60:()=>rings60(0), rings60c:()=>rings60(1), rings60n:()=>rings60(2), rings60f:()=>rings60(3),
+ trend60:()=>svg60("0 0 400 200","מגמת על, מגמה ואופנה לאורך זמן",
+  `<path d="M20 170H385M20 170V15" style="stroke:var(--line);stroke-width:1.5;fill:none"/>
+   <path d="M20 150C120 140 250 100 385 45" style="stroke:var(--c);stroke-width:4;fill:none"/>
+   <path d="M20 165C90 160 140 125 210 112S300 105 330 118" style="stroke:var(--c);stroke-width:2.5;fill:none;opacity:.7"/>
+   <path d="M55 168C75 165 85 40 105 40S130 160 155 168" style="stroke:var(--c);stroke-width:2.5;fill:none;stroke-dasharray:6 4"/>
+   ${tx(105,30,"אופנה",{s:15})}${tx(268,140,"מגמה",{s:15})}${tx(340,32,"מגמת על",{s:15})}${tx(200,191,"זמן",{s:14,w:400,c:"f-mut"})}`),
+ pestel60:()=>svg60("0 0 402 150","ששת התחומים של PESTEL",
+  [["P","פוליטי","#aec2e8"],["E","כלכלי","#8fd3ea"],["S","חברתי","#83e0d0"],["T","טכנולוגי","#bfee90"],["E","סביבתי","#f9da78"],["L","משפטי","#f98a85"]].map(([l,h,f],i)=>{const x=3+i*66;return `<path d="M${x} 8h62v108l-31 30-31-30z" fill="${f}"/><circle cx="${x+31}" cy="46" r="22" fill="#fff"/>${tx(x+31,56,l,{s:28,fill:"#1d2330"})}${tx(x+31,102,h,{s:12,fill:"#1d2330"})}`}).join("")),
+ porter60:()=>porter60(0), porter60r:()=>porter60(1), porter60e:()=>porter60(2),
+ market60:()=>svg60("0 0 400 135","מבנה הענף לפי מספר המתחרים ורמת הבידול",
+  `<rect x="10" y="50" width="380" height="26" rx="13" class="f-soft"/>
+   ${[[345,"מונופול","חברה אחת"],[200,"אוליגופול","מעט חברות גדולות"],[58,"תחרות","מתחרים רבים"]].map(([x,a,b])=>`<circle cx="${x}" cy="63" r="9" class="f-c"/>${tx(x,34,a,{s:16})}${tx(x,102,b,{s:13.5,w:400,c:"f-mut"})}`).join("")}
+   ${tx(200,126,"ככל שזזים שמאלה: יותר מתחרים",{s:13.5,w:400,c:"f-mut"})}`),
+ mobil60:()=>svg60("0 0 400 215","ניידות בענף לפי חסמי כניסה וחסמי יציאה",
+  `${tx(215,18,"חסמי יציאה נמוכים",{s:13.5})}${tx(92,18,"חסמי יציאה גבוהים",{s:13.5})}
+   <rect x="155" y="30" width="120" height="80" rx="8" class="f-c"/><rect x="32" y="30" width="120" height="80" rx="8" class="f-soft"/>
+   <rect x="155" y="113" width="120" height="80" rx="8" class="f-soft"/><rect x="32" y="113" width="120" height="80" rx="8" class="f-surf"/>
+   ${tx(215,66,"הניידות",{s:14.5,c:"f-inv"})}${tx(215,84,"הכי גבוהה",{s:14.5,c:"f-inv"})}
+   ${tx(92,66,"קל להיכנס",{s:14.5})}${tx(92,84,"קשה לצאת",{s:14.5})}${tx(215,149,"קשה להיכנס",{s:14.5})}${tx(215,167,"קל לצאת",{s:14.5})}
+   ${tx(92,149,"הניידות",{s:14.5})}${tx(92,167,"הכי נמוכה",{s:14.5})}
+   ${tx(337,66,"חסמי כניסה",{s:13.5})}${tx(337,82,"נמוכים",{s:13.5})}${tx(337,149,"חסמי כניסה",{s:13.5})}${tx(337,165,"גבוהים",{s:13.5})}`),
+ fivec60:()=>{const P=[[200,32,"Company","החברה",1],[322,98,"Customers","הלקוחות"],[275,186,"Context","ההקשר"],[125,186,"Collaborators","השותפים"],[78,98,"Competition","התחרות"]];
+  return svg60("0 0 400 220","מודל 5C",`<circle cx="200" cy="118" r="86" style="fill:none;stroke:var(--line);stroke-width:2"/>${P.map(([x,y,e,h,on])=>`<rect x="${x-56}" y="${y-22}" width="112" height="44" rx="10" class="${on?"f-c":"f-soft"}"/>${tx(x,y-3,e,{s:14,c:on?"f-inv":"f-ink"})}${tx(x,y+15,h,{s:13,w:400,c:on?"f-inv":"f-ink"})}`).join("")}${tx(200,124,"5C",{s:24})}`)}
+};
+const E=t=>`<span class="en">(${t})</span>`;
+const fig=(k,cap)=>`<figure class="fig">${FIG[k]()}${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`;
+const def=(l,h)=>`<div class="def"><span class="lbl">${l}</span><p>${h}</p></div>`;
+const who=(a,n,y,h)=>`<div class="who"><span class="av">${a}</span><div><b>${n}</b> <span class="yr">${y}</span><p>${h}</p></div></div>`;
+const _dot=s=>{const t=String(s).replace(/<[^>]+>/g,"").trim();return /[.!?:׃…]$/.test(t)?s:s+"."};
+const tiles=a=>{const s=a.filter(x=>x.length<4),c=a.filter(x=>x.length>=4);return (s.length?`<div class="tiles">${s.map(([i,t,d])=>`<div class="tile">${ic(i)}<b>${t}</b><span>${d}</span></div>`).join("")}</div>`:"")+c.map(([i,t,d,x,e])=>`<div class="cpt"><div class="cpt-h">${ic(i)}<b>${t}</b></div>${String(d).replace(/<[^>]+>/g,"").trim()?`<p class="cpt-d">${_dot(d)}</p>`:""}${x?`<p>${x}</p>`:""}${e?`<div class="cpt-ex"><b>דוגמה:</b> ${e}</div>`:""}</div>`).join("")};
+const ex=h=>`<div class="ex"><span class="lbl">דוגמה</span><p>${h}</p></div>`;
+const rem=h=>`<div class="remember">${ic("bulb")}<p>${h}</p></div>`;
+const yn=(y,n)=>`<div class="yesno">${y.map(t=>`<span class="yn y">${ic("check")}${t}</span>`).join("")}${n.map(t=>`<span class="yn n">${ic("x")}${t}</span>`).join("")}</div>`;
+const spectrum=(r,l,dot)=>`<div class="spectrum"><div class="track">${dot?'<span class="dot"></span>':""}</div><div class="ends"><span>${r}</span><span>${l}</span></div></div>`;
+document.head.insertAdjacentHTML("beforeend",'<style>.yn svg{width:16px;height:16px}</style>');
+
+
+const LEC=`<span class="lec">${ic("doc")}מהשיעור (מצגת)</span>`;
+const xp=(t,h)=>`<div class="ex"><span class="lbl">${t}</span><p>${h}</p></div>`;
+const ACR={
+"AAI":["Adult Attachment Interview","ריאיון ההיקשרות למבוגרים"],
+"ABA":["","תבנית הברות שבה הראשונה והאחרונה זהות (גה טי גה)"],
+"ABB":["","תבנית הברות שבה השתיים האחרונות זהות (וו פי פי)"],
+"ACh":["Acetylcholine","אצטילכולין"],
+"AChE":["Acetylcholinesterase","אצטילכולין־אסטראז, האנזים שמפרק אצטילכולין"],
+"ADD":["Attention Deficit Disorder","הפרעת קשב"],
+"ADHD":["Attention Deficit Hyperactivity Disorder","הפרעת קשב וריכוז עם היפראקטיביות"],
+"AI":["Artificial Intelligence","בינה מלאכותית"],
+"AMPA":["","סוג של קולטן גלוטמט יונוטרופי, הנפוץ ביותר"],
+"ANOVA":["Analysis of Variance","ניתוח שונות, מבחן סטטיסטי להשוואת כמה ממוצעים"],
+"AP5":["","חומר שחוסם את אתר הגלוטמט בקולטן NMDA"],
+"AST":["Attention Switching Task","משימת מעבר קשב בין כללים"],
+"ATP":["Adenosine Triphosphate","אדנוזין טריפוספט, מולקולת האנרגיה של התא"],
+"AVG":["","ארגון שערך את הסקר על ילדים והטלפונים של הוריהם"],
+"BCTI":["Belief in Conspiracy Theories Inventory","שאלון האמונה בתיאוריות קונספירציה"],
+"BEIP":["Bucharest Early Intervention Project","מחקר ההתערבות המוקדמת בבוקרשט"],
+"BRAIN":["Brain Research through Advancing Innovative Neurotechnologies","מיזם חקר המוח האמריקני"],
+"CANTAB":["Cambridge Neuropsychological Test Automated Battery","סוללת מבחנים נוירופסיכולוגיים ממוחשבת"],
+"CASQ":["Cleveland Adolescent Sleepiness Questionnaire","שאלון ישנוניות כללית"],
+"CB1":["Cannabinoid receptor 1","קולטן קנבינואידים מסוג 1, במוח"],
+"CBT":["Cognitive Behavioral Therapy","טיפול קוגניטיבי־התנהגותי"],
+"CCT":["Computerized Cognitive Training","אימון קוגניטיבי ממוחשב"],
+"CES-D":["Center for Epidemiologic Studies Depression scale","שאלון לדיכאון"],
+"CFA":["Confirmatory Factor Analysis","ניתוח גורמים מאשש"],
+"ChAT":["Choline Acetyltransferase","האנזים שבונה אצטילכולין"],
+"ChR2":["Channelrhodopsin-2","תעלה רגישה לאור כחול שמעוררת נוירון"],
+"CNS":["Central Nervous System","מערכת העצבים המרכזית: המוח ומוח השדרה"],
+"CR":["Conditioned Response","תגובה מותנית"],
+"CS":["Conditioned Stimulus","גירוי מותנה"],
+"CSF":["Cerebrospinal Fluid","נוזל המוח והשדרה"],
+"CT":["Computed Tomography","טומוגרפיה ממוחשבת, צילום רנטגן בפרוסות"],
+"DBS":["Deep Brain Stimulation","גרייה מוחית עמוקה"],
+"DMS":["Delayed Matching to Sample","משימת התאמה לדוגמה אחרי השהיה (זיכרון חזותי)"],
+"DNA":["Deoxyribonucleic Acid","החומר התורשתי, שנמצא בכרומוזומים"],
+"DQ":["Developmental Quotient","מנת הרמה ההתפתחותית"],
+"DRD4":["Dopamine Receptor D4","גן של קולטן דופמין מסוג D4"],
+"DSM-5":["DSM, 5th edition","המהדורה החמישית של המדריך האמריקני לאבחון הפרעות נפשיות"],
+"DSM-IV":["DSM, 4th edition","המהדורה הרביעית של המדריך לאבחון הפרעות נפשיות"],
+"DSM-III":["DSM, 3rd edition","המהדורה השלישית של המדריך לאבחון הפרעות נפשיות"],
+"5-HT1A":["","קולטן סרוטונין מסוג 1A"],
+"5-HT3":["","קולטן סרוטונין מסוג 3, יונוטרופי"],
+"MAO-A":["Monoamine Oxidase A","מונואמין אוקסידאז מסוג A"],
+"MAO-B":["Monoamine Oxidase B","מונואמין אוקסידאז מסוג B"],
+"GPT-4":["Generative Pre-trained Transformer 4","מודל שפה של OpenAI"],
+"DSM":["Diagnostic and Statistical Manual of Mental Disorders","המדריך האמריקני לאבחון הפרעות נפשיות"],
+"DTI":["Diffusion Tensor Imaging","הדמיה של מסילות אקסונים לפי תנועת המים"],
+"EEG":["Electroencephalogram","רישום הפעילות החשמלית של המוח מהקרקפת"],
+"EPSP":["Excitatory Postsynaptic Potential","פוטנציאל פוסט־סינפטי מעורר"],
+"ERA":["English and Romanian Adoptees study","מחקר המאומצים מרומניה לאנגליה"],
+"ERP":["Event-Related Potential","פוטנציאל מעורר: תגובה חשמלית במוח לאירוע מסוים"],
+"FDG":["Fluorodeoxyglucose","גלוקוז רדיואקטיבי שמשמש בסריקת PET"],
+"FDR":["False Discovery Rate","תיקון סטטיסטי להשוואות מרובות"],
+"fMRI":["functional MRI","MRI תפקודי, מודד פעילות לפי רמת החמצן בדם"],
+"GABA":["Gamma-Aminobutyric Acid","גאבא, הנוירוטרנסמיטר המעכב העיקרי"],
+"GABAA":["","קולטן גאבא מסוג A, תעלת כלוריד"],
+"GAD":["Glutamic Acid Decarboxylase","האנזים שבונה גאבא מגלוטמט"],
+"GE":["General Electric","חברת ג'נרל אלקטריק"],
+"GLOBE":["Global Leadership and Organizational Behavior Effectiveness","מחקר בין־לאומי על מנהיגות ותרבות"],
+"GPS":["Global Positioning System","מערכת ניווט לווייני"],
+"HOME":["Home Observation for Measurement of the Environment","תצפית בבית למדידת הסביבה"],
+"IACUC":["Institutional Animal Care and Use Committee","ועדה מוסדית לפיקוח על מחקר בבעלי חיים"],
+"ICD":["International Classification of Diseases","הסיווג הבין־לאומי של מחלות"],
+"ICV":["Intracerebroventricular","מתן לתוך חדרי המוח"],
+"IM":["Intramuscular","הזרקה לתוך שריר"],
+"IP":["Intraperitoneal","הזרקה לחלל הבטן"],
+"IPSP":["Inhibitory Postsynaptic Potential","פוטנציאל פוסט־סינפטי מעכב"],
+"IQ":["Intelligence Quotient","מנת משכל"],
+"IRB":["Institutional Review Board","ועדת אתיקה מוסדית למחקר בבני אדם"],
+"IV":["Intravenous","הזרקה לווריד"],
+"LA":["Long-acting","שחרור ממושך"],
+"LLMs":["Large Language Models","מודלי שפה גדולים"],
+"LMX":["Leader-Member Exchange","תיאוריית חילופי מנהיג־עובד"],
+"LPC":["Least Preferred Coworker","שאלון העמית הפחות מועדף"],
+"LPD":["Letter Position Dyslexia","דיסלקסיית מיקום אותיות"],
+"MAO":["Monoamine Oxidase","מונואמין אוקסידאז, האנזים שמפרק מונואמינים"],
+"MBO":["Management by Objectives","ניהול לפי יעדים"],
+"MDMA":["","אקסטזי"],
+"MDS":["","סוללה ממוחשבת שנותנת מנות לקשב, זיכרון, זיכרון עבודה ותפקוד ניהולי"],
+"AQ":["Attention Quotient","מנת קשב"],
+"EFQ":["Executive Function Quotient","מנת התפקוד הניהולי"],
+"MEG":["Magnetoencephalography","מגנטו־אנצפלוגרפיה, מדידת השדות המגנטיים של המוח"],
+"MMQ":["Multifactorial Memory Questionnaire","שאלון זיכרון רב־גורמי"],
+"MMQ-C":["Multifactorial Memory Questionnaire - Contentment","שביעות רצון מהזיכרון"],
+"MMQ-S":["Multifactorial Memory Questionnaire - Strategy","שימוש באסטרטגיות זיכרון"],
+"MPTP":["","רעלן שהורס נוירונים דופמינרגיים"],
+"MQ":["Memory Quotient","מנת זיכרון כללית"],
+"MRI":["Magnetic Resonance Imaging","הדמיית תהודה מגנטית"],
+"mRNA":["messenger RNA","RNA שליח, העתק של גן שמשמש לבניית חלבון"],
+"NBAS":["Neonatal Behavioral Assessment Scale","סולם ברזלטון להערכת התנהגות יילודים"],
+"NCCP":["National Center for Children in Poverty","המרכז הלאומי לילדים בעוני"],
+"NE":["Norepinephrine","נוראפינפרין"],
+"NICHD":["National Institute of Child Health and Human Development","המכון הלאומי האמריקני לבריאות הילד"],
+"NMDA":["N-methyl-D-aspartate","סוג של קולטן גלוטמט שמעביר סידן"],
+"NpHR":["Halorhodopsin","נשא רגיש לאור צהוב שמעכב נוירון"],
+"OCD":["Obsessive-Compulsive Disorder","הפרעה טורדנית־כפייתית"],
+"OCPD":["Obsessive-Compulsive Personality Disorder","הפרעת אישיות טורדנית־כפייתית"],
+"OECD":["Organisation for Economic Co-operation and Development","הארגון לשיתוף פעולה ולפיתוח כלכלי"],
+"PAG":["Periaqueductal Gray","החומר האפור המרכזי"],
+"PBS":["Public Broadcasting Service","רשת השידור הציבורית האמריקנית"],
+"PCP":["Phencyclidine","פנציקלידין, ״אבק מלאכים״"],
+"PET":["Positron Emission Tomography","טומוגרפיה בפליטת פוזיטרונים"],
+"PHA-L":["Phaseolus vulgaris leucoagglutinin","חומר לסימון קדומני של אקסונים"],
+"PNS":["Peripheral Nervous System","מערכת העצבים ההיקפית"],
+"PSD":["Parental Screen Distraction","הסחת מסך הורית"],
+"RAVLT":["Rey Auditory Verbal Learning Test","מבחן הלמידה המילולית של ריי"],
+"REM":["Rapid Eye Movement","שנת חלומות, שבה העיניים זזות מהר"],
+"RNA":["Ribonucleic Acid","חומצה ריבונוקלאית"],
+"RQ1":["Research Question 1","שאלת המחקר הראשונה"],
+"RQ2":["Research Question 2","שאלת המחקר השנייה"],
+"RQ3":["Research Question 3","שאלת המחקר השלישית"],
+"RQ4":["Research Question 4","שאלת המחקר הרביעית"],
+"RVP":["Rapid Visual Information Processing","משימת קשב מתמשך"],
+"SAT":["Separation Anxiety Test","מבחן חרדת הפרידה"],
+"SC":["Subcutaneous","הזרקה מתחת לעור"],
+"SES":["Socioeconomic Status","מעמד סוציו־אקונומי"],
+"SfN":["Society for Neuroscience","העמותה למדע העצב"],
+"SLT":["Situational Leadership Theory","תיאוריית המנהיגות המצבית"],
+"SMC":["Subjective Memory Complaints","תלונות זיכרון סובייקטיביות"],
+"SQUID":["Superconducting Quantum Interference Device","גלאי רגיש במיוחד לשדות מגנטיים"],
+"SR":["Slow Release","שחרור איטי"],
+"SSP":["Spatial Span","משימת טווח זיכרון מרחבי"],
+"SSRI":["Selective Serotonin Reuptake Inhibitor","מעכב סלקטיבי של קליטה חוזרת של סרוטונין"],
+"SSS":["Stanford Sleepiness Scale","סולם הישנוניות של סטנפורד, ישנוניות ברגע"],
+"STAI-S":["State-Trait Anxiety Inventory - State","שאלון חרדת מצב"],
+"SVZ":["Subventricular Zone","האזור התת־חדרי"],
+"THC":["Tetrahydrocannabinol","החומר הפעיל בקנאביס"],
+"THCCOOH":["","תוצר הפירוק של THC שנמדד בבדיקה"],
+"TMN":["Tuberomammillary Nucleus","גרעין הפקעת הדדי"],
+"TMS":["Transcranial Magnetic Stimulation","גרייה מגנטית חוצת גולגולת"],
+"UCR":["Unconditioned Response","תגובה לא מותנית"],
+"UCS":["Unconditioned Stimulus","גירוי לא מותנה"],
+"VMH":["Ventromedial Hypothalamus","ההיפותלמוס הגחוני־מדיאלי"],
+"VRM":["Verbal Recognition Memory","זיכרון זיהוי מילולי"],
+"VTA":["Ventral Tegmental Area","אזור הטגמנטום הגחוני"],
+"VZ":["Ventricular Zone","האזור החדרי"],
+"WMQ":["Working Memory Quotient","מנת זיכרון העבודה"],
+"5-HT":["5-hydroxytryptamine","סרוטונין"],
+"2-DG":["2-deoxyglucose","גלוקוז מסומן שנקלט ולא מתפרק"],
+"L-DOPA":["","מולקולת־הקדם של דופמין"],
+"6-OHDA":["6-hydroxydopamine","רעלן שהורס נוירונים דופמינרגיים ונוראדרנרגיים"]
+};
+const ACR_RE=new RegExp("(?<![A-Za-z0-9])(?<![A-Za-z0-9]-)("+Object.keys(ACR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[-]/g,"\\-")).join("|")+")(?![A-Za-z0-9])(?!-[A-Za-z0-9])","g");
+const acrText=k=>{const [en,he]=ACR[k];return en?`${he}; <bdi dir="ltr">${en}</bdi>`:he};
+function acrExpand(html){
+  const plain=html.replace(/<[^>]+>/g," ");const seen=new Set();
+  for(const k of Object.keys(ACR)){const [en,he]=ACR[k];if((he&&plain.includes(he))||(en&&plain.toLowerCase().includes(en.toLowerCase())))seen.add(k)}
+  let inSvg=0;
+  return html.split(/(<svg[\s\S]*?<\/svg>|<[^>]+>)/).map(p=>{if(p.startsWith("<"))return p;
+    return p.replace(ACR_RE,(m,k,off,str)=>{if(seen.has(k))return m;seen.add(k);
+      const before=str.slice(0,off),inP=before.lastIndexOf("(")>before.lastIndexOf(")");
+      return inP?`<bdi class="ak">${m}</bdi>: ${acrText(k)}`:`<bdi class="ak">${m}</bdi> <span class="acr">(${acrText(k)})</span>`})}).join("");
+}
+function acrNote(...texts){const s=texts.join(" "),f=new Set();let m;ACR_RE.lastIndex=0;while((m=ACR_RE.exec(s)))f.add(m[1]);
+  return f.size?`<div class="acrnote"><b>ראשי תיבות:</b> ${[...f].map(k=>`<bdi class="ak">${k}</bdi> = ${acrText(k)}`).join(" · ")}</div>`:""}
+const T=[
+ {id:"t1",icon:"target",title:"המפה: איפה אנחנו ואיפה פועלים",blocks:[
+  {h:"ארבעת השלבים של ניהול השיווק",html:`${def("על מה הנושא",`לפני שצוללים לניתוח, רואים את כל הדרך: מה עושים קודם, מה אחר כך, ואיפה השיעור הזה נמצא.<br><b>מה נלמד כאן:</b> ניתוח · אסטרטגיה · טקטיקה · בקרה`)}${sl("שקף 2")}${ex("לאורך הלומדה נלווה את <b>נועם</b>, שרוצה לפתוח בית קפה. הסיפור שלו הוא המחשה ולא חלק מהמצגת.")}${fig("plan60","תוכנית הקורס, לפי שקף 2")}<p><b>איך לקרוא את התרשים:</b> מתחילים מימין. כל שלב נשען על מה שלפניו, והחץ התחתון (בקרה) מחזיר להתחלה.</p>${tiles([["data","שלב 1: ניתוח","Analysis","מזהים את המרכיבים, אוספים נתונים ומסיקים מהם מסקנות. הכלים: 5C, SWOT (חוזקות, חולשות, הזדמנויות ואיומים), פורטר וניתוח לקוחות.","נועם סופר כמה בתי קפה יש בשכונה ושואל תושבים מה חסר להם."],["target","שלב 2: אסטרטגיה","Strategy","מגדירים יעדים כתוצאה משלב הניתוח. הכלים: פילוח, Segmentation (לחלק את השוק לקבוצות), טרגוט, Targeting (לבחור לאיזו קבוצה לפנות) ומיצוב, Positioning (איך רוצים להיתפס בעיני הלקוחות).","נועם מחליט לפנות לסטודנטים, ולהיות ״המקום לשבת וללמוד״."],["gear","שלב 3: טקטיקה","Tactics","מגדירים יעדי פעולה, כנגזרת של האסטרטגיה. הכלי: תמהיל השיווק, 4P: מוצר, מחיר, קידום והפצה (Product, Price, Promotion, Place).","נועם קובע תפריט, מחירים, פרסום ושעות פתיחה."],["cycle","שלב 4: בקרה","Control","בודקים את מה שקרה וחוזרים לניתוח.","אחרי חודשיים נועם רואה שהסטודנטים לא מגיעים בבוקר, וחוזר לבדוק למה."]])}${rem("הסדר חשוב: <b>קודם מנתחים</b>, אחר כך קובעים יעדים, ורק אז מחליטים על פעולות.")}`,q:"e1"},
+  {h:"שלוש רמות של ניתוח סביבות",html:`${sl("שקפים 3, 6, 12")}<p>את הסביבה העסקית מנתחים ב־<b>שלוש רמות</b>, כמו שלושה עיגולים זה בתוך זה: מהחברה עצמה במרכז, ועד העולם הרחב בחוץ. המרצה חוזרת לתרשים הזה בכל פעם שעוברים רמה.</p>${fig("rings60","שלוש רמות של ניתוח סביבות")}${tiles([["building","חברה","Company","העיגול הפנימי: החזון, הייעוד, הבעלים והמשאבים.","החיסכון של נועם, הניסיון שלו כבריסטה, והרעיון שמניע אותו."],["people","סביבה קרובה","Micro","העיגול האמצעי: לקוחות, ספקים, שותפים, מפיצים ומתחרים.","קולה הקפה, המאפייה, חברת המשלוחים ובית הקפה שמעבר לכביש."],["split","סביבה רחוקה","Macro","העיגול החיצוני: סביבה כלכלית, פוליטית, חוקית, טבעית, טכנולוגית וחברתית־תרבותית.","מיתון במשק, חוק חדש לגבי כלים חד־פעמיים."]])}${rem("שאלה שעוזרת לשייך: <b>זה שלי?</b> חברה. <b>זה מישהו שאני עובד איתו או מולו?</b> סביבה קרובה. <b>זה משפיע על כולם, גם על המתחרים שלי?</b> סביבה רחוקה.")}`,q:"e2"}
+ ]},
+ {id:"t2",icon:"split",title:"הסביבה הרחוקה: מגמות ו־PESTEL",blocks:[
+  {h:"זיהוי מגמות: מגמת על, מגמה ואופנה",html:`${def("על מה הנושא",`בסביבה הרחוקה (מאקרו) מחפשים מה משתנה בעולם, וכמה זמן השינוי יחזיק.<br><b>מה נלמד כאן:</b> מגמת על · מגמה · אופנה · PESTEL`)}${sl("שקף 4")}${fig("rings60f","אנחנו בעיגול החיצוני")}<p>לא כל שינוי שווה השקעה. לכן שואלים שתי שאלות: <b>כמה זמן זה יימשך?</b> ו<b>אפשר לחזות את זה?</b></p>${tiles([["chart","מגמת על","Megatrend","שינויים איטיים שהשפעתם ארוכת טווח: 7 עד 10 שנים.","בשקף: ״גיל הזהב״, כלומר הגיל השלישי."],["sprout","מגמה","Trend","רצף אירועים בעלי תנופה ועמידות. יש לו כיוון, והוא לא נעלם מהר.","בשקף: תמונה של ריצה על החוף, פעילות גופנית."],["cycle","אופנה","Fashion","קצרת מועד ולא ניתנת לחיזוי.","בשקף: זומבה."]])}${fig("trend60","איור המחשה: איך כל אחת נראית לאורך זמן")}<p><b>איך לקרוא את האיור:</b> הציר האופקי הוא זמן. מגמת על עולה לאט ובהתמדה, מגמה תופסת תאוצה ומחזיקה, ואופנה (הקו המקווקו) קופצת ונופלת.</p>${ex("המחשה: נועם שם לב שפתאום כולם מזמינים משקה צבעוני אחד מהרשתות. אם זו <b>אופנה</b>, לא כדאי לקנות בשבילה מכונה יקרה. אם יותר ויותר אנשים עובדים מחוץ למשרד לאורך שנים, זה כבר משהו לבנות עליו את העסק.")}`,q:"e3"},
+  {h:"PESTEL: שש הזוויות של הסביבה הרחוקה",html:`${sl("שקף 5")}<p><b>PESTEL</b> הוא רשימת בדיקה: שש אותיות, שש זוויות להסתכל בהן על הסביבה הרחוקה, כדי לא לפספס תחום.</p>${fig("pestel60","PESTEL, בצבעים של השקף")}${tiles([["scales","P · פוליטי","Political","ממשלה ויחסים בין מדינות.","יציבות פוליטית · מדיניות סחר · סנקציות כלכליות · יחסים בינלאומיים · מיסוי לעידוד יצוא."],["pie","E · כלכלי","Economic","כמה כסף יש ואיך מוציאים אותו.","מיתון או צמיחה · כוח קנייה · התפלגות הכנסה · רמות מחירים · חסכונות · הוצאות · זמינות אשראי · שער חליפין."],["people","S · חברתי","Social","מי האנשים ובמה הם מאמינים.","גודל אוכלוסייה · קצב גידול · תמהיל גילאים · אתני (מיעוטים) · ערכים · נורמות · אמונות."],["phone","T · טכנולוגי","Technology","מה הטכנולוגיה מאפשרת.","פיתוחים חדשים · אבטחת מידע · תשתיות תקשורת · מסחר דיגיטלי · בינה מלאכותית."],["leaf","E · סביבתי","Environmental","הטבע ומה שלוקחים ממנו.","חומרי גלם · אנרגיה · זיהום · משאבי טבע · איכות הסביבה."],["doc","L · משפטי","Legal","מה מותר ומה חובה.","חוקים · רגולציה · תקני בטיחות · דיני איכות סביבה · קבוצות עניין ציבורי (לובי) · חוקי נגישות · זכויות יוצרים · הגנת הצרכן."]])}<p><b>זוגות שמתבלבלים בהם</b> (כך הם משויכים בשקף):</p><div class="tw"><table><tr><th>הפריט</th><th>שייך ל</th><th>ולא ל</th></tr><tr><td>דיני איכות סביבה</td><td><b>L</b></td><td>E הסביבתי</td></tr><tr><td>זיהום, איכות הסביבה</td><td><b>E</b> הסביבתי</td><td>L</td></tr><tr><td>מיסוי לעידוד יצוא</td><td><b>P</b></td><td>E הכלכלי</td></tr><tr><td>שער חליפין</td><td><b>E</b> הכלכלי</td><td>P</td></tr><tr><td>חומרי גלם</td><td><b>E</b> הסביבתי</td><td>E הכלכלי</td></tr><tr><td>אבטחת מידע</td><td><b>T</b></td><td>L</td></tr></table></div>${rem("כש״סביבה״ ו״חוק״ מופיעים יחד: <b>דין</b> על הסביבה שייך ל־L, והמצב של <b>הטבע עצמו</b> שייך ל־E הסביבתי.")}`,q:"e4"}
+ ]},
+ {id:"t3",icon:"hand",title:"הסביבה הקרובה: מתחרים ופורטר",blocks:[
+  {h:"מי הם המתחרים?",html:`${def("על מה הנושא",`עוברים לעיגול האמצעי. קודם מגדירים באיזה ענף אנחנו, ואז בודקים כמה הענף מושך.<br><b>מה נלמד כאן:</b> ענף · מה רוצים לדעת על מתחרים · חמשת הכוחות`)}${sl("שקף 8")}${fig("rings60n","אנחנו בעיגול האמצעי")}${def("מושג מפתח",`<mark>ענף</mark> ${E("Industry")}: שם כולל לכל קבוצת הפירמות המציעות מוצרים או סוגי מוצרים שהם <b>תחליפים קרובים</b>.<br><b>במילים פשוטות:</b> כל מי שהלקוח יכול לקנות ממנו כמעט את אותו דבר במקומך.`)}<p>הפירמה צריכה <b>להחליט באיזה ענף היא מתמודדת</b>, כי רק אז ברור מי המתחרים שלה. ואז רוצים לדעת עליהם חמישה דברים:</p><ol><li>מי הם?</li><li>מה <b>האסטרטגיות</b> שלהם?</li><li>מה <b>היעדים</b> שלהם?</li><li>מה <b>החוזקות והחולשות</b> שלהם?</li><li>מה <b>דפוסי התגובה</b> שלהם?</li></ol>${ex("המחשה: אם נועם אומר ״אני בענף בתי הקפה״, המתחרים הם בתי הקפה בשכונה. אם הוא אומר ״אני בענף מקומות ללמוד בהם״, גם הספרייה היא מתחרה. דפוס תגובה: מה בית הקפה ממול יעשה אם נועם יוריד מחיר?")}`,q:"e5"},
+  {h:"חמשת הכוחות של פורטר",html:`${sl("שקף 7")}<p>המודל של פורטר בוחן את <b>אטרקטיביות הענף</b>, כלומר כמה משתלם להיות בו. כל אחד מחמשת הכוחות הוא <b>איום</b> שיכול להקטין את האטרקטיביות.</p>${fig("porter60","חמשת הכוחות של פורטר, לפי שקף 7")}<p><b>איך לקרוא את התרשים:</b> במרכז התחרות הקיימת. ארבעה כוחות ״לוחצים״ עליה מארבעה כיוונים.</p>${tiles([["split","יריבות בין המתחרים","Rivalry","עוצמת התחרות בין מי שכבר בענף.","כמה קשה נלחמים בתי הקפה זה בזה."],["sprout","מתמודדים חדשים","New entrants","מידת האיום שבכניסת מתמודדים חדשים. קשור לחסמי כניסה וחסמי יציאה.","רשת גדולה שוקלת לפתוח סניף ברחוב."],["factory","כוח המיקוח של ספקים","Suppliers","מידת האיום הנובע מהכוח של מי שמוכר לענף להשפיע על התנאים.","קולה הקפה היחיד באזור מעלה מחיר."],["people","כוח המיקוח של לקוחות","Customers","מידת האיום הנובע מהכוח של הקונים להשפיע על התנאים.","ועד הסטודנטים דורש הנחה, אחרת יעבור למקום אחר."],["copies","מוצרים תחליפיים","Substitutes","מידת האיום שבמוצרים אחרים שיכולים לבוא במקום.","מכונת קפה ביתית במקום קפה בבית קפה."]])}<p>המצגת לא מפרטת ממה נובע כוח המיקוח של ספקים ושל לקוחות. את <b>היריבות</b> ואת <b>הניידות</b> היא כן מפרטת, בנושא הבא.</p>${rem("שימו לב להבדל: <b>מתמודד חדש</b> הוא עוד פירמה בענף שלכם. <b>תחליף</b> הוא פתרון אחר לאותו צורך.")}`,q:"e6"}
+ ]},
+ {id:"t4",icon:"scales",title:"בתוך הענף: יריבות, מבנה וניידות",blocks:[
+  {h:"עוצמת היריבות בין המתחרים",html:`${def("על מה הנושא",`מתקרבים לשני כוחות של פורטר: כמה חזקה התחרות, ומה מקל או מקשה להיכנס לענף ולצאת ממנו.<br><b>מה נלמד כאן:</b> גורמי היריבות · מבנה ענפי · חסמי כניסה ויציאה`)}${sl("שקף 9")}${fig("porter60r","אנחנו בכוח המרכזי: יריבות")}<p>עוצמת היריבות מושפעת מ<b>שלושה דברים</b>:</p>${tiles([["copies","מספר המוכרים ורמת הבידול","Structure","כמה מוכרים יש, וכמה המוצרים שלהם שונים זה מזה. מכאן נגזר מבנה הענף: מונופול, אוליגופול או תחרות.",""],["people","מאפייני המתחרים","Competitors","כוחם ויחסי הכוחות בענף, יכולת צמיחה, יכולת תגובה, יכולת לשרוד משברים ומידת התוקפנות.",""],["chart","מידת הצמיחה בענף","Growth","בענף עם צמיחה נמוכה התחרות קשה יותר.","כשהעוגה לא גדלה, אפשר לגדול רק על חשבון מישהו אחר."]])}<p><b>איך יריבות עזה נראית בשטח:</b></p><ul><li>הרחבה מתמדת בשירות לקוחות</li><li>השקות מוצרים בתכיפות רבה</li><li>קרבות פרסום</li><li>מלחמות מחירים קשות</li></ul>`,q:"e7"},
+  {h:"מבנה ענפי: מונופול, אוליגופול, תחרות",html:`${sl("שקף 10")}<p>שתי שאלות קובעות את המבנה: <b>כמה מתחרים יש?</b> ו<b>כמה המוצרים שלהם שונים זה מזה (רמת בידול)?</b></p>${fig("market60","מחברה אחת ועד מתחרים רבים")}<div class="tw"><table><tr><th>מבנה</th><th>כמה מתחרים</th><th>בידול</th></tr><tr><td><b>מונופול</b></td><td>חברה אחת שמספקת מוצר מסוים באזור מסוים, ומחזיקה יותר מ־50% מהשוק</td><td>-</td></tr><tr><td><b>מונופול טהור</b></td><td>רק משווק אחד</td><td>אין ממה לבדל</td></tr><tr><td><b>אוליגופול טהור</b></td><td>מעט חברות גדולות</td><td>אין בידול</td></tr><tr><td><b>אוליגופול מבודל</b></td><td>מעט חברות גדולות</td><td>בידול חלקי: איכות, תכונות, עיצוב או שירותים</td></tr><tr><td><b>תחרות טהורה</b></td><td>מתחרים רבים, נתח קטן לכל אחד</td><td>אין בידול, המחירים זהים</td></tr><tr><td><b>תחרות מונופוליסטית</b></td><td>מתחרים רבים, נתח קטן לכל אחד</td><td>בידול מלא או חלקי, על ידי מיקוד בפלחי שוק</td></tr></table></div>${tiles([["building","דוגמאות למונופול","מהשקף","חברת החשמל, מקורות, רשות שדות התעופה, רכבת ישראל."],["factory","דוגמאות לאוליגופול","מהשקף","טהור: תחנות דלק, נפט, פלדה. מבודל: מצלמות, סיגריות."],["cart","דוגמאות לתחרות","מהשקף","טהורה: חומרי גלם. מונופוליסטית: מסעדות, סלונים ליופי."]])}<p><b>איך מחליטים:</b></p><ul><li>חברה אחת מחזיקה יותר מחצי מהשוק? <b>מונופול</b>. אין שום משווק אחר? <b>מונופול טהור</b>.</li><li>מעט חברות גדולות? <b>אוליגופול</b>. המוצרים שונים: מבודל. דומים: טהור.</li><li>מתחרים רבים? <b>תחרות</b>. המוצרים שונים: מונופוליסטית. זהים: טהורה.</li></ul>${rem("״תחרות <b>מונופוליסטית</b>״ היא לא מונופול! יש בה מתחרים רבים, וכל אחד מנסה להיות מיוחד בעיני פלח שוק.")}`,q:"e8"},
+  {h:"הניידות בענף: חסמי כניסה ויציאה",html:`${sl("שקף 11")}${fig("porter60e","אנחנו בכוח: מתמודדים חדשים")}<p><b>ניידות</b> היא כמה קל לפירמות לנוע אל הענף וממנו. שני סוגי חסמים קובעים אותה.</p>${def("מושג מפתח",`<mark>חסמי כניסה</mark> ${E("Entry barriers")}: <b>עד כמה קל להיכנס לתחום ולפתוח פירמה חדשה?</b> למשל: דרישות הון, יתרונות לגודל, דרישות פטנט ורישוי, בידול מוצרים, נדירות של מקום, חומרי גלם או מפיצים, בעלות על טכנולוגיה.`)}${def("מושג מפתח",`<mark>חסמי יציאה</mark> ${E("Exit barriers")}: <b>עד כמה קל לצאת מהתחום ולסגור את הפירמה?</b> למשל: התחייבות משפטית (חוזים) או מוסרית, מחסום רגשי, הגבלות ממשלתיות, ערך נמוך למימוש נכסים.`)}<p>השקף שואל: <b>מתי הניידות הכי גבוהה, ומתי הכי נמוכה?</b> התשובה נובעת מההגדרות:</p>${fig("mobil60","ניידות לפי שני החסמים")}<p><b>איך לקרוא את התרשים:</b> השורה העליונה היא חסמי כניסה נמוכים, והעמודה הימנית היא חסמי יציאה נמוכים. כשגם להיכנס קל וגם לצאת קל, הניידות בשיאה. כששניהם קשים, היא בשפל.</p>${ex("המחשה: דוכן קפה נייד: מעט הון להתחיל ואפשר למכור את העגלה מחר. מפעל פלדה: הון עצום להקים, וציוד שקשה למכור אם סוגרים.")}`,q:"e9"}
+ ]},
+ {id:"t5",icon:"building",title:"ניתוח החברה: 5C, חזון, ייעוד וערכים",blocks:[
+  {h:"מודל 5C",html:`${def("על מה הנושא",`חוזרים למרכז העיגולים, אל החברה עצמה: מה היא יודעת, לאן היא רוצה להגיע, ולפי מה היא פועלת.<br><b>מה נלמד כאן:</b> 5C · שאלות ניתוח החברה · ייעוד · ערכים · חזון`)}${sl("שקף 13")}<p><b>5C</b> הוא כלי שמרכז את ניתוח הסביבה בחמש מילים שמתחילות ב־C. כל שאר השקפים בחלק הזה צוללים אל ה־C הראשון: <b>Company</b>.</p>${fig("fivec60","חמשת ה־C")}${tiles([["building","Company","החברה: מה יש לנו ומה אנחנו רוצים."],["people","Customers","הלקוחות: מי קונה."],["link","Collaborators","השותפים: מי עובד איתנו."],["split","Context","ההקשר: התנאים הרחבים שבהם פועלים."],["scales","Competition","התחרות: מי מתחרה בנו."]])}${rem("כך אפשר לחבר בין השקפים: ההקשר (<span class=en>Context</span>) מקביל לסביבה הרחוקה. הלקוחות, השותפים והתחרות נמצאים בסביבה הקרובה.")}`,q:"e10"},
+  {h:"מחזון לאסטרטגיה: שואלים על החברה",html:`${sl("שקף 14")}${fig("rings60c","אנחנו בעיגול הפנימי")}<p>ניתוח החברה מתחיל בארבע שאלות:</p><ol><li><b>לאן</b> החברה רוצה להתפתח?</li><li>מה החברה <b>יודעת</b> לעשות?</li><li>מה החברה <b>לא יודעת</b> לעשות?</li><li>מה <b>האלטרנטיבות</b> שעומדות בפניה?</li></ol><p>והמרצה מוסיפה שאלה לדיון: <b>מהיכן אפשר להשיג את המידע?</b></p>${ex("המחשה: נועם רוצה שלושה סניפים (לאן), יודע להכין קפה (יודע), לא יודע לנהל עובדים (לא יודע), ויכול להביא שותף או להישאר עם סניף אחד (אלטרנטיבות).")}`,q:"e11"},
+  {h:"למה צריך חזון, ומה הופך אותו לטוב",html:`${sl("שקף 15")}<p><b>מדוע חשוב ליצור חזון?</b> הוא:</p><ul><li>קובע את <b>כיוון</b> הארגון ומתמקד ב<b>עתיד</b> הפירמה</li><li>מספק קווים מנחים ל<b>קבלת החלטות</b></li><li>מייצר בסיס ל<b>יישור קו</b></li><li>מעודד <b>שינוי מיטיב</b></li><li>מעצב <b>אסטרטגיה</b></li><li>מאפשר <b>אבולוציה ושיפור מתמיד</b></li></ul><p><b>חזון מוגדר היטב</b> עומד בארבעה תנאים:</p>${tiles([["target","מספר מוגבל של מטרות","מתייחס לכמה מטרות בודדות, לא להכול."],["scales","מדיניות וערכים","מגדיר מדיניות וערכים שיש לכבד."],["lock","גבולות התחרות","תוחם את גבולות התחרות: איפה מתחרים ואיפה לא."],["bulb","קצר, זכיר, מרגש","אפשר לזכור אותו, והוא מעורר משהו."]])}`,q:"e12"},
+  {h:"ייעוד, ערכים וחזון: מה ההבדל",html:`${sl("שקפים ⁦16–17⁩")}<p>שלושה מושגים קרובים. כדאי לזכור את השאלה שכל אחד עונה עליה: <b>ייעוד</b>: למה אנחנו קיימים? <b>ערכים</b>: איך מתנהגים בדרך? <b>חזון</b>: איך נראה העתיד שאנחנו שואפים אליו?</p>${def("מושג מפתח",`<mark>ייעוד</mark> ${E("Mission")}: מטרת היסוד שלשמה קיים הארגון, <b>מעבר לעשיית רווחים</b>: הערך הספציפי שהפירמה מספקת לשוק שלה ושמצדיק את קיומה. הייעוד מגדיר את <b>הסיבה הפורמלית</b> לקיום הארגון ואת <b>הפעולות המרכזיות</b> שיבטיחו את קיומו לאורך זמן.`)}${def("מושג מפתח",`<mark>ערכים</mark> ${E("Values")}: הכוונה לאנשים <b>כיצד לפעול בהווה</b> ובאיזו רוח. יש ערכים שמשמשים <b>גבולות גזרה</b>: לא כל הדרכים כשרות למימוש החזון, והם מבהירים מה אסור לעשות.`)}${def("מושג מפתח",`<mark>חזון</mark> ${E("Vision")}: תמונה אידילית ואופטימלית של <b>עתיד</b> החברה, שטוב לכולם: בעלי המניות, הלקוחות, העובדים, הקהילה והאנושות. רוב ההנהלות לא מצפות שיתממש אי פעם, אלא ישמש <b>כוכב צפון</b>. הוא מגדיר את <b>הזהות הארגונית</b> ואת המשמעות המיוחדת לעשייה. הוא <b>לא מגדיר מה עושים</b>, אלא את הערכים והעקרונות המנחים, ומשמש מקור השראה.`)}<div class="ex"><span class="lbl">המשפט מהשקף</span><p>״חזון הוא המצפן המצביע על הכיוון והאופן שבו נעשים הדברים״ (מצפן, מצפון).</p></div>${ex("המחשה לנועם. <b>ייעוד:</b> לתת לסטודנטים מקום שקט וזול ללמוד ולשתות קפה. <b>ערך:</b> לא מגרשים מי שיושב שעות עם כוס אחת. <b>חזון:</b> שאף סטודנט בארץ לא ילמד לבד.")}`,q:"e13"}
+ ]}
+];
+const Q={"e1": {"t": "t1", "v": [{"q": "נועם אסף נתונים על השכונה, ועכשיו הוא קובע אילו יעדים נגזרים מהם. באיזה שלב הוא?", "a": "אסטרטגיה", "w": ["ניתוח נתונים", "טקטיקה", "בקרה"], "e": "אסטרטגיה היא הגדרת יעדים כתוצאה משלב הניתוח. איסוף הנתונים עצמו הוא ניתוח, ויעדי פעולה הם טקטיקה. 📖 לחזרה: במצגת שקף 2 · בלומדה: נושא 1 · המפה."}, {"q": "חברה קובעת מחיר, ערוץ הפצה ופרסום, על סמך מיצוב שכבר הוחלט. איזה שלב זה?", "a": "טקטיקה", "w": ["אסטרטגיה", "ניתוח", "בקרה"], "e": "טקטיקה היא הגדרת יעדי פעולה כנגזרת של האסטרטגיה, עם תמהיל השיווק (4P). המיצוב עצמו שייך לאסטרטגיה. 📖 לחזרה: במצגת שקף 2 · בלומדה: נושא 1 · המפה."}]}, "e2": {"t": "t1", "v": [{"q": "איזה צירוף של כלים שייך כולו לשלב הניתוח?", "a": "5C, SWOT ופורטר", "w": ["פילוח, טרגוט ו־SWOT", "5C, מיצוב ופורטר", "SWOT, פורטר ו־4P"], "e": "כלי הניתוח הם 5C, SWOT, פורטר וניתוח לקוחות. פילוח, טרגוט ומיצוב הם אסטרטגיה, ו־4P הוא טקטיקה. 📖 לחזרה: במצגת שקף 2 · בלומדה: נושא 1 · המפה."}, {"q": "איזה כלי לא שייך לשלב האסטרטגיה?", "a": "ניתוח לקוחות", "w": ["פילוח השוק", "טרגוט (Targeting)", "מיצוב"], "e": "ניתוח לקוחות שייך לשלב הניתוח. פילוח, טרגוט ומיצוב הם שלושת הכלים של שלב האסטרטגיה. 📖 לחזרה: במצגת שקף 2 · בלומדה: נושא 1 · המפה."}]}, "e3": {"t": "t1", "v": [{"q": "איזה מהבאים שייך לרמת החברה?", "a": "הבעלים והמשאבים", "w": ["הספקים והמפיצים", "הלקוחות והשותפים", "החוקים והטכנולוגיה"], "e": "רמת החברה כוללת חזון, ייעוד, בעלים ומשאבים. ספקים, מפיצים, לקוחות ושותפים הם סביבה קרובה. חוקים וטכנולוגיה הם סביבה רחוקה. 📖 לחזרה: במצגת שקף 3 · בלומדה: נושא 1 · המפה."}, {"q": "חברת המשלוחים שמפיצה את המוצרים של העסק שייכת ל:", "a": "סביבה קרובה", "w": ["רמת החברה", "סביבה רחוקה", "שלב הטקטיקה"], "e": "מפיצים הם חלק מהסביבה הקרובה, יחד עם לקוחות, ספקים, שותפים ומתחרים. 📖 לחזרה: במצגת שקף 3 · בלומדה: נושא 1 · המפה."}]}, "e4": {"t": "t1", "v": [{"q": "איזה זוג כולל פריט מהסביבה הקרובה ופריט מהסביבה הרחוקה, בסדר הזה?", "a": "ספקים; סביבה טבעית", "w": ["סביבה כלכלית; מתחרים", "משאבים; לקוחות", "חזון; סביבה חוקית"], "e": "ספקים הם סביבה קרובה, וסביבה טבעית היא סביבה רחוקה. משאבים וחזון שייכים לחברה. 📖 לחזרה: במצגת שקף 3 · בלומדה: נושא 1 · המפה."}, {"q": "שינוי משפיע באותו אופן על העסק ועל כל המתחרים שלו, כמו מיתון. באיזו רמה מנתחים אותו?", "a": "סביבה רחוקה", "w": ["סביבה קרובה", "רמת החברה", "כוחות הספקים"], "e": "מיתון הוא חלק מהסביבה הכלכלית, ולכן שייך לסביבה הרחוקה. 📖 לחזרה: במצגת שקף 3 · בלומדה: נושא 1 · המפה."}]}, "e5": {"t": "t2", "v": [{"q": "שינוי איטי, שהשפעתו נמשכת כ־7 עד 10 שנים. מה זה?", "a": "מגמת על", "w": ["מגמה יציבה", "אופנה", "ניידות"], "e": "מגמות על הן שינויים איטיים שהשפעתם ארוכת טווח, 7 עד 10 שנים. מגמה מוגדרת כרצף אירועים בעלי תנופה ועמידות. 📖 לחזרה: במצגת שקף 4 · בלומדה: נושא 2 · מגמות ו־PESTEL."}, {"q": "צעצוע מסוים כובש את השוק בתוך שבועות, בלי שאיש צפה את זה, ונעלם אחרי חודשיים. זו:", "a": "אופנה", "w": ["מגמה", "מגמת על", "סביבה קרובה"], "e": "אופנה היא קצרת מועד ולא ניתנת לחיזוי. 📖 לחזרה: במצגת שקף 4 · בלומדה: נושא 2 · מגמות ו־PESTEL."}]}, "e6": {"t": "t2", "v": [{"q": "מה מבדיל בין מגמה לאופנה לפי ההגדרות?", "a": "למגמה יש תנופה ועמידות", "w": ["אופנה נמשכת 7 עד 10 שנים", "מגמה לא ניתנת לחיזוי", "אופנה היא שינוי איטי"], "e": "מגמה היא רצף אירועים בעלי תנופה ועמידות. אופנה קצרת מועד ולא ניתנת לחיזוי. 📖 לחזרה: במצגת שקף 4 · בלומדה: נושא 2 · מגמות ו־PESTEL."}, {"q": "איזו דוגמה הופיעה בשקף לצד מגמת על?", "a": "גיל הזהב", "w": ["זומבה", "ריצה על החוף", "מסחר דיגיטלי"], "e": "ליד מגמות על מופיע ״גיל הזהב״. ליד מגמה תמונת ריצה, וליד אופנה זומבה. 📖 לחזרה: במצגת שקף 4 · בלומדה: נושא 2 · מגמות ו־PESTEL."}]}, "e7": {"t": "t2", "v": [{"q": "הממשלה מציעה הקלת מס ליצואנים כדי לעודד יצוא. באיזו אות של PESTEL זה מופיע?", "a": "P - פוליטי", "w": ["E - כלכלי", "L - משפטי", "T - טכנולוגי"], "e": "בשקף, מיסוי לעידוד יצוא מופיע תחת הפוליטי. זה מתבלבל בקלות עם הכלכלי. 📖 לחזרה: במצגת שקף 5 · בלומדה: נושא 2 · מגמות ו־PESTEL."}, {"q": "שער הדולר קפץ והיבוא התייקר. לאיזה תחום ב־PESTEL זה שייך?", "a": "E - כלכלי", "w": ["P - פוליטי", "L - משפטי", "E - סביבתי"], "e": "שער חליפין מופיע תחת הכלכלי, יחד עם כוח קנייה, אשראי ורמות מחירים. 📖 לחזרה: במצגת שקף 5 · בלומדה: נושא 2 · מגמות ו־PESTEL."}]}, "e8": {"t": "t2", "v": [{"q": "נחקק דין שמטיל קנס על מפעל שמזהם נחל. לאיזה תחום ב־PESTEL שייך הדין?", "a": "L - משפטי", "w": ["E - סביבתי", "P - פוליטי", "E - כלכלי"], "e": "דיני איכות סביבה מופיעים תחת המשפטי. הזיהום עצמו שייך לסביבתי. 📖 לחזרה: במצגת שקף 5 · בלומדה: נושא 2 · מגמות ו־PESTEL."}, {"q": "מחסור בחומר גלם טבעי שהמפעל תלוי בו. לאיזה תחום ב־PESTEL?", "a": "E - סביבתי", "w": ["E - כלכלי", "T - טכנולוגי", "L - משפטי"], "e": "חומרי גלם ומשאבי טבע מופיעים תחת הסביבתי. 📖 לחזרה: במצגת שקף 5 · בלומדה: נושא 2 · מגמות ו־PESTEL."}]}, "e9": {"t": "t2", "v": [{"q": "איזה פריט שייך ל־T הטכנולוגי ולא לתחום המשפטי?", "a": "אבטחת מידע", "w": ["זכויות יוצרים", "הגנת הצרכן", "תקני בטיחות"], "e": "אבטחת מידע מופיעה תחת הטכנולוגי. שלושת האחרים מופיעים תחת המשפטי. 📖 לחזרה: במצגת שקף 5 · בלומדה: נושא 2 · מגמות ו־PESTEL."}, {"q": "קבוצות עניין ציבורי (לובי) מופיעות בשקף תחת:", "a": "L - משפטי", "w": ["P - פוליטי", "S - חברתי", "E - כלכלי"], "e": "בשקף הלובי מופיע תחת המשפטי, אף שנשמע פוליטי. 📖 לחזרה: במצגת שקף 5 · בלומדה: נושא 2 · מגמות ו־PESTEL."}]}, "e10": {"t": "t2", "v": [{"q": "איזה צירוף שייך כולו ל־S החברתי?", "a": "תמהיל גילאים, נורמות, אמונות", "w": ["קצב גידול, כוח קנייה, ערכים", "ערכים, חסכונות, מיעוטים", "גודל אוכלוסייה, הוצאות, נורמות"], "e": "כוח קנייה, חסכונות והוצאות שייכים לכלכלי. 📖 לחזרה: במצגת שקף 5 · בלומדה: נושא 2 · מגמות ו־PESTEL."}, {"q": "איזה פריט ב־PESTEL אינו כלכלי?", "a": "קצב הגידול", "w": ["התפלגות הכנסה", "זמינות אשראי", "מיתון או צמיחה"], "e": "קצב גידול (של האוכלוסייה) מופיע תחת החברתי. 📖 לחזרה: במצגת שקף 5 · בלומדה: נושא 2 · מגמות ו־PESTEL."}]}, "e11": {"t": "t3", "v": [{"q": "לפי ההגדרה, מי נמצא באותו ענף?", "a": "פירמות שמוצריהן תחליפים קרובים", "w": ["פירמות שקונות מאותם ספקים קבועים", "פירמות שפועלות באותה עיר", "פירמות בעלות נתח שוק דומה"], "e": "ענף הוא שם כולל לכל קבוצת הפירמות המציעות מוצרים או סוגי מוצרים שהם תחליפים קרובים. 📖 לחזרה: במצגת שקף 8 · בלומדה: נושא 3 · מתחרים ופורטר."}, {"q": "למה הפירמה צריכה להחליט באיזה ענף היא מתמודדת?", "a": "כדי להבין מיהם המתחרים שלה", "w": ["כדי לקבוע את הייעוד שלה", "כדי לבחור את הספקים שלה", "כדי להגדיל את כוח הקנייה"], "e": "הגדרת הענף קובעת מי נחשב מתחרה. 📖 לחזרה: במצגת שקף 8 · בלומדה: נושא 3 · מתחרים ופורטר."}]}, "e12": {"t": "t3", "v": [{"q": "נועם בודק מה בית הקפה ממול עשה בפעם הקודמת שמישהו הוריד מחיר לידו. מה הוא לומד?", "a": "דפוסי התגובה", "w": ["היעדים", "האסטרטגיה", "חסמי היציאה"], "e": "דפוסי תגובה הם איך המתחרה נוהג להגיב. זה אחד מחמשת הדברים שרוצים לדעת על מתחרים. 📖 לחזרה: במצגת שקף 8 · בלומדה: נושא 3 · מתחרים ופורטר."}, {"q": "איזו שאלה אינה חלק ממה שרוצים לדעת על המתחרים?", "a": "מהו כוח המיקוח של הספקים?", "w": ["מהן האסטרטגיות העסקיות שלהם?", "מהם היעדים שלהם?", "מהם דפוסי התגובה שלהם?"], "e": "ברשימה: מיהם, אסטרטגיות, יעדים, חוזקות וחולשות, ודפוסי תגובה. 📖 לחזרה: במצגת שקף 8 · בלומדה: נושא 3 · מתחרים ופורטר."}]}, "e13": {"t": "t3", "v": [{"q": "מה בוחנים בעזרת חמשת הכוחות של פורטר?", "a": "את אטרקטיביות הענף", "w": ["את החזון של הפירמה", "את תמהיל השיווק", "את החוזקות של העובדים"], "e": "המודל משמש לבחינת אטרקטיביות הענף, כלומר כמה משתלם לפעול בו. 📖 לחזרה: במצגת שקף 7 · בלומדה: נושא 3 · מתחרים ופורטר."}, {"q": "איזה מהבאים אינו אחד מחמשת הכוחות?", "a": "שינויים טכנולוגיים", "w": ["מוצרים תחליפיים", "כוח המיקוח של ספקים", "מתמודדים חדשים"], "e": "טכנולוגיה היא חלק מהסביבה הרחוקה (PESTEL). חמשת הכוחות: יריבות, מתמודדים חדשים, ספקים, לקוחות ותחליפים. 📖 לחזרה: במצגת שקף 7 · בלומדה: נושא 3 · מתחרים ופורטר."}]}, "e14": {"t": "t3", "v": [{"q": "אנשים קונים מכונת קפה ביתית במקום לשבת בבית קפה. איזה כוח זה עבור בית הקפה?", "a": "מוצרים תחליפיים", "w": ["מתמודדים חדשים", "יריבות בין מתחרים", "מיקוח של ספקים"], "e": "תחליף הוא פתרון אחר לאותו צורך. מתמודד חדש הוא עוד פירמה באותו ענף. 📖 לחזרה: במצגת שקף 7 · בלומדה: נושא 3 · מתחרים ופורטר."}, {"q": "רשת בתי קפה גדולה עומדת לפתוח סניף ראשון בעיר. איזה כוח זה עבור בתי הקפה שם?", "a": "מתמודדים חדשים", "w": ["מוצרים תחליפיים", "מיקוח של לקוחות", "מיקוח של ספקים"], "e": "זו פירמה נוספת שנכנסת לאותו ענף. 📖 לחזרה: במצגת שקף 7 · בלומדה: נושא 3 · מתחרים ופורטר."}]}, "e15": {"t": "t3", "v": [{"q": "מפעל שהוא הקונה העיקרי של ספק קטן דורש ממנו הנחה גדולה. מה מאיים על הספק?", "a": "כוח המיקוח של הלקוחות", "w": ["כוח המיקוח של הספקים", "איום של מוצרים תחליפיים", "איום של מתמודדים חדשים"], "e": "מנקודת המבט של הספק, המפעל הוא לקוח, והוא לוחץ על התנאים. 📖 לחזרה: במצגת שקף 7 · בלומדה: נושא 3 · מתחרים ופורטר."}, {"q": "היצרן היחיד של רכיב חיוני מודיע על התייקרות, והמפעלים נאלצים לשלם. איזה כוח זה?", "a": "כוח המיקוח של הספקים", "w": ["כוח המיקוח של הלקוחות", "איום של מוצרים תחליפיים", "איום של מתמודדים חדשים"], "e": "מי שמוכר לענף ומכתיב תנאים הוא ספק. 📖 לחזרה: במצגת שקף 7 · בלומדה: נושא 3 · מתחרים ופורטר."}]}, "e16": {"t": "t4", "v": [{"q": "לפי השקף, באיזה ענף התחרות צפויה להיות קשה יותר, כשכל השאר זהה?", "a": "ענף עם צמיחה נמוכה", "w": ["ענף עם צמיחה גבוהה", "ענף עם מתחרה אחד", "ענף עם בידול מלא"], "e": "בענף עם צמיחה נמוכה התחרות קשה יותר. 📖 לחזרה: במצגת שקף 9 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}, {"q": "איזה מהבאים אינו ביטוי של יריבות עזה?", "a": "חלוקת אזורים בין החברות", "w": ["מלחמות מחירים קשות מאוד", "השקות מוצרים תכופות", "הרחבת שירות הלקוחות"], "e": "הביטויים בשקף: הרחבת שירות, השקות תכופות, קרבות פרסום ומלחמות מחירים. 📖 לחזרה: במצגת שקף 9 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}]}, "e17": {"t": "t4", "v": [{"q": "איזה מהבאים הוא אחד ממאפייני המתחרים שמשפיעים על היריבות?", "a": "היכולת שלהם לשרוד משברים", "w": ["מידת הצמיחה הכוללת של הענף", "מספר המוכרים בענף", "שער החליפין במשק"], "e": "מאפייני המתחרים: כוח ויחסי כוחות, יכולת צמיחה, יכולת תגובה, יכולת לשרוד משברים ותוקפנות. צמיחת הענף ומספר המוכרים הם גורמים נפרדים. 📖 לחזרה: במצגת שקף 9 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}, {"q": "אילו שני דברים יחד קובעים את המבנה הענפי?", "a": "מספר המתחרים ורמת הבידול", "w": ["מספר המתחרים ושיעור הצמיחה", "רמת הבידול וחסמי היציאה", "נתח השוק ושיעור הצמיחה"], "e": "מונופול, אוליגופול ותחרות נבדלים במספר המתחרים ובמידת ההבדלים בין המוצרים. 📖 לחזרה: במצגת שקף 9 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}]}, "e18": {"t": "t4", "v": [{"q": "בענף ארבע חברות גדולות, והלקוחות לא מבחינים בין המוצרים שלהן. זה:", "a": "אוליגופול טהור", "w": ["אוליגופול מבודל", "תחרות טהורה", "תחרות מונופוליסטית"], "e": "מעט חברות גדולות = אוליגופול. בלי בידול = טהור. 📖 לחזרה: במצגת שקף 10 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}, {"q": "בעיר עשרות מספרות קטנות, כל אחת מתמחה בקהל אחר. זה:", "a": "תחרות מונופוליסטית", "w": ["תחרות טהורה בלבד", "אוליגופול מבודל", "מונופול טהור"], "e": "מתחרים רבים עם נתח קטן, שמבדלים את ההצעה על ידי מיקוד בפלחי שוק. 📖 לחזרה: במצגת שקף 10 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}]}, "e19": {"t": "t4", "v": [{"q": "מה משותף לתחרות טהורה ולאוליגופול טהור?", "a": "בשניהם אין בידול", "w": ["בשניהם מתחרים רבים", "בשניהם חברה שולטת", "בשניהם מחירים שונים"], "e": "״טהור״ כאן מציין שאין בידול. ההבדל ביניהם הוא במספר המתחרים. 📖 לחזרה: במצגת שקף 10 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}, {"q": "לפי השקף, איזו דוגמה היא של אוליגופול מבודל?", "a": "מצלמות", "w": ["תחנות דלק", "רכבת ישראל", "סלונים ליופי"], "e": "מצלמות וסיגריות: אוליגופול מבודל. דלק: אוליגופול טהור. רכבת: מונופול. סלונים: תחרות מונופוליסטית. 📖 לחזרה: במצגת שקף 10 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}]}, "e20": {"t": "t4", "v": [{"q": "איזה מהבאים הוא חסם יציאה?", "a": "ציוד שקשה למכור במחיר סביר", "w": ["דרישות הון גבוהות כדי להקים", "צורך ברישיון כדי להתחיל", "מחסור במקום פנוי לחנות"], "e": "ערך נמוך למימוש נכסים מקשה לסגור. שלושת האחרים מקשים להיכנס. 📖 לחזרה: במצגת שקף 11 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}, {"q": "בעל עסק לא סוגר כי הבטיח לאביו להמשיך את המפעל המשפחתי. איזה חסם זה?", "a": "חסם יציאה מוסרי או רגשי", "w": ["חסם כניסה של יתרון לגודל", "חסם כניסה של בידול מוצרים", "חסם יציאה בגלל מימוש נכסים"], "e": "התחייבות מוסרית ומחסום רגשי הם חסמי יציאה. 📖 לחזרה: במצגת שקף 11 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}]}, "e21": {"t": "t4", "v": [{"q": "מתי הניידות בענף היא הגבוהה ביותר?", "a": "חסמי כניסה ויציאה נמוכים", "w": ["חסמי כניסה ויציאה גבוהים", "כניסה נמוכים, יציאה גבוהים", "כניסה גבוהים, יציאה נמוכים"], "e": "כשקל גם להיכנס וגם לצאת, פירמות נעות בחופשיות. 📖 לחזרה: במצגת שקף 11 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}, {"q": "יצרן ותיק נהנה מעלות נמוכה ליחידה בזכות ייצור בכמויות ענק. מה זה עבור מי ששוקל להיכנס?", "a": "חסם כניסה", "w": ["חסם יציאה", "מוצר תחליפי", "תחרות טהורה"], "e": "יתרונות לגודל הם אחד מחסמי הכניסה בשקף. 📖 לחזרה: במצגת שקף 11 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}]}, "e22": {"t": "t5", "v": [{"q": "איזו רשימה כוללת רק רכיבים של 5C?", "a": "Context, Collaborators, Company", "w": ["Context, Company, Competitive", "Customers, Competition, Cost", "Company, Channels, Customers"], "e": "חמשת ה־C: Company, Customers, Collaborators, Context, Competition. 📖 לחזרה: במצגת שקף 13 · בלומדה: נושא 5 · ניתוח החברה."}, {"q": "ספק טכנולוגיה שעובד עם החברה בפיתוח משותף שייך ל:", "a": "Collaborators", "w": ["Competition in market", "Context", "Customers"], "e": "Collaborators הם השותפים, מי שעובד עם החברה. 📖 לחזרה: במצגת שקף 13 · בלומדה: נושא 5 · ניתוח החברה."}]}, "e23": {"t": "t5", "v": [{"q": "איזו שאלה אינה מופיעה בניתוח החברה?", "a": "מהו נתח השוק של הספקים?", "w": ["מה החברה לא יודעת לעשות?", "לאן החברה רוצה להתפתח?", "מהן האלטרנטיבות שלה?"], "e": "ארבע השאלות: לאן להתפתח, מה יודעת, מה לא יודעת, ומה האלטרנטיבות. 📖 לחזרה: במצגת שקף 14 · בלומדה: נושא 5 · ניתוח החברה."}, {"q": "חברה מבררת: ״אין לנו שום ידע בשיווק דיגיטלי״. על איזו שאלה זה עונה?", "a": "מה החברה לא יודעת לעשות", "w": ["לאן החברה רוצה להתפתח", "אילו אלטרנטיבות עומדות לה", "מה החברה יודעת לעשות"], "e": "זיהוי פער ביכולות הוא התשובה לשאלה מה החברה לא יודעת לעשות. 📖 לחזרה: במצגת שקף 14 · בלומדה: נושא 5 · ניתוח החברה."}]}, "e24": {"t": "t5", "v": [{"q": "איזה מהבאים אינו מאפיין של חזון מוגדר היטב?", "a": "מפרט את תקציב השנה הבאה", "w": ["מתייחס למעט מטרות", "תוחם את גבולות התחרות", "קצר, זכיר ומרגש"], "e": "חזון טוב: מעט מטרות, מדיניות וערכים, גבולות תחרות, וקצר, זכיר ומרגש. 📖 לחזרה: במצגת שקף 15 · בלומדה: נושא 5 · ניתוח החברה."}, {"q": "חזון שמונה עשרים מטרות שונות נכשל בעיקר בתנאי:", "a": "מספר מוגבל של מטרות", "w": ["מדיניות וערכים לכבד", "תיחום גבולות התחרות", "ראייה של עתיד הפירמה"], "e": "חזון מוגדר היטב מתייחס למספר מוגבל של מטרות. 📖 לחזרה: במצגת שקף 15 · בלומדה: נושא 5 · ניתוח החברה."}]}, "e25": {"t": "t5", "v": [{"q": "״אסור לנו להשיג מכירה באמצעות הטעיה, גם אם זה יקדם את החזון״. זה ביטוי של:", "a": "ערכים", "w": ["ייעוד", "חזון", "אסטרטגיה"], "e": "ערכים משמשים גבולות גזרה: לא כל הדרכים כשרות למימוש החזון. 📖 לחזרה: במצגת שקף 16 · בלומדה: נושא 5 · ניתוח החברה."}, {"q": "״אנחנו קיימים כדי להנגיש תרופות זולות ליישובים מרוחקים״. זה בעיקר:", "a": "ייעוד", "w": ["חזון", "ערכים", "טקטיקה"], "e": "ייעוד הוא הערך הספציפי שהפירמה מספקת לשוק ומצדיק את קיומה. 📖 לחזרה: במצגת שקף 16 · בלומדה: נושא 5 · ניתוח החברה."}]}, "e26": {"t": "t5", "v": [{"q": "איזה משפט נכון לגבי חזון?", "a": "לא מגדיר מה עושים בפועל", "w": ["מגדיר את הפעולות המרכזיות", "חייב להתממש תוך שנה", "הוא הסיבה הפורמלית לקיום"], "e": "החזון אינו מגדיר את מה עושים, אלא ערכים ועקרונות מנחים. פעולות מרכזיות וסיבה פורמלית שייכות לייעוד. 📖 לחזרה: במצגת שקף 17 · בלומדה: נושא 5 · ניתוח החברה."}, {"q": "״עולם שבו אף אדם לא נשאר בלי גישה לידע״. לפי ההגדרות, זה:", "a": "חזון", "w": ["ייעוד", "ערך", "יעד פעולה"], "e": "תמונה אידיאלית של העתיד, שאולי לא תתממש לעולם ומשמשת כוכב צפון. 📖 לחזרה: במצגת שקף 17 · בלומדה: נושא 5 · ניתוח החברה."}]}};
+const H={"h1": {"t": "t1", "v": [{"q": "חברה השקיעה בקמפיין לצעירים, ואחרי שלושה חודשים גילתה שרוב הקונים מעל גיל 50. מה הצעד הנכון לפי מבנה ארבעת השלבים?", "a": "לבצע בקרה ולחזור לנתח את הלקוחות", "w": ["להגדיל מיד את תקציב הקמפיין הקיים", "להחליף מיד את המוצר והמחיר", "לנסח מחדש את הייעוד של החברה"], "e": "בקרה מחזירה לשלב הניתוח. שינוי טקטי או הגדלת תקציב לפני שמבינים למה זה קרה מדלגים על הניתוח. 📖 לחזרה: במצגת שקף 2 · בלומדה: נושא 1 · המפה."}]}, "h2": {"t": "t1", "v": [{"q": "מנהלת פתחה ישר בבחירת משפיענים ומבצעים, בלי שבדקה מי קהל היעד. מה הכשל העיקרי?", "a": "קפצה לטקטיקה לפני ניתוח ואסטרטגיה", "w": ["דילגה על טקטיקה ועברה לאסטרטגיה", "ביצעה בקרה לפני שהיה תמהיל שיווק", "ערבבה בין סביבה קרובה לסביבה רחוקה"], "e": "משפיענים ומבצעים הם פעולות (טקטיקה). בלי ניתוח ויעדים אין ממה לגזור אותן. 📖 לחזרה: במצגת שקף 2 · בלומדה: נושא 1 · המפה."}]}, "h3": {"t": "t1", "v": [{"q": "בניתוח SWOT (מוזכר בשקף 2): רשת מתחרה פותחת סניף ליד החנות שלכם. איך מסווגים את זה?", "a": "איום, כי זה גורם חיצוני שעלול לפגוע", "w": ["חולשה, כי זה גורם פנימי שפוגע בנו", "הזדמנות, כי זה גורם חיצוני שעוזר לנו", "חוזקה, כי זה גורם פנימי שמבדל אותנו"], "e": "מעבר לחומר המצגת: ב־SWOT חוזקות וחולשות הן פנימיות (של החברה), והזדמנויות ואיומים מגיעים מבחוץ. מתחרה חדש הוא חיצוני ושלילי. 📖 לחזרה: במצגת שקף 3 · בלומדה: נושא 1 · המפה."}]}, "h4": {"t": "t1", "v": [{"q": "מפעל מגלה שהמכונות שלו מיושנות, ובמקביל נכנס מס חדש על יבוא. לאילו רמות שייכים השניים, בהתאמה?", "a": "החברה; הסביבה הרחוקה", "w": ["הסביבה הקרובה; הסביבה הרחוקה", "החברה; הסביבה הקרובה", "הסביבה הרחוקה; החברה"], "e": "המכונות הן משאב של החברה. מס על יבוא חל על כל השוק, ולכן הוא חלק מהסביבה הרחוקה. 📖 לחזרה: במצגת שקף 3 · בלומדה: נושא 1 · המפה."}]}, "h5": {"t": "t1", "v": [{"q": "אפליקציית משלוחים שדרכה המסעדה מגיעה לסועדים העלתה את העמלה. איפה זה נמצא בניתוח?", "a": "בסביבה הקרובה, אצל שותפים ומפיצים", "w": ["בסביבה הרחוקה, בתחום הטכנולוגי", "ברמת החברה, כאחד המשאבים שלה", "בסביבה הרחוקה, בתחום המשפטי"], "e": "האפליקציה היא גורם שהמסעדה עובדת איתו ישירות. זה שהיא טכנולוגית לא הופך אותה לסביבה רחוקה. 📖 לחזרה: במצגת שקף 3 · בלומדה: נושא 1 · המפה."}]}, "h6": {"t": "t2", "v": [{"q": "יצרן רוצה להקים קו ייצור שיחזיר את ההשקעה רק אחרי שמונה שנים. על איזה סוג שינוי הכי סביר להישען?", "a": "מגמת על, כמו הזדקנות האוכלוסייה", "w": ["אופנה, כמו ריקוד שמציף את הרשתות", "מגמה בת כמה חודשים, שעוד לא התבססה", "מבצע מחירים של המתחרה המוביל"], "e": "השקעה ארוכה דורשת שינוי ארוך טווח. מגמות על נמשכות 7 עד 10 שנים. 📖 לחזרה: במצגת שקף 4 · בלומדה: נושא 2 · מגמות ו־PESTEL."}]}, "h7": {"t": "t2", "v": [{"q": "מכירות של משקה זינקו פי עשרה בחודש בעקבות סרטון ויראלי, וירדו באותה מהירות. מה היה הסיכון הגדול ליצרן?", "a": "להשקיע בהרחבה כאילו זו מגמה יציבה", "w": ["להתעלם ממגמת על שתימשך עוד עשור", "לסווג את השינוי בתחום המשפטי", "להתייחס אליו כאל מוצר תחליפי"], "e": "זו אופנה: קצרה ולא צפויה. הטעות היקרה היא להתייחס אליה כמו למגמה ולהגדיל כושר ייצור. 📖 לחזרה: במצגת שקף 4 · בלומדה: נושא 2 · מגמות ו־PESTEL."}]}, "h8": {"t": "t2", "v": [{"q": "בנק ישראל העלה ריבית, ומשקי בית קשה יותר לקבל הלוואה לרכב. באיזה תחום ב־PESTEL זה מנותח?", "a": "כלכלי, דרך זמינות האשראי", "w": ["פוליטי, דרך מדיניות הסחר", "משפטי, דרך הגנת הצרכן", "חברתי, דרך נורמות הצריכה"], "e": "מעבר לחומר המצגת: אף שגוף ציבורי קיבל את ההחלטה, ההשפעה על השוק היא דרך זמינות אשראי, שמופיעה תחת הכלכלי. 📖 לחזרה: במצגת שקף 5 · בלומדה: נושא 2 · מגמות ו־PESTEL."}]}, "h9": {"t": "t2", "v": [{"q": "שיעור בני ה־70 ומעלה עולה, והם קונים יותר ברשת. אילו שני תחומים ב־PESTEL מעורבים כאן?", "a": "חברתי וטכנולוגי", "w": ["כלכלי ומשפטי", "פוליטי וסביבתי", "חברתי ומשפטי"], "e": "תמהיל גילאים הוא חברתי, ומסחר דיגיטלי הוא טכנולוגי. אירוע אחד יכול לגעת בכמה אותיות. 📖 לחזרה: במצגת שקף 5 · בלומדה: נושא 2 · מגמות ו־PESTEL."}]}, "h10": {"t": "t2", "v": [{"q": "נקבעה חובה להנגיש אתרי מכירות. לצד זה, לקוחות מתחילים לצפות לנגישות גם בלי חוק. לאן שייכים השניים, בהתאמה?", "a": "משפטי; חברתי", "w": ["טכנולוגי; משפטי", "פוליטי; כלכלי", "משפטי; טכנולוגי"], "e": "חוקי נגישות מופיעים תחת המשפטי. ציפייה של הציבור היא עניין של ערכים ונורמות, כלומר חברתי. 📖 לחזרה: במצגת שקף 5 · בלומדה: נושא 2 · מגמות ו־PESTEL."}]}, "h11": {"t": "t2", "v": [{"q": "מלחמת סחר בין שתי מדינות מייקרת רכיבים. מה הסיווג המדויק של מקור השינוי?", "a": "פוליטי", "w": ["כלכלי", "משפטי", "סביבתי"], "e": "מדיניות סחר ויחסים בינלאומיים הם פוליטיים. ההתייקרות היא התוצאה הכלכלית, אבל המקור פוליטי. 📖 לחזרה: במצגת שקף 5 · בלומדה: נושא 2 · מגמות ו־PESTEL."}]}, "h12": {"t": "t3", "v": [{"q": "חברת רכבות הגדירה את עצמה ״בענף הרכבות״ והתעלמה ממטוסים וממשאיות. איזו טעות זו?", "a": "הגדרת ענף צרה שמסתירה תחליפים", "w": ["הגדרת ענף רחבה שמוסיפה מתחרים", "בלבול בין ספקים לבין לקוחות", "בלבול בין מגמה לבין אופנה"], "e": "מעבר לחומר המצגת: לויט קרא לזה קוצר ראייה שיווקי: הגדרה לפי המוצר ולא לפי הצורך (תחבורה) מפספסת את מי שבא במקומך. 📖 לחזרה: במצגת שקף 8 · בלומדה: נושא 3 · מתחרים ופורטר."}]}, "h13": {"t": "t3", "v": [{"q": "עבור חברת תעופה בטיסות קצרות, שיחות וידאו עסקיות הן:", "a": "מוצר תחליפי", "w": ["מתמודד חדש", "מתחרה ישיר", "ספק בעל כוח"], "e": "הן לא טיסות ולא חברת תעופה, אבל עונות על אותו צורך (להיפגש). זו ההגדרה של תחליף. 📖 לחזרה: במצגת שקף 7 · בלומדה: נושא 3 · מתחרים ופורטר."}]}, "h14": {"t": "t3", "v": [{"q": "באיזה מצב כוח המיקוח של ספק הוא הגדול ביותר?", "a": "ספק יחיד לרכיב שאין לו תחליף", "w": ["ספקים רבים ושונים לרכיב סטנדרטי", "ספק קטן שלו לקוח אחד גדול", "רכיב זול שקל לייצר לבד"], "e": "מעבר לחומר המצגת: כוח הספק גדל כשיש מעט ספקים, כשהתשומה ייחודית וכשקשה להחליף. 📖 לחזרה: במצגת שקף 7 · בלומדה: נושא 3 · מתחרים ופורטר."}]}, "h15": {"t": "t3", "v": [{"q": "מה מגדיל את כוח המיקוח של הלקוחות?", "a": "מעבר לספק אחר כמעט לא עולה להם", "w": ["המוצר ייחודי ואין לו תחליף", "הלקוחות קטנים, רבים ומפוזרים", "קיים בענף ספק יחיד למוצר"], "e": "מעבר לחומר המצגת: כשעלות המעבר נמוכה, הלקוח יכול לאיים לעזוב. לקוחות קטנים ומפוזרים ומוצר ייחודי מחלישים אותו. 📖 לחזרה: במצגת שקף 7 · בלומדה: נושא 3 · מתחרים ופורטר."}]}, "h16": {"t": "t3", "v": [{"q": "בענף אין כמעט תחליפים, קשה מאוד להיכנס אליו, הספקים והלקוחות חלשים והיריבות מתונה. מה נכון?", "a": "הענף אטרקטיבי מאוד לפירמות שבתוכו", "w": ["הענף לא אטרקטיבי כי אין בו תנועה", "הענף הוא בהכרח תחרות טהורה", "הענף מושך בעיקר לקוחות חלשים"], "e": "חמשת האיומים נמוכים, ולכן האטרקטיביות גבוהה. זו ההיגיון של מודל פורטר: פחות איומים, ענף משתלם יותר. 📖 לחזרה: במצגת שקף 7 · בלומדה: נושא 3 · מתחרים ופורטר."}]}, "h17": {"t": "t3", "v": [{"q": "רשת מרכולים מתחילה להפעיל מחלבה משלה במקום לקנות מהמחלבות. מה קרה מבחינת המחלבות?", "a": "הלקוח שלהן נהפך גם למתחרה", "w": ["הספק שלהן נהפך גם ללקוח", "נוצר להן מוצר תחליפי לחלב", "חסמי היציאה שלהן ירדו מאוד"], "e": "מעבר לחומר המצגת: זו אינטגרציה לאחור: הקונה נכנס לפעילות של הספק. עצם היכולת לעשות זאת מגדילה את כוח המיקוח של הלקוח. 📖 לחזרה: במצגת שקף 7 · בלומדה: נושא 3 · מתחרים ופורטר."}]}, "h18": {"t": "t4", "v": [{"q": "ענף שבו השוק לא גדל, המוצרים דומים וקשה מאוד לסגור מפעל. מה צפוי?", "a": "מלחמות מחירים ויריבות עזה", "w": ["רווחים גבוהים ויציבים לכולם", "כניסה מהירה של מתמודדים רבים", "מעבר טבעי למבנה של מונופול טהור"], "e": "צמיחה נמוכה ומעט בידול מחריפים תחרות. חסמי יציאה גבוהים משאירים גם חלשים בפנים, וזה מחריף עוד יותר (הקשר לחסמי יציאה הוא מעבר לחומר המצגת). 📖 לחזרה: במצגת שקף 9 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}]}, "h19": {"t": "t4", "v": [{"q": "שלוש חברות סלולר מחזיקות את רוב השוק, ומבדלות את עצמן בשירות ובחבילות תוכן. זה:", "a": "אוליגופול מבודל", "w": ["אוליגופול טהור", "תחרות מונופוליסטית", "מונופול טהור"], "e": "מעט חברות גדולות, עם בידול חלקי בשירותים. תחרות מונופוליסטית דורשת מתחרים רבים. 📖 לחזרה: במצגת שקף 10 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}]}, "h20": {"t": "t4", "v": [{"q": "מגדל חיטה מוכר תוצרת זהה לזו של אלפי מגדלים אחרים. מה נכון לגבי המחיר שלו?", "a": "כמעט לא יכול לקבוע אותו בעצמו", "w": ["יכול להעלות אותו בזכות מיצוב", "קובע אותו כמו חברה במונופול", "מתאם אותו עם שלושה מתחרים"], "e": "בתחרות טהורה אין בידול והמחירים זהים. מי שיעלה מחיר יאבד את הקונים. 📖 לחזרה: במצגת שקף 10 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}]}, "h21": {"t": "t4", "v": [{"q": "בעל פלאפל ברחוב מלא בדוכנים דומים מתחיל להתמחות במנות טבעוניות. מה הוא מנסה לעשות?", "a": "לעבור מתחרות דומה לטהורה אל בידול", "w": ["להפוך את הענף לאוליגופול טהור", "להוריד את חסמי היציאה מהענף", "להגדיל את כוח המיקוח של הספקים"], "e": "מיקוד בפלח שוק הוא בידול, שמקרב לתחרות מונופוליסטית ומאפשר להתחמק ממלחמת מחירים. 📖 לחזרה: במצגת שקף 10 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}]}, "h22": {"t": "t4", "v": [{"q": "איזה צירוף חסמים נחשב בדרך כלל הנוח ביותר לרווחיות של פירמות שכבר בענף?", "a": "כניסה גבוהים ויציאה נמוכים", "w": ["כניסה נמוכים ויציאה גבוהים", "כניסה נמוכים ויציאה נמוכים", "כניסה גבוהים ויציאה גבוהים"], "e": "מעבר לחומר המצגת: חסמי כניסה גבוהים מגינים מפני חדשים, וחסמי יציאה נמוכים מאפשרים לחלשים לעזוב ולא להיגרר למלחמת מחירים. 📖 לחזרה: במצגת שקף 11 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}]}, "h23": {"t": "t4", "v": [{"q": "לקוחות צריכים ללמוד מחדש תוכנה שלמה אם יעברו למתחרה. מה זה יוצר עבור חברה חדשה?", "a": "חסם כניסה", "w": ["חסם יציאה", "מוצר תחליפי", "מגמת על"], "e": "מעבר לחומר המצגת: עלות מעבר ללקוחות מקשה על חדשים למשוך אותם, ולכן היא חסם כניסה. 📖 לחזרה: במצגת שקף 11 · בלומדה: נושא 4 · יריבות, מבנה וניידות."}]}, "h24": {"t": "t5", "v": [{"q": "חברת משקאות בודקת את הדרישות החדשות לסימון סוכר. לאיזה C זה שייך?", "a": "Context", "w": ["Company", "Collaborators", "Competition"], "e": "דרישה חוקית היא חלק מההקשר הרחב שחל על כל הענף. 📖 לחזרה: במצגת שקף 13 · בלומדה: נושא 5 · ניתוח החברה."}]}, "h25": {"t": "t5", "v": [{"q": "לחברה יש מפעל מצוין אבל אין לה ידע בהפצה. איזו החלטה נובעת ישירות משאלות ניתוח החברה?", "a": "לבחון אלטרנטיבות, כמו שותף להפצה", "w": ["להוריד מחירים כדי לדחוק מתחרים", "לנסח חזון חדש שלא מזכיר הפצה", "לעבור לענף שאין בו שום ספקים"], "e": "זיהוי מה לא יודעים לעשות מוביל לשאלה אילו אלטרנטיבות יש, למשל שיתוף פעולה. 📖 לחזרה: במצגת שקף 14 · בלומדה: נושא 5 · ניתוח החברה."}]}, "h26": {"t": "t5", "v": [{"q": "״להיות החברה שבזכותה כל ילד לומד בקצב שלו״. ו״אנחנו מפתחים תוכנות תרגול לבתי ספר״. מה הם, בהתאמה?", "a": "חזון; ייעוד", "w": ["ייעוד; חזון", "ערכים; חזון", "ייעוד; ערכים"], "e": "הראשון תמונת עתיד שאפתנית (חזון). השני מתאר מה הפעילות והערך לשוק (ייעוד). 📖 לחזרה: במצגת שקף 16 · בלומדה: נושא 5 · ניתוח החברה."}]}, "h27": {"t": "t5", "v": [{"q": "לחברה חזון מרגש, אבל עובדים משקרים ללקוחות כדי לקדם אותו. מה חסר?", "a": "ערכים שמציבים גבולות גזרה", "w": ["ייעוד שמסביר למה הארגון קיים", "חזון שמתאר את עתיד החברה", "טקטיקה שמגדירה תמהיל שיווק"], "e": "ערכים מבהירים מה אסור, גם כשזה מקדם את החזון. 📖 לחזרה: במצגת שקף 17 · בלומדה: נושא 5 · ניתוח החברה."}]}, "h28": {"t": "t5", "v": [{"q": "שני מנהלים מתווכחים אם להשקיע בתחום שלא קשור לעסק. איזו תרומה של חזון מוגדר היטב תעזור יותר מכל?", "a": "קווים מנחים להחלטות ותיחום", "w": ["תחזית מדויקת של המכירות השנה", "רשימה מלאה של דפוסי התגובה", "קביעת המחיר של כל מוצר חדש"], "e": "חזון טוב תוחם את גבולות התחרות ומספק קווים מנחים להחלטות. 📖 לחזרה: במצגת שקף 15 · בלומדה: נושא 5 · ניתוח החברה."}]}};
+const SUM=`<h2>סיכום: שיעור 2 - ניתוח הסביבה העסקית</h2>
+<div class="key"><b>על מה השיעור?</b> לפני שמחליטים מה למכור ולמי, מנתחים את הסביבה בשלוש רמות: הסביבה הרחוקה (מגמות ו־PESTEL), הסביבה הקרובה (מתחרים, פורטר, מבנה הענף והניידות) והחברה עצמה (5C, חזון, ייעוד וערכים). לפי מצגת שיעור 2, ד״ר מירב ויס־סידי.</div>
+<h3>1. המפה: שלבים ורמות</h3>
+<ul>
+<li><b>ארבעת השלבים</b> (שקף 2): <b>ניתוח</b> (איסוף נתונים ומסקנות; 5C, SWOT, פורטר, ניתוח לקוחות) ← <b>אסטרטגיה</b> (יעדים מתוך הניתוח; פילוח, טרגוט, מיצוב) ← <b>טקטיקה</b> (יעדי פעולה מתוך האסטרטגיה; 4P: מוצר, מחיר, קידום, הפצה) ← <b>בקרה</b>, שמחזירה לניתוח.</li>
+<li><b>שלוש רמות</b> (שקפים 3, 6, 12): <b>חברה</b> (חזון, ייעוד, בעלים, משאבים) · <b>סביבה קרובה</b> (לקוחות, ספקים, שותפים, מפיצים, מתחרים) · <b>סביבה רחוקה</b> (כלכלית, פוליטית, חוקית, טבעית, טכנולוגית, חברתית־תרבותית).</li>
+</ul>
+<h3>2. הסביבה הרחוקה</h3>
+<ul>
+<li><b>מגמת על</b>: שינוי איטי, השפעה ארוכת טווח של 7 עד 10 שנים (גיל הזהב). <b>מגמה</b>: רצף אירועים בעלי תנופה ועמידות. <b>אופנה</b>: קצרת מועד ולא ניתנת לחיזוי (זומבה).</li>
+<li><b>PESTEL</b> (שקף 5): <b>P</b> פוליטי (יציבות, מדיניות סחר, סנקציות, יחסים בינלאומיים, מיסוי לעידוד יצוא) · <b>E</b> כלכלי (מיתון/צמיחה, כוח קנייה, הכנסה, מחירים, חסכונות, אשראי, שער חליפין) · <b>S</b> חברתי (אוכלוסייה, גילאים, מיעוטים, ערכים, נורמות, אמונות) · <b>T</b> טכנולוגי (פיתוחים, אבטחת מידע, תקשורת, מסחר דיגיטלי, בינה מלאכותית) · <b>E</b> סביבתי (חומרי גלם, אנרגיה, זיהום, משאבי טבע) · <b>L</b> משפטי (חוקים, רגולציה, תקני בטיחות, דיני איכות סביבה, לובי, נגישות, זכויות יוצרים, הגנת הצרכן).</li>
+<li><b>מלכודות:</b> דיני איכות סביבה ולובי הם L; מיסוי לעידוד יצוא הוא P; חומרי גלם הם E הסביבתי; אבטחת מידע היא T.</li>
+</ul>
+<h3>3. מתחרים וחמשת הכוחות</h3>
+<ul>
+<li><b>ענף</b>: כל הפירמות שמציעות תחליפים קרובים. מגדירים את הענף כדי לדעת מי המתחרים, ואז בודקים: מי הם, אסטרטגיות, יעדים, חוזקות וחולשות, דפוסי תגובה (שקף 8).</li>
+<li><b>פורטר</b> בוחן את <b>אטרקטיביות הענף</b> (שקף 7): יריבות בין המתחרים (במרכז), איום מתמודדים חדשים, כוח המיקוח של ספקים, כוח המיקוח של לקוחות, איום מוצרים תחליפיים. מתמודד חדש = עוד פירמה בענף; תחליף = פתרון אחר לאותו צורך.</li>
+</ul>
+<h3>4. יריבות, מבנה ענפי וניידות</h3>
+<ul>
+<li><b>עוצמת היריבות</b> (שקף 9) תלויה במספר המוכרים ורמת הבידול, במאפייני המתחרים (כוח, צמיחה, תגובה, שרידות, תוקפנות) ובצמיחת הענף: צמיחה נמוכה = תחרות קשה יותר. סימנים: הרחבת שירות, השקות תכופות, קרבות פרסום, מלחמות מחירים.</li>
+<li><b>מבנה ענפי</b> (שקף 10): <b>מונופול</b> (חברה אחת, מעל 50% מהשוק; טהור = משווק אחד: חברת החשמל, רכבת ישראל) · <b>אוליגופול</b> (מעט חברות גדולות; טהור בלי בידול: דלק, פלדה; מבודל: מצלמות, סיגריות) · <b>תחרות</b> (מתחרים רבים; טהורה, מוצר זהה ומחיר זהה: חומרי גלם; מונופוליסטית, בידול דרך פלחי שוק: מסעדות, סלוני יופי).</li>
+<li><b>חסמי כניסה</b> (שקף 11): הון, יתרונות לגודל, פטנט ורישוי, בידול, נדירות מקום או חומרי גלם או מפיצים, בעלות על טכנולוגיה. <b>חסמי יציאה</b>: חוזים או התחייבות מוסרית, מחסום רגשי, הגבלות ממשלתיות, ערך נמוך לנכסים.</li>
+<li><b>ניידות</b>: הכי גבוהה כששני החסמים נמוכים, הכי נמוכה כששניהם גבוהים (נגזר מההגדרות; השקף רק שואל).</li>
+</ul>
+<h3>5. ניתוח החברה</h3>
+<ul>
+<li><b>5C</b> (שקף 13): Company, Customers, Collaborators, Context, Competition.</li>
+<li><b>ארבע שאלות</b> (שקף 14): לאן רוצים להתפתח? מה יודעים? מה לא יודעים? מה האלטרנטיבות? ומאיפה משיגים מידע.</li>
+<li><b>למה חזון</b> (שקף 15): כיוון, עתיד, קווים מנחים להחלטות, יישור קו, שינוי מיטיב, עיצוב אסטרטגיה, שיפור מתמיד. <b>חזון טוב</b>: מעט מטרות, מדיניות וערכים, תיחום גבולות התחרות, קצר, זכיר ומרגש.</li>
+<li><b>ייעוד</b>: למה הארגון קיים מעבר לרווח; הסיבה הפורמלית והפעולות המרכזיות. <b>ערכים</b>: איך פועלים בהווה, כולל גבולות גזרה (מה אסור). <b>חזון</b>: תמונת עתיד אידיאלית, ״כוכב צפון״ שלא אמור להתממש; זהות ומשמעות, לא מה עושים. ״החזון הוא המצפן״ (שקפים ⁦16–17⁩).</li>
+</ul>
+<div class="key"><b>השורה התחתונה: מה רוצים ממך</b><br>לשייך גורם לרמה הנכונה ולאות הנכונה ב־PESTEL; להבחין בין מגמת על, מגמה ואופנה; לזהות איזה כוח של פורטר פועל בתרחיש; לסווג ענף לפי מספר מתחרים ובידול; להבחין בין חסמי כניסה ויציאה; ולהפריד בין ייעוד, ערכים וחזון.</div>`;
+Object.assign(I,{
+ headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="1.8"/><rect x="16.5" y="14" width="5" height="7" rx="1.8"/>',
+ play:'<path d="M8 5.5v13l11-6.5z"/>',
+ book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 0 4 21.5zM20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
+ arrowL:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ arrowR:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+ cards:'<rect x="7" y="3" width="13" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/>',
+ flip:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>'
+});
+I.map='<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M9.6 10.2L6 6.4M14.4 10.2L18 6.4M9.6 13.8L6 17.6M14.4 13.8L18 17.6"/>';
+if(typeof H!=="undefined")for(const k in H)Q[k]=Object.assign({},H[k],{lv:2});
+const isH=id=>Q[id].lv===2;
+for(const t of T){t.qids=Object.keys(Q).filter(k=>Q[k].t===t.id&&!isH(k));t.hids=Object.keys(Q).filter(k=>Q[k].t===t.id&&isH(k))}
+const HAS_H=T.some(t=>t.hids.length);
+const KEY=CONFIG.key;
+let S={q:{},read:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.q) S=s;}catch(e){}
+S.pos=S.pos||{};S.done=S.done||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const st=id=>S.q[id]||(S.q[id]={n:0,c:0,w:0,t:0,lv:-1});
+const mastered=id=>(S.q[id]?.c||0)>=2;
+const topicStarted=t=>S.read[t.id]||S.pos[t.id]!=null||t.qids.some(id=>S.q[id]&&S.q[id].n);
+const allIds=Object.keys(Q).filter(id=>!isH(id));
+const rnd=t=>S.done[t.id]?(S.done[t.id].k||1)+1:1;
+const hardOn=t=>rnd(t)>1&&t.hids.length>0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pickVariant=id=>{const s=st(id),n=Q[id].v.length;return n>1?(s.lv+1)%n:0};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const color=t=>`var(--${t.id})`;
+const app=document.getElementById("app");
+const LET=["א","ב","ג","ד","ה"];
+const strength=t=>Math.round(100*t.qids.filter(id=>S.q[id]&&S.q[id].n&&S.q[id].c>0).length/t.qids.length);
+const COURSE=window.COURSE_ID||"mgmt",COURSE_NAME=window.COURSE_NAME||"";
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* render with a direction-aware entrance: "fwd" = next (enters from the left in RTL), "back" = previous, "up" = new screen */
+function show(html,dir="up"){
+  app.innerHTML=html;
+  const v=app.firstElementChild;if(v)v.classList.add("enter",dir);
+  scrollTo({top:0,behavior:"instant"});
+}
+/* animate a ring and a number from 0 to their value */
+function countUp(root){
+  root.querySelectorAll("[data-count]").forEach(el=>{
+    const to=+el.dataset.count,suf=el.dataset.suffix||"",tot=el.dataset.total;
+    if(REDUCED){el.textContent=to+suf;return}
+    const t0=performance.now(),d=900;
+    const f=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf+(tot?"/"+tot:"");if(k<1)requestAnimationFrame(f)};
+    requestAnimationFrame(f);
+  });
+  root.querySelectorAll(".ring[data-p]").forEach(r=>{requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.setProperty("--p",r.dataset.p)))});
+}
+const ring=(p,label)=>`<div class="ring" data-p="${p}" style="--p:${REDUCED?p:0}"><span>${label}</span></div>`;
+
+function qCard(id,onDone,label){
+  const vi=pickVariant(id),v=Q[id].v[vi],opts=shuffle([v.a,...v.w]);
+  const box=document.createElement("div");box.className="q";
+  box.innerHTML=(label?`<span class="eyebrow">${label}</span>`:"")+`<div class="qtext">${esc(v.q)}</div>${acrNote(v.q,v.a,...v.w)}<div class="opts"></div>`;
+  const wrap=box.querySelector(".opts");
+  opts.forEach((o,k)=>{const b=document.createElement("button");b.className="opt";b.style.setProperty("--i",k);b.dataset.a=o===v.a?"1":"";
+    b.innerHTML=`<span class="k">${LET[k]}</span><span class="ot">${esc(o)}</span>`;
+    b.onclick=()=>{const ok=o===v.a,s=st(id);s.n++;s.t=Date.now();s.lv=vi;ok?s.c++:(s.c=0,s.w++);save();
+      box.classList.add("answered");
+      wrap.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.a){x.classList.add("right");x.querySelector(".k").innerHTML=ic("check")}});
+      if(!ok){b.classList.add("wrong");b.querySelector(".k").innerHTML=ic("x")}
+      const fb=document.createElement("div");fb.className="fb "+(ok?"ok":"no");
+      fb.innerHTML=`<div class="fbi"><strong>${ok?"נכון":"לא בדיוק"}</strong><p>${esc(v.e)}</p></div>`;box.appendChild(fb);
+      const nx=document.createElement("button");nx.className="primary next";nx.innerHTML=`<span>המשך</span>${ic("arrowL")}`;
+      nx.onclick=()=>onDone(ok);box.appendChild(nx);nx.focus({preventScroll:true});setTimeout(()=>nx.scrollIntoView({block:"nearest",behavior:REDUCED?"auto":"smooth"}),120);
+    };wrap.appendChild(b)});
+  return box;
+}
+
+function resumeTarget(){
+  if(S.at&&T[S.at.ti])return S.at;
+  const i=T.findIndex(t=>!S.done[t.id]);return i<0?null:{ti:i,bi:S.pos[T[i].id]||0};
+}
+
+function home(dir="up"){
+  document.body.style.removeProperty("--c");if(S.at){}
+  const started=T.filter(topicStarted);
+  const total=Math.round(T.reduce((a,t)=>a+strength(t)*t.qids.length,0)/allIds.length);
+  const weak=allIds.filter(id=>S.q[id]&&S.q[id].n&&!mastered(id)).length;
+  const r=resumeTarget(),rt=r?T[r.ti]:null;
+  const resumeLabel=!started.length?"להתחיל ללמוד":r?`להמשיך: נושא ${r.ti+1}`:"לחזור על החומר";
+  const examN=Math.min(allIds.length,Math.max(15,Math.min(20,T.length*3)));
+  const tools=[
+    MAPSET.length?{id:"map",i:"map",t:"מפת חשיבה",d:MAPSET.length>1?`${MAPSET.length} מפות · כל החומר במבט אחד`:`${MAPSET[0].title} · כל החלקים במבט אחד`}:null,
+    DECK.length?{id:"crd",i:"cards",t:"כרטיסיות לימוד",d:`${DECK.length} מושגים מרכזיים · הופכים ובודקים את עצמכם`}:null,
+    typeof SUM!=="undefined"?{id:"sum",i:"doc",t:CONFIG.sumT||"סיכום הקריאה",d:CONFIG.sumD||"כל החומר בעמוד אחד, לקריאה לפני השיעור"}:null,
+    CONFIG.podcast?{id:"pod",i:"headphones",t:"פודקאסט",d:`${CONFIG.podcast.min?CONFIG.podcast.min+" דקות · ":""}לשמיעה בדרך`}:null,
+    {id:"exm",i:"grad",t:"מבחן מסכם",d:`${examN} שאלות עם ציון${S.exam?` · אחרון: ${S.exam.pct}`:""}`},
+    {id:"rev",i:"cycle",t:"חזרה מהירה",d:started.length?"12 שאלות ממה שכדאי לחזק":"נפתח אחרי הנושא הראשון",off:!started.length},
+    {id:"wk",i:"target",t:"נושאים לחיזוק",d:started.length?"מהחלש לחזק, לפי התשובות שלך":"נפתח אחרי הנושא הראשון",off:!started.length}
+  ].filter(Boolean);
+  show(`<div class="mod-home">
+   <nav class="crumbs"><a href="../#${CONFIG.slides?"s-":""}${COURSE}">${COURSE_NAME}</a><span aria-hidden="true">/</span><span>${CONFIG.he||CONFIG.title}</span></nav>
+   <section class="mhero" style="--c:var(--accent)">
+    <div class="mhero-art">${FIG[CONFIG.cover]()}</div>
+    <div class="mhero-body">
+     <span class="eyebrow">${CONFIG.eyebrow}</span>
+     ${CONFIG.badge?`<span class="badge">${CONFIG.badge}</span>`:""}
+     <h1><span class="h1pre">${CONFIG.pre||"לומדת חובת קריאה"}</span>${CONFIG.en?`<span dir="ltr" lang="en" class="entitle">${CONFIG.title}</span>`:CONFIG.title}</h1>
+     ${CONFIG.en&&CONFIG.he?`<p class="hetitle">${CONFIG.he}</p>`:""}
+     ${CONFIG.cite?`<p class="cite" dir="ltr">${CONFIG.cite}</p>`:""}
+     ${CONFIG.about?`<p class="about">${CONFIG.about}</p>`:""}
+    </div>
+   </section>
+   <section class="progress-panel">
+    ${ring(total,`<b data-count="${total}" data-suffix="%">${REDUCED?total+"%":"0%"}</b>`)}
+    <div class="pp-text"><b>${total===0&&!started.length?"עוד לא התחלת":total>=80?"אתה שולט בחומר":`התקדמת ב־${total}% מהשאלות`}</b><span>${weak?`${weak} שאלות מחכות לחיזוק`:`${T.length} נושאים · ${allIds.length} שאלות`}</span></div>
+    <button class="primary big-cta" id="go"><span>${resumeLabel}</span>${ic("arrowL")}</button>
+   </section>
+   <section class="tools" aria-label="כלי הלומדה">${tools.map((x,k)=>`<button class="tool" id="${x.id}" style="--i:${k}" ${x.off?"disabled":""}><span class="ti">${ic(x.i)}</span><span class="tt"><b>${x.t}</b><small>${x.d}</small></span></button>`).join("")}</section>
+   ${CONFIG.podcast?`<section id="podbox" class="podbox" hidden><div class="pod-head"><span class="ti">${ic("headphones")}</span><div><b>פודקאסט: ${CONFIG.he||CONFIG.title}</b><small>נוצר ב־Gemini Notebook מקריאת החובה. כמו כל סיכום אוטומטי הוא עלול לטעות, והקריאה עצמה קובעת.</small></div></div><div class="podframe"></div></section>`:""}
+   <section class="topics"><div class="sec-h"><h2>נושאי הלומדה</h2><span>${T.length} נושאים</span></div><ol class="tlist" id="list"></ol></section>
+   <footer class="foot"><span>${CONFIG.note}</span><button class="ghost" id="reset">איפוס התקדמות</button></footer>
+  </div>`,dir);
+  const list=app.querySelector("#list");
+  T.forEach((t,i)=>{const p=strength(t),pos=S.pos[t.id],dn=S.done[t.id],li=document.createElement("li"),b=document.createElement("button");
+    b.className="trow-btn"+(dn?" done":"");b.style.setProperty("--c",color(t));b.style.setProperty("--i",i);
+    const status=dn?`הושלם · מבחן ${dn.r}/${dn.n}${t.hids.length?" · הבא: סבב "+rnd(t):""}`:pos!=null?`באמצע · קטע ${pos+1} מתוך ${t.blocks.length}`:S.read[t.id]?"נקרא":topicStarted(t)?"בתהליך":"לא התחלת";
+    b.innerHTML=`<span class="tn">${dn?ic("check"):i+1}</span><span class="tb"><b>${t.title}</b><small>${status}</small></span><span class="tm"><span class="bar"><i style="width:${dn&&!p?100*dn.r/dn.n:p}%"></i></span><small>${t.blocks.length} קטעים</small></span>`;
+    b.onclick=()=>topic(i,pos!=null?pos:0,"fwd");li.appendChild(b);list.appendChild(li)});
+  app.querySelector("#go").onclick=()=>{if(!started.length)return topic(0,0,"fwd");if(r){if(r.quiz)return quiz(r.ti);return topic(r.ti,Math.min(r.bi||0,T[r.ti].blocks.length-1),"fwd")}review()};
+  const on=(id,f)=>{const e=app.querySelector("#"+id);if(e)e.onclick=f};
+  on("rev",review);on("sum",()=>summary());on("crd",()=>flashcards());on("map",()=>MAPSET.length>1?mapList():mindmap(0));on("exm",exam);on("wk",weakTopics);
+  on("pod",()=>{const bx=app.querySelector("#podbox");bx.hidden=!bx.hidden;app.querySelector("#pod").classList.toggle("on",!bx.hidden);const f=bx.querySelector(".podframe");if(!bx.hidden){if(!f.firstChild)f.innerHTML=`<iframe src="https://drive.google.com/file/d/${CONFIG.podcast.id}/preview" allow="autoplay" title="פודקאסט" loading="lazy"></iframe>`;bx.scrollIntoView({block:"nearest",behavior:REDUCED?"auto":"smooth"})}});
+  const rs=app.querySelector("#reset");rs.onclick=()=>{if(rs.dataset.sure){S={q:{},read:{},pos:{},done:{}};save();home()}else{rs.dataset.sure=1;rs.textContent="לחץ שוב כדי לאפס"}};
+  countUp(app);
+}
+
+function bar(title,n,i,label,backLabel="כל הנושאים"){
+  return `<div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>${backLabel}</span></button><span class="prog">${label}</span></div><div class="steps" style="--n:${n}">${Array.from({length:n},(_,k)=>`<i class="${k<i?"on":k===i?"on now":""}"></i>`).join("")}</div></div><span class="eyebrow ctx">${title}</span>`;
+}
+
+function topic(ti,bi,dir="fwd"){
+  const t=T[ti],blk=t.blocks[bi];document.body.style.setProperty("--c",color(t));
+  const last=bi+1>=t.blocks.length;
+  show(`<div class="stack reading">${bar(`נושא ${ti+1} · ${t.title}`,t.blocks.length,bi,`קטע ${bi+1} מתוך ${t.blocks.length}`)}
+   <article class="card page"><h2 class="ph">${blk.h}</h2>${acrExpand(blk.html)}</article>${MAPSET.length&&bi===0?MAPSET.map((m,k)=>m.topic===t.id?`<button class="mm-cta" data-map="${k}"><span class="ti">${ic("map")}</span><span class="tt"><b>מפת חשיבה: ${m.title}</b><small>${m.sub}</small></span>${ic("arrowL")}</button>`:"").join(""):""}<div id="ck"></div>
+   <div class="pager">${bi>0?`<button class="ghost" id="prev">${ic("arrowR")}<span>הקטע הקודם</span></button>`:"<span></span>"}<button class="primary" id="next"><span>${last?`למבחן הנושא · ${t.qids.length} שאלות`:"הקטע הבא"}</span>${ic("arrowL")}</button></div></div>`,dir);
+  enhanceTerms(app.querySelector(".page"));
+  S.pos[t.id]=bi;S.at={ti,bi};save();
+  app.querySelector("#back").onclick=()=>home("back");
+  app.querySelector("#next").onclick=()=>{if(!last)topic(ti,bi+1,"fwd");else{S.read[t.id]=1;delete S.pos[t.id];S.at={ti,quiz:1};save();quiz(ti)}};
+  const pv=app.querySelector("#prev");if(pv)pv.onclick=()=>topic(ti,bi-1,"back");
+  app.querySelectorAll(".mm-cta").forEach(b=>b.onclick=()=>mindmap(+b.dataset.map,()=>topic(ti,bi,"back")));
+  checkBox(t,bi);
+}
+
+/* Definitions become term cards: only the name shows, a tap opens the full explanation underneath.
+   Source blocks: tiles() squares (.tile), tiles() long cards (.cpt) and def() boxes, except the topic intro. */
+const INTRO_LBL="על מה הנושא";
+const isTerm=el=>el.matches(".tiles,.cpt")||(el.matches(".def")&&el.querySelector(".lbl")?.textContent.trim()!==INTRO_LBL);
+function termItem(el){
+  if(el.matches(".tile"))return{icon:el.querySelector("svg")?.outerHTML||"",name:el.querySelector("b").innerHTML,en:"",body:`<p class="td-lead">${el.querySelector("span").innerHTML}</p>`};
+  if(el.matches(".cpt")){const h=el.querySelector(".cpt-h");return{icon:h.querySelector("svg")?.outerHTML||"",name:h.querySelector("b").innerHTML,en:"",body:[...el.children].filter(c=>c!==h).map(c=>c.outerHTML).join("")}}
+  const lbl=el.querySelector(".lbl").textContent.trim(),p=el.querySelector("p").cloneNode(true),enEl=p.querySelector(".en");
+  const en=enEl?enEl.textContent.replace(/[()]/g,"").trim():"";
+  const name=lbl==="מושג מפתח"&&p.querySelector("mark")?p.querySelector("mark").textContent:lbl;
+  if(enEl)enEl.remove();
+  return{icon:ic(lbl==="מושג מפתח"?"bulb":"doc"),name,en,body:`<p class="td-lead">${p.innerHTML.replace(/^\s*:?\s*/,"")}</p>`};
+}
+let termSeq=0;
+function enhanceTerms(root){
+  if(!root)return;
+  const kids=[...root.children],groups=[];let cur=null;
+  for(const el of kids){if(isTerm(el)){if(!cur){cur=[];groups.push(cur)}cur.push(el)}else cur=null}
+  for(const g of groups){
+    const items=g.flatMap(el=>el.matches(".tiles")?[...el.children]:[el]).map(termItem);
+    const id="tp"+(++termSeq),wrap=document.createElement("div");wrap.className="terms";
+    wrap.innerHTML=`<div class="terms-head"><span>${items.length>1?`${items.length} מושגים · לחצו על מושג להסבר`:"מושג מפתח · לחצו להסבר"}</span>${items.length>1?`<span class="terms-count">0/${items.length}</span>`:""}</div>
+     <div class="term-grid" data-n="${Math.min(items.length,4)}">${items.map((it,k)=>`<button class="term" style="--i:${k}" aria-expanded="false" aria-controls="${id}"><span class="term-ic">${it.icon}</span><span class="term-t"><span class="term-name">${it.name}</span>${it.en?`<span class="term-en" dir="ltr" lang="en">${it.en}</span>`:""}</span><span class="term-go" aria-hidden="true"></span></button>`).join("")}</div>
+     <div class="term-panel" id="${id}" role="region" hidden></div>`;
+    g[0].before(wrap);g.forEach(el=>el.remove());
+    const btns=[...wrap.querySelectorAll(".term")],panel=wrap.querySelector(".term-panel"),seen=new Set();let open=-1;
+    const count=wrap.querySelector(".terms-count");
+    const openAt=k=>{
+      if(k===open){close();return}
+      open=k;seen.add(k);const it=items[k];
+      btns.forEach((b,j)=>{b.setAttribute("aria-expanded",j===k);b.classList.toggle("seen",seen.has(j))});
+      if(count)count.textContent=`${seen.size}/${items.length}`;
+      panel.innerHTML=`<div class="tp-in"><div class="tp-head"><span class="term-ic">${it.icon}</span><div class="tp-title"><h4>${it.name}</h4>${it.en?`<span class="term-en" dir="ltr" lang="en">${it.en}</span>`:""}</div><button class="tp-x" aria-label="סגירה">×</button></div>
+       <div class="tp-body">${it.body}</div>
+       ${items.length>1?`<div class="tp-foot"><span>${k+1} מתוך ${items.length}</span>${k+1<items.length?`<button class="tp-next"><span>המושג הבא: ${items[k+1].name}</span>${ic("arrowL")}</button>`:`<span class="tp-done">${seen.size===items.length?"עברתם על כל המושגים":"זה המושג האחרון בקבוצה"}</span>`}</div>`:""}</div>`;
+      panel.hidden=false;panel.classList.remove("show");void panel.offsetWidth;panel.classList.add("show");
+      panel.querySelector(".tp-x").onclick=close;
+      const nx=panel.querySelector(".tp-next");if(nx)nx.onclick=()=>openAt(k+1);
+      const r=panel.getBoundingClientRect();if(r.bottom>innerHeight||r.top<80)panel.scrollIntoView({block:"nearest",behavior:REDUCED?"auto":"smooth"});
+    };
+    const close=()=>{open=-1;panel.hidden=true;btns.forEach(b=>b.setAttribute("aria-expanded","false"))};
+    btns.forEach((b,k)=>b.onclick=()=>openAt(k));
+  }
+}
+
+function checkBox(t,bi){
+  const list=typeof K!=="undefined"&&K[t.id+":"+bi];const host=app.querySelector("#ck");if(!list||!host)return;
+  S.ck=S.ck||{};const key=t.id+":"+bi;
+  const showQ=i=>{const v=list[i],opts=shuffle([v.a,...v.w]);
+    host.innerHTML=`<div class="q ckq"><span class="eyebrow">בדיקת הבנה · ${i+1} מתוך ${list.length}</span><div class="qtext">${esc(v.q)}</div><p class="cknote">${i?"שאלה אחרונה על הקטע.":"לא בטוחים? חזרו לטקסט למעלה לפני שעונים."}</p><div class="opts"></div></div>`;
+    const box=host.firstChild,wrap=box.querySelector(".opts");
+    opts.forEach((o,k)=>{const b=document.createElement("button");b.className="opt";b.style.setProperty("--i",k);b.dataset.a=o===v.a?"1":"";
+      b.innerHTML=`<span class="k">${LET[k]}</span><span class="ot">${esc(o)}</span>`;
+      b.onclick=()=>{const ok=o===v.a;(S.ck[key]=S.ck[key]||[])[i]=ok?1:0;save();box.classList.add("answered");
+        wrap.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.a){x.classList.add("right");x.querySelector(".k").innerHTML=ic("check")}});
+        if(!ok){b.classList.add("wrong");b.querySelector(".k").innerHTML=ic("x")}
+        const fb=document.createElement("div");fb.className="fb "+(ok?"ok":"no");
+        fb.innerHTML=`<div class="fbi"><strong>${ok?"נכון":"לא בדיוק"}</strong><p>${esc(v.e)}${ok?"":" כדאי לחזור לטקסט ולקרוא שוב."}</p></div>`;box.appendChild(fb);
+        if(i+1<list.length){const nx=document.createElement("button");nx.className="ghost";nx.innerHTML=`<span>לשאלה ${i+2}</span>${ic("arrowL")}`;
+          nx.onclick=()=>{const y=scrollY;showQ(i+1);scrollTo(0,y)};box.appendChild(nx)}
+        else{const d=document.createElement("p");d.className="cknote";const r=(S.ck[key]||[]).filter(Boolean).length;d.textContent=`סיימתם את בדיקת ההבנה של הקטע: ${r} מתוך ${list.length} נכון.`;box.appendChild(d)}
+      };wrap.appendChild(b)});
+  };showQ(0);
+}
+
+function runSet(title,ids,c,onEnd){
+  let i=0,right=0;document.body.style.setProperty("--c",c);
+  const step=()=>{
+    if(i>=ids.length)return onEnd(right,ids.length);
+    const id=ids[i],from=T.find(t=>t.id===Q[id].t);
+    show(`<div class="stack quiz">${bar(title,ids.length,i,`שאלה ${i+1} מתוך ${ids.length}`)}<div id="slot"></div></div>`,i?"fwd":"up");
+    app.querySelector("#back").onclick=()=>home("back");
+    const card=qCard(id,ok=>{if(ok)right++;i++;step()},from.title);card.style.setProperty("--c",color(from));
+    app.querySelector("#slot").appendChild(card);
+  };step();
+}
+
+function quiz(ti){
+  const t=T[ti];
+  if(hardOn(t)){const weak=shuffle(t.qids.filter(id=>!mastered(id))).slice(0,2);
+    return runSet(`מבחן הנושא · סבב ${rnd(t)} · שאלות הבנה`,shuffle(shuffle(t.hids).slice(0,Math.max(8,t.qids.length)).concat(weak)),color(t),(r,n)=>done(r,n,ti))}
+  const prev=T.slice(0,ti).filter(topicStarted).flatMap(x=>x.qids);
+  const extra=shuffle(prev).sort((a,b)=>st(a).c-st(b).c).slice(0,2);
+  runSet(`מבחן סיום · ${t.title}`,shuffle(t.qids).concat(extra),color(t),(r,n)=>done(r,n,ti));
+}
+
+function review(){
+  const pool=T.filter(topicStarted).flatMap(t=>S.done[t.id]?t.qids.concat(t.hids):t.qids),now=Date.now();
+  const tw={};T.forEach(t=>tw[t.id]=(100-strength(t))/20);
+  const score=id=>{const s=S.q[id]||{n:0,c:0,w:0,t:0};return (s.n?0:2)+s.w*2+(s.c<2?3:0)+Math.min(3,(now-s.t)/864e5)+tw[Q[id].t]+Math.random()*2};
+  const ids=pool.map(id=>[id,score(id)]).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>x[0]);
+  runSet("חזרה מהירה",shuffle(ids),"var(--accent)",(r,n)=>done(r,n,null));
+}
+
+function practice(ti){const t=T[ti];if(hardOn(t))return quiz(ti);runSet(`תרגול · ${t.title}`,shuffle(t.qids),color(t),(r,n)=>done(r,n,ti))}
+
+function exam(){
+  const N=Math.min(allIds.length,Math.max(15,Math.min(20,T.length*3)));
+  const xh=S.exam&&HAS_H,pools=T.map(t=>xh&&t.hids.length?shuffle(t.hids).concat(shuffle(t.qids)):shuffle(t.qids)),ids=[];
+  for(let k=0;ids.length<N;k++)for(const p of pools){if(ids.length>=N)break;if(k<p.length)ids.push(p[k])}
+  const items=shuffle(ids).map(id=>{const vi=pickVariant(id),v=Q[id].v[vi];return{id,vi,v,opts:shuffle([v.a,...v.w]),pick:null}});
+  document.body.style.setProperty("--c","var(--accent)");
+  let i=0;
+  const step=(dir)=>{
+    const it=items[i],from=T.find(t=>t.id===Q[it.id].t),last=i===items.length-1,answered=items.filter(x=>x.pick!=null).length;
+    show(`<div class="stack quiz exam">${bar(xh?`מבחן מסכם · סבב ${(S.exam.k||1)+1} · שאלות הבנה`:"מבחן מסכם",items.length,i,`שאלה ${i+1} מתוך ${items.length} · נענו ${answered}`,"יציאה מהמבחן")}
+     <div class="q"><span class="eyebrow">${esc(from.title)}</span><div class="qtext">${esc(it.v.q)}</div>${acrNote(it.v.q,it.v.a,...it.v.w)}<div class="opts"></div></div>
+     <div class="pager">${i?`<button class="ghost" id="pv">${ic("arrowR")}<span>הקודמת</span></button>`:"<span></span>"}<button class="primary" id="nx" ${it.pick==null?"disabled":""}><span>${last?"הגשה ובדיקה":"השאלה הבאה"}</span>${ic("arrowL")}</button></div></div>`,dir);
+    {const bk=app.querySelector("#back");bk.onclick=()=>{if(bk.dataset.sure)home("back");else{bk.dataset.sure=1;bk.querySelector("span").textContent="לחצו שוב ליציאה (התשובות לא יישמרו)"}}}
+    const wrap=app.querySelector(".opts"),nx=app.querySelector("#nx");
+    it.opts.forEach((o,k)=>{const b=document.createElement("button");b.className="opt"+(it.pick===o?" sel":"");b.style.setProperty("--i",k);
+      b.innerHTML=`<span class="k">${LET[k]}</span><span class="ot">${esc(o)}</span>`;
+      b.onclick=()=>{it.pick=o;wrap.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");nx.disabled=false};
+      wrap.appendChild(b)});
+    nx.onclick=()=>{if(last)grade(items);else{i++;step("fwd")}};
+    const pv=app.querySelector("#pv");if(pv)pv.onclick=()=>{i--;step("back")};
+  };step("up");
+}
+
+function grade(items){
+  const now=Date.now();let r=0;const per={};
+  items.forEach(it=>{const ok=it.pick===it.v.a,s=st(it.id),tid=Q[it.id].t;s.n++;s.t=now;s.lv=it.vi;ok?(s.c++,r++):(s.c=0,s.w++);
+    it.ok=ok;(per[tid]=per[tid]||{r:0,n:0}).n++;if(ok)per[tid].r++});
+  const n=items.length,pct=Math.round(100*r/n);S.exam={pct,t:now,k:S.exam?(S.exam.k||1)+1:1};save();
+  const rows=T.filter(t=>per[t.id]).map((t,k)=>{const p=per[t.id],q=Math.round(100*p.r/p.n);
+    return `<div class="trow" style="--c:${color(t)};--i:${k}"><span class="tt">${esc(t.title)}</span><span class="bar"><i style="--w:${q}%"></i></span><span class="sc">${p.r}/${p.n}</span></div>`}).join("");
+  const wrong=items.filter(it=>!it.ok);
+  const verdict=pct>=90?"מצוין. אתה שולט בחומר.":pct>=70?"טוב. עבור על הטעויות למטה וחזור על הנושאים החלשים.":"כדאי לחזור על החומר. לכל טעות למטה יש כפתור לחזרה על הנושא.";
+  show(`<div class="stack results"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button></div></div>
+   <article class="card score">
+    <span class="eyebrow">ציון המבחן המסכם</span>
+    <div class="score-row">${ring(pct,`<b data-count="${pct}">${REDUCED?pct:0}</b><small>מתוך 100</small>`)}<div><div class="big"><span data-count="${r}">${REDUCED?r:0}</span><small>/${n} נכונות</small></div><p>${verdict}</p></div></div>
+    <h3>לפי נושא</h3><div class="trows">${rows}</div>
+    <div class="row"><button class="primary" id="again">מבחן מסכם חדש</button><button id="hm">לכל הנושאים</button></div>
+   </article>
+   ${wrong.length?`<h3 class="sec-title">הטעויות שלך · ${wrong.length}</h3>`:`<p class="muted">לא היו טעויות.</p>`}
+   <div class="stack" id="wl"></div></div>`,"up");
+  const wl=app.querySelector("#wl");
+  wrong.forEach((it,k)=>{const ti=T.findIndex(t=>t.id===Q[it.id].t),t=T[ti],c=document.createElement("article");c.className="card rev";c.style.setProperty("--c",color(t));c.style.setProperty("--i",k);
+    c.innerHTML=`<span class="eyebrow">${esc(t.title)}</span><div class="qtext">${esc(it.v.q)}</div>${acrNote(it.v.q,it.v.a,it.pick,it.v.e)}
+     <div class="opt wrong" aria-disabled="true"><span class="k">${ic("x")}</span><span class="ot"><b>התשובה שלך:</b> ${esc(it.pick)}</span></div>
+     <div class="opt right" aria-disabled="true"><span class="k">${ic("check")}</span><span class="ot"><b>התשובה הנכונה:</b> ${esc(it.v.a)}</span></div>
+     <div class="fb no"><div class="fbi"><strong>למה?</strong><p>${esc(it.v.e)}</p></div></div>
+     <div class="row"><button class="go">${ic("book")}<span>חזרה על הנושא: ${esc(t.title)}</span></button></div>`;
+    c.querySelector(".go").onclick=()=>topic(ti,0,"fwd");wl.appendChild(c)});
+  app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");app.querySelector("#again").onclick=exam;
+  countUp(app);requestAnimationFrame(()=>requestAnimationFrame(()=>app.querySelectorAll(".trow .bar i").forEach(x=>x.classList.add("go"))));
+}
+
+function weakTopics(){
+  document.body.style.setProperty("--c","var(--accent)");
+  const list=T.map((t,i)=>({t,i,s:strength(t),started:topicStarted(t)})).sort((a,b)=>(a.started-b.started)||(a.s-b.s));
+  const lab=x=>!x.started?"עוד לא תרגלת":x.s>=80?"חזק":x.s>=50?"בינוני":"צריך חיזוק";
+  show(`<div class="stack"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button></div></div>
+   <span class="eyebrow">נושאים לחיזוק</span><p class="muted">מהחלש לחזק, לפי התשובות האחרונות שלך בכל שאלה.</p>
+   <div class="stack" id="wl"></div></div>`,"up");
+  const wl=app.querySelector("#wl");
+  list.forEach((x,k)=>{const c=document.createElement("article");c.className="card rev";c.style.setProperty("--c",color(x.t));c.style.setProperty("--i",k);
+    c.innerHTML=`<div class="trow"><span class="tt">${x.i+1}. ${esc(x.t.title)}</span><span class="bar"><i class="go" style="--w:${x.s}%"></i></span><span class="sc">${x.started?x.s+"%":"—"}</span></div>
+     <span class="tag ${!x.started?"":x.s>=80?"good":x.s>=50?"mid":"low"}">${lab(x)}</span>
+     <div class="row"><button class="primary pr">תרגול שאלות הנושא</button><button class="rd">קריאה חוזרת</button></div>`;
+    c.querySelector(".pr").onclick=()=>practice(x.i);c.querySelector(".rd").onclick=()=>topic(x.i,0,"fwd");wl.appendChild(c)});
+  app.querySelector("#back").onclick=()=>home("back");
+}
+
+function done(r,n,ti){
+  if(ti!=null){const o=S.done[T[ti].id];S.done[T[ti].id]={r,n,k:o?(o.k||1)+1:1};}if(S.at){delete S.at}save();
+  const nextT=ti!=null&&ti+1<T.length?ti+1:null,pct=Math.round(100*r/n);
+  show(`<div class="stack results"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button></div></div>
+   <article class="card score">
+    <span class="eyebrow">${ti!=null?`סיום נושא ${ti+1} · ${T[ti].title}`:"סיום חזרה מהירה"}</span>
+    <div class="score-row">${ring(pct,`<b data-count="${pct}" data-suffix="%">${REDUCED?pct+"%":"0%"}</b>`)}<div><div class="big"><span data-count="${r}">${REDUCED?r:0}</span><small>/${n} נכונות</small></div>
+    <p>${r===n?"מצוין, הכל נכון.":r>=n*0.7?"טוב מאוד. מה שטעית בו יחזור בחזרה המהירה, בניסוח אחר.":"כדאי לעבור שוב על הנושא. השאלות שטעית בהן יחזרו בחזרה המהירה."}</p></div></div>
+    <div class="row">${nextT!=null?`<button class="primary" id="nx" style="--c:${color(T[nextT])}"><span>לנושא הבא: ${T[nextT].title}</span>${ic("arrowL")}</button>`:""}<button id="hm">לכל הנושאים</button></div>
+   </article></div>`,"up");
+  app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");
+  const nx=app.querySelector("#nx");if(nx)nx.onclick=()=>topic(nextT,0,"fwd");
+  countUp(app);
+}
+/* Flashcards: front = the term and a prompt, back = the answer and an example.
+   "יודע" removes the card from this round, "עוד לא" sends it to the end of the deck. */
+function flashcards(only){
+  S.cards=S.cards||{};
+  let deck=shuffle((only||DECK.map((_,k)=>k)));const total=deck.length,known=new Set(),missed=new Set();let flipped=false;
+  const topicOf=c=>T.find(t=>t.id===c.t);
+  const step=dir=>{
+    if(!deck.length)return cardsDone(total,known,missed);
+    const k=deck[0],c=DECK[k],t=topicOf(c),pos=total-deck.length;flipped=false;
+    document.body.style.setProperty("--c",t?color(t):"var(--accent)");
+    show(`<div class="stack fc-view">${bar("כרטיסיות לימוד",total,pos,`נשארו ${deck.length} · ידעת ${known.size}`)}
+     <div class="fc-stage"><button class="fc" id="fc" aria-label="הפיכת הכרטיס" aria-pressed="false">
+      <span class="fc-face fc-front"><span class="fc-topic">${t?`נושא ${T.indexOf(t)+1} · ${t.title}`:""}</span><span class="fc-term">${c.f}</span><span class="fc-q">${c.q}</span><span class="fc-hint">${ic("flip")}<span>לחצו כדי להפוך</span></span></span>
+      <span class="fc-face fc-back"><span class="fc-topic">${c.f}</span><span class="fc-ans">${c.b}</span>${c.ex?`<span class="fc-ex"><b>דוגמה:</b> ${c.ex}</span>`:""}</span>
+     </button></div>
+     <div class="fc-actions" aria-live="polite"><p class="fc-tip">נסו לענות בראש, ורק אז הפכו את הכרטיס.</p></div></div>`,dir);
+    app.querySelector("#back").onclick=()=>home("back");
+    const card=app.querySelector("#fc"),acts=app.querySelector(".fc-actions");
+    const flip=()=>{flipped=!flipped;card.classList.toggle("flipped",flipped);card.setAttribute("aria-pressed",flipped);
+      if(flipped&&!acts.querySelector(".fc-btns")){acts.innerHTML=`<div class="fc-btns"><button class="fc-no" id="no">${ic("cycle")}<span>עוד לא</span></button><button class="primary fc-yes" id="yes">${ic("check")}<span>ידעתי</span></button></div>`;
+        acts.querySelector("#yes").onclick=()=>{known.add(k);S.cards[k]=1;save();deck.shift();step("fwd")};
+        acts.querySelector("#no").onclick=()=>{missed.add(k);S.cards[k]=0;save();deck.push(deck.shift());step("fwd")};}};
+    card.onclick=flip;
+    document.onkeydown=e=>{if(!document.body.contains(card))return document.onkeydown=null;if(e.key===" "||e.key==="Enter"){if(document.activeElement===card||document.activeElement===document.body){e.preventDefault();flip()}}};
+  };
+  step("up");
+}
+/* Mind map: one level at a time. The current node sits in the middle, its children around it.
+   A branch opens into its own ring; a leaf opens its explanation under the map. */
+function mapList(){
+  document.body.style.setProperty("--c","var(--accent)");
+  show(`<div class="stack"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button></div></div>
+   <span class="eyebrow">מפות חשיבה</span><div class="tools">${MAPSET.map((m,k)=>`<button class="tool" data-k="${k}" style="--i:${k}"><span class="ti">${ic("map")}</span><span class="tt"><b>${m.title}</b><small>${m.sub}</small></span></button>`).join("")}</div></div>`,"up");
+  app.querySelector("#back").onclick=()=>home("back");
+  app.querySelectorAll(".tool").forEach(b=>b.onclick=()=>mindmap(+b.dataset.k));
+}
+function mindmap(mi,onBack){
+  const M=MAPSET[mi],seen=new Set();
+  const tint=(n,c)=>{n._c=c;(n.c||[]).forEach(x=>tint(x,c))};
+  M.root._c="var(--accent)";M.root.c.forEach((b,k)=>tint(b,`var(--t${k%8+1})`));
+  const leaves=n=>n.c?n.c.flatMap(leaves):[n],total=leaves(M.root).length;
+  let path=[M.root],sel=null;
+  document.body.style.setProperty("--c","var(--accent)");
+  show(`<div class="stack mm-view"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>${onBack?"חזרה לנושא":"כל הנושאים"}</span></button><span class="prog" id="mmc">0 מתוך ${total} מושגים</span></div></div>
+   <div class="mm-head"><span class="eyebrow">מפת חשיבה</span><h2>${M.title}</h2><p class="muted">לחצו על ענף כדי לפתוח אותו, ועל מושג כדי לקרוא עליו. לחיצה על המרכז חוזרת רמה אחת אחורה.</p></div>
+   <nav class="mm-crumbs" id="mmb" aria-label="מיקום במפה"></nav>
+   <div class="mm" id="mm"><svg class="mm-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+   <div class="mm-detail" id="mmd" aria-live="polite"></div></div>`,"up");
+  app.querySelector("#back").onclick=onBack||(()=>home("back"));
+  const box=app.querySelector("#mm"),svg=box.querySelector("svg"),det=app.querySelector("#mmd"),crumbs=app.querySelector("#mmb");
+  const enLine=n=>n.en?`<span class="mm-en" dir="ltr" lang="en">${n.en}</span>`:"";
+  const detail=(n,isBranch)=>{
+    const sib=path[path.length-1].c||[],k=sib.indexOf(n),next=!isBranch?sib.slice(k+1).find(x=>!x.c):null;
+    det.style.setProperty("--c",n._c);
+    det.innerHTML=`<div class="mmd-in"><div class="mmd-h"><span class="mmd-dot"></span><div><h3>${n.n}</h3>${enLine(n)}</div></div><div class="mmd-body">${n.d}</div>${n.ex?`<div class="mmd-ex"><b>דוגמה:</b> ${n.ex}</div>`:""}
+     ${isBranch?`<p class="mmd-note">${n.c.some(x=>x.c)?`${n.c.length} ענפים. לחצו על ענף כדי לפתוח אותו.`:`${n.c.length} מושגים בענף הזה. לחצו על מושג כדי לקרוא עליו.`}</p>`:next?`<button class="mmd-next">${ic("arrowL")}<span>המושג הבא: ${next.n}</span></button>`:""}</div>`;
+    det.classList.remove("show");void det.offsetWidth;det.classList.add("show");
+    const nb=det.querySelector(".mmd-next");if(nb)nb.onclick=()=>pick(next);
+  };
+  const pick=n=>{if(n.c){path.push(n);sel=null;render();detail(n,true);return}
+    sel=n;seen.add(n);app.querySelector("#mmc").textContent=`${seen.size} מתוך ${total} מושגים`;
+    box.querySelectorAll(".mm-node.kid").forEach(b=>{const on=b._n===n;b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on);if(seen.has(b._n))b.classList.add("seen")});
+    detail(n,false);if(det.getBoundingClientRect().top>innerHeight-120)det.scrollIntoView({block:"nearest",behavior:REDUCED?"auto":"smooth"})};
+  const render=()=>{
+    const cur=path[path.length-1],kids=cur.c||[],n=kids.length;
+    crumbs.innerHTML=path.map((p,k)=>k<path.length-1?`<button data-k="${k}">${p.n}</button><span aria-hidden="true">‹</span>`:`<b>${p.n}</b>`).join("");
+    crumbs.querySelectorAll("button").forEach(b=>b.onclick=()=>{path=path.slice(0,+b.dataset.k+1);sel=null;render();det.innerHTML=""});
+    box.querySelectorAll(".mm-node").forEach(e=>e.remove());
+    const wide=box.clientWidth>620,rx=wide?36:34,ry=wide?37:39;
+    const pos=kids.map((_,k)=>{const a=(-90+360*k/n)*Math.PI/180;return[50+rx*Math.cos(a),50+ry*Math.sin(a)]});
+    svg.innerHTML=pos.map(([x,y],k)=>{const mx=(50+x)/2+(y-50)*.12,my=(50+y)/2-(x-50)*.12;return `<path d="M50 50Q${mx.toFixed(2)} ${my.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)}" pathLength="1" style="--c:${kids[k]._c};--i:${k}"/>`}).join("");
+    const ctr=document.createElement("button");ctr.className="mm-node center";ctr.style.setProperty("--c",cur._c);
+    ctr.innerHTML=`<span class="mm-n">${cur.n}</span>${enLine(cur)}${path.length>1?`<span class="mm-up">${ic("arrowR")} חזרה</span>`:""}`;
+    ctr.setAttribute("aria-label",path.length>1?`${cur.n}, חזרה רמה אחת`:cur.n);
+    ctr.onclick=()=>{if(path.length>1){path.pop();sel=null;render();det.innerHTML=""}else detail(cur,true)};
+    box.appendChild(ctr);
+    kids.forEach((k2,k)=>{const b=document.createElement("button");b._n=k2;
+      b.className="mm-node kid "+(k2.c?"branch":"leaf")+(seen.has(k2)?" seen":"");b.style.cssText=`--c:${k2._c};--x:${pos[k][0]}%;--y:${pos[k][1]}%;--i:${k}`;
+      b.innerHTML=`<span class="mm-n">${k2.n}</span>${k2.c?`<span class="mm-cnt">${k2.c.length} מושגים</span>`:enLine(k2)}`;
+      if(!k2.c)b.setAttribute("aria-pressed","false");
+      b.onclick=()=>pick(k2);box.appendChild(b)});
+    box.classList.remove("mm-go");void box.offsetWidth;box.classList.add("mm-go");
+  };
+  render();detail(M.root,true);
+}
+function cardsDone(total,known,missed){
+  document.onkeydown=null;
+  const miss=[...missed],n=total-miss.length,pct=Math.round(100*n/total);
+  show(`<div class="stack results"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button></div></div>
+   <article class="card score">
+    <span class="eyebrow">סיום כרטיסיות</span>
+    <div class="score-row">${ring(pct,`<b data-count="${pct}" data-suffix="%">${REDUCED?pct+"%":"0%"}</b>`)}<div><div class="big"><span data-count="${n}">${REDUCED?n:0}</span><small>/${total} ידעת בסיבוב הראשון</small></div>
+    <p>${miss.length?"כרטיסים שסימנת ״עוד לא״ חזרו לסוף החפיסה עד שידעת אותם. אפשר לעבור עליהם שוב בנפרד.":"מצוין, ידעת את כל הכרטיסים."}</p></div></div>
+    <div class="row">${miss.length?`<button class="primary" id="again-miss">${ic("cycle")}<span>שוב רק את ${miss.length} שהתקשיתי בהם</span></button>`:""}<button id="again-all">${ic("cards")}<span>כל הכרטיסים מחדש</span></button><button id="hm">לכל הנושאים</button></div>
+   </article></div>`,"up");
+  app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");
+  app.querySelector("#again-all").onclick=()=>flashcards();
+  const am=app.querySelector("#again-miss");if(am)am.onclick=()=>flashcards(miss);
+  countUp(app);
+}
+function summary(sec){
+  document.body.style.setProperty("--c","var(--accent)");
+  show(`<div class="stack"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button><span class="prog">${CONFIG.sumT||"סיכום הקריאה"}</span></div></div>
+   <article class="card sum">${acrExpand(SUM)}</article>
+   <div class="row"><button class="primary" id="hm">חזרה לכל הנושאים</button></div></div>`,"up");
+  app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");if(sec){const h=[...app.querySelectorAll(".sum h3")].find(x=>x.textContent.trim().startsWith(sec+"."));if(h)h.scrollIntoView()}
+}
+function absView(){
+  document.body.style.setProperty("--c","var(--accent)");
+  const tmp=document.createElement("div");tmp.innerHTML=SUM;const a=tmp.querySelector("#abs");
+  show(`<div class="stack"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button><span class="prog">כותרת ותקציר</span></div></div>
+   <article class="card sum"><h2>${CONFIG.title}: כותרת ותקציר</h2><div class="key">לתרגול הזה קוראים <b>רק את הכותרת והתקציר</b>. הסיכום המלא נמצא בכפתור ״סיכום הקריאה״ בלומדה.</div>${a?acrExpand(a.innerHTML):""}</article>
+   <div class="row"><button class="primary" id="hm">ללומדה</button><button id="full">לסיכום המלא</button></div></div>`,"up");
+  app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");app.querySelector("#full").onclick=()=>summary();
+}
+/* Every module gets flashcards and a mind map. A hand-written CARDS or MAPS file wins;
+   otherwise both are built from the module's own definitions (tiles, long concept cards, def boxes). */
+const strip=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.trim()};
+function deriveTerms(){
+  return T.flatMap((t,ti)=>t.blocks.map((blk,bi)=>{const d=document.createElement("div");d.innerHTML=blk.html;
+    const items=[...d.children].filter(isTerm).flatMap(el=>el.matches(".tiles")?[...el.children]:[el]).map(termItem).filter(x=>strip(x.name));
+    return{t,ti,bi,h:blk.h,items}}).filter(b=>b.items.length));
+}
+function autoCards(blocks){
+  const byTopic=T.map(t=>blocks.filter(b=>b.t===t).flatMap(b=>b.items.map(it=>({it,t})))
+    .sort((a,b)=>strip(b.it.body).length-strip(a.it.body).length));
+  const out=[],used=new Set();
+  for(let r=0;out.length<12&&byTopic.some(x=>x.length>r);r++)for(const list of byTopic){if(out.length>=12)break;const x=list[r];if(!x)continue;const key=strip(x.it.name);if(used.has(key))continue;used.add(key);
+    const hasEx=/cpt-ex/.test(x.it.body);out.push({t:x.t.id,f:x.it.name,q:hasEx?"מה זה? נסו גם לחשוב על דוגמה":"מה ההגדרה?",b:x.it.body,ex:""})}
+  return out;
+}
+function autoMap(blocks){
+  const chunk=(name,items)=>{const leaves=items.map(it=>({n:it.name,en:it.en,d:it.body}));if(leaves.length<=8)return[{n:name,c:leaves}];
+    const parts=Math.ceil(leaves.length/7);return Array.from({length:parts},(_,k)=>({n:`${name} (${k+1}/${parts})`,c:leaves.slice(k*7,k*7+7)}))};
+  const kids=T.map(t=>{const bs=blocks.filter(b=>b.t===t);if(!bs.length)return null;
+    const sub=bs.flatMap(b=>chunk(b.h,b.items));
+    const c=sub.length===1?sub[0].c:sub.map(s=>({n:s.n,d:`${s.c.length} מושגים מהקטע ״${s.n}״.`,c:s.c}));
+    return{n:t.title,d:`נושא ${T.indexOf(t)+1} בלומדה. ${c.length} ${sub.length===1?"מושגים":"קטעים"} בענף.`,c}}).filter(Boolean);
+  if(kids.length<2)return null;
+  return{id:"module",title:"מפת הלומדה",sub:"כל הנושאים והמושגים במבט אחד",root:{n:CONFIG.he||CONFIG.title,d:CONFIG.about||"כל הנושאים של הלומדה. לחצו על נושא כדי לפתוח את המושגים שלו.",c:kids}};
+}
+const TERM_BLOCKS=deriveTerms();
+const DECK=CONFIG.noCards?[]:typeof CARDS!=="undefined"&&CARDS.length?CARDS:autoCards(TERM_BLOCKS);
+const MAPSET=CONFIG.noMaps?[]:(typeof MAPS!=="undefined"?MAPS:[]).concat([autoMap(TERM_BLOCKS)].filter(Boolean));
+const _h=location.hash;if(_h)history.replaceState(null,"",location.pathname+location.search);if(_h==="#abs"&&typeof SUM!=="undefined"&&SUM.includes('id="abs"'))absView();else if(_h.startsWith("#sum")&&typeof SUM!=="undefined")summary(+_h.slice(5)||0);else if(_h.startsWith("#topic-")&&T[+_h.slice(7)-1])topic(+_h.slice(7)-1,0);else if(_h==="#quiz")exam();else if(_h==="#cards"&&DECK.length)flashcards();else if(_h==="#map"&&MAPSET.length)mindmap(0);else if(_h==="#pod"&&CONFIG.podcast){home();const pb=document.querySelector("#pod");if(pb)pb.click()}else home();
+</script>
+<script src="../_engine/ai-config.js"></script><script src="../_engine/ai.js"></script>
+</body>
+</html>

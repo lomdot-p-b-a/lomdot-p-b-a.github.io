@@ -64,3 +64,10 @@
 ## Review agent (Nov 30 2026)
 - On-demand module review: see _engine/REVIEW_GUIDE.md. First run: m20 (dev ch6): expanded dense text, experiment stories (xp helper in helpers.js = visible .ex box with custom label), new exam-level H (31 questions).
 - worker.js now optionally logs helper questions to KV (binding QLOG, read with /log?token=LOG_TOKEN). Needs to be deployed in Cloudflare by Shlomi.
+
+## Presentation modules (מצגות), from Dec 16 2026
+- Site entry has two categories: חובות קריאה (#r) and מצגות (#s). Course views: #r-<course> / #s-<course>; a bare #<course> still opens the readings.
+- A presentation module: courses.js item with cat:"s"; CONFIG has pre:"לומדת מצגת", slides:1, noCards:1, noMaps:1, sumT:"סיכום המצגת", sumD.
+- Source = the lecture slide PDF only (Moodle). Plain-language examples marked as illustration. References say "במצגת שקף N".
+- Round 1 (Q): hard but answerable from the module. Round 2 (H): scenario exam; questions beyond the slides start their explanation with "מעבר לחומר המצגת:".
+- First one: m60 (marketing lecture 2, mkt/lec2.html). Generator script for questions kept outside repo; Q/H/K are plain JSON files.

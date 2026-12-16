@@ -453,7 +453,7 @@ svg text{font-family:var(--body)}
 <body>
 <div class="wrap" id="app"></div>
 <script>
-const CONFIG={about:"איך מותג מדבר עם הלקוחות שלו? הלומדה עוברת על שמונת כלי התקשורת השיווקית ועל בחירת התמהיל, על תקשורת שיווקית משולבת, על נתח קול וקידום מכירות לצרכנים, לסוחרים ולעסקים, על אירועים, חוויות ויחסי ציבור, ועל שיווק מקוון, רשתות חברתיות, שיווק מפה לאוזן ושיווק בניידים.",key:"lomda-mkt-comm",cover:"cover59",eyebrow:"מבוא לניהול השיווק · שיעור 12",title:"תקשורת שיווקית: המונים ודיגיטל",cite:`קוטלר וקלר, <i>עקרונות ניהול השיווק</i>, האוניברסיטה הפתוחה, 2020. פרק 14 עמ' ⁦326–329⁩; פרק 15 עמ' ⁦340–347⁩; פרק 16 עמ' ⁦352–362⁩.`,note:"מבוסס על חובת הקריאה לשיעור 12 לפי הסילבוס. עמ' 340 מתחיל בסוף הדיון בתקציב הפרסום, והקריאה בפרק 15 נעצרת לפני טבלת הכלים של יחסי ציבור שיווקיים.",podcast:{id:"1J6cHMiO_OTD9gGk0PgIxCG9ZiPsgz06Q",min:22}};
+const CONFIG={about:"איך מותג מדבר עם הלקוחות שלו? הלומדה עוברת על שמונת כלי התקשורת השיווקית ועל בחירת התמהיל, על תקשורת שיווקית משולבת, על נתח קול וקידום מכירות לצרכנים, לסוחרים ולעסקים, על אירועים, חוויות ויחסי ציבור, ועל שיווק מקוון, רשתות חברתיות, שיווק מפה לאוזן ושיווק בניידים.",key:"lomda-mkt-comm",cover:"cover59",eyebrow:"מבוא לניהול השיווק · שיעור 12",title:"תקשורת שיווקית: המונים ודיגיטל",cite:`קוטלר וקלר, <i>עקרונות ניהול השיווק</i>, האוניברסיטה הפתוחה, 2020. פרק 14 עמ' ⁦326–329⁩; פרק 15 עמ' ⁦340–347⁩; פרק 16 עמ' ⁦352–362⁩.`,note:"מבוסס על חובת הקריאה לשיעור 12 לפי הסילבוס. עמ' 340 מתחיל בסוף הדיון בתקציב הפרסום, והקריאה בפרק 15 נעצרת לפני טבלת הכלים של יחסי ציבור שיווקיים."};
 const I={
  building:'<path d="M4 21V5l8-3 8 3v16M2 21h20M8 8h2M14 8h2M8 12h2M14 12h2M10 21v-4h4v4"/>',
  people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/>',
@@ -513,6 +513,7 @@ document.head.insertAdjacentHTML("beforeend",'<style>.yn svg{width:16px;height:1
 
 
 const LEC=`<span class="lec">${ic("doc")}מהשיעור (מצגת)</span>`;
+const xp=(t,h)=>`<div class="ex"><span class="lbl">${t}</span><p>${h}</p></div>`;
 const ACR={
 "AAI":["Adult Attachment Interview","ריאיון ההיקשרות למבוגרים"],
 "ABA":["","תבנית הברות שבה הראשונה והאחרונה זהות (גה טי גה)"],
@@ -765,7 +766,7 @@ const pickVariant=id=>{const s=st(id),n=Q[id].v.length;return n>1?(s.lv+1)%n:0};
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const color=t=>`var(--${t.id})`;
 const app=document.getElementById("app");
-const LET=["א","ב","ג","ד"];
+const LET=["א","ב","ג","ד","ה"];
 const strength=t=>Math.round(100*t.qids.filter(id=>S.q[id]&&S.q[id].n&&S.q[id].c>0).length/t.qids.length);
 const COURSE=window.COURSE_ID||"mgmt",COURSE_NAME=window.COURSE_NAME||"";
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -824,20 +825,20 @@ function home(dir="up"){
   const tools=[
     MAPSET.length?{id:"map",i:"map",t:"מפת חשיבה",d:MAPSET.length>1?`${MAPSET.length} מפות · כל החומר במבט אחד`:`${MAPSET[0].title} · כל החלקים במבט אחד`}:null,
     DECK.length?{id:"crd",i:"cards",t:"כרטיסיות לימוד",d:`${DECK.length} מושגים מרכזיים · הופכים ובודקים את עצמכם`}:null,
-    typeof SUM!=="undefined"?{id:"sum",i:"doc",t:"סיכום הקריאה",d:"כל החומר בעמוד אחד, לקריאה לפני השיעור"}:null,
+    typeof SUM!=="undefined"?{id:"sum",i:"doc",t:CONFIG.sumT||"סיכום הקריאה",d:CONFIG.sumD||"כל החומר בעמוד אחד, לקריאה לפני השיעור"}:null,
     CONFIG.podcast?{id:"pod",i:"headphones",t:"פודקאסט",d:`${CONFIG.podcast.min?CONFIG.podcast.min+" דקות · ":""}לשמיעה בדרך`}:null,
     {id:"exm",i:"grad",t:"מבחן מסכם",d:`${examN} שאלות עם ציון${S.exam?` · אחרון: ${S.exam.pct}`:""}`},
     {id:"rev",i:"cycle",t:"חזרה מהירה",d:started.length?"12 שאלות ממה שכדאי לחזק":"נפתח אחרי הנושא הראשון",off:!started.length},
     {id:"wk",i:"target",t:"נושאים לחיזוק",d:started.length?"מהחלש לחזק, לפי התשובות שלך":"נפתח אחרי הנושא הראשון",off:!started.length}
   ].filter(Boolean);
   show(`<div class="mod-home">
-   <nav class="crumbs"><a href="../#${COURSE}">${COURSE_NAME}</a><span aria-hidden="true">/</span><span>${CONFIG.he||CONFIG.title}</span></nav>
+   <nav class="crumbs"><a href="../#${CONFIG.slides?"s-":""}${COURSE}">${COURSE_NAME}</a><span aria-hidden="true">/</span><span>${CONFIG.he||CONFIG.title}</span></nav>
    <section class="mhero" style="--c:var(--accent)">
     <div class="mhero-art">${FIG[CONFIG.cover]()}</div>
     <div class="mhero-body">
      <span class="eyebrow">${CONFIG.eyebrow}</span>
      ${CONFIG.badge?`<span class="badge">${CONFIG.badge}</span>`:""}
-     <h1><span class="h1pre">לומדת חובת קריאה</span>${CONFIG.en?`<span dir="ltr" lang="en" class="entitle">${CONFIG.title}</span>`:CONFIG.title}</h1>
+     <h1><span class="h1pre">${CONFIG.pre||"לומדת חובת קריאה"}</span>${CONFIG.en?`<span dir="ltr" lang="en" class="entitle">${CONFIG.title}</span>`:CONFIG.title}</h1>
      ${CONFIG.en&&CONFIG.he?`<p class="hetitle">${CONFIG.he}</p>`:""}
      ${CONFIG.cite?`<p class="cite" dir="ltr">${CONFIG.cite}</p>`:""}
      ${CONFIG.about?`<p class="about">${CONFIG.about}</p>`:""}
@@ -1167,7 +1168,7 @@ function cardsDone(total,known,missed){
 }
 function summary(sec){
   document.body.style.setProperty("--c","var(--accent)");
-  show(`<div class="stack"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button><span class="prog">סיכום הקריאה</span></div></div>
+  show(`<div class="stack"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button><span class="prog">${CONFIG.sumT||"סיכום הקריאה"}</span></div></div>
    <article class="card sum">${acrExpand(SUM)}</article>
    <div class="row"><button class="primary" id="hm">חזרה לכל הנושאים</button></div></div>`,"up");
   app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");if(sec){const h=[...app.querySelectorAll(".sum h3")].find(x=>x.textContent.trim().startsWith(sec+"."));if(h)h.scrollIntoView()}
@@ -1207,8 +1208,8 @@ function autoMap(blocks){
   return{id:"module",title:"מפת הלומדה",sub:"כל הנושאים והמושגים במבט אחד",root:{n:CONFIG.he||CONFIG.title,d:CONFIG.about||"כל הנושאים של הלומדה. לחצו על נושא כדי לפתוח את המושגים שלו.",c:kids}};
 }
 const TERM_BLOCKS=deriveTerms();
-const DECK=typeof CARDS!=="undefined"&&CARDS.length?CARDS:autoCards(TERM_BLOCKS);
-const MAPSET=(typeof MAPS!=="undefined"?MAPS:[]).concat([autoMap(TERM_BLOCKS)].filter(Boolean));
+const DECK=CONFIG.noCards?[]:typeof CARDS!=="undefined"&&CARDS.length?CARDS:autoCards(TERM_BLOCKS);
+const MAPSET=CONFIG.noMaps?[]:(typeof MAPS!=="undefined"?MAPS:[]).concat([autoMap(TERM_BLOCKS)].filter(Boolean));
 const _h=location.hash;if(_h)history.replaceState(null,"",location.pathname+location.search);if(_h==="#abs"&&typeof SUM!=="undefined"&&SUM.includes('id="abs"'))absView();else if(_h.startsWith("#sum")&&typeof SUM!=="undefined")summary(+_h.slice(5)||0);else if(_h.startsWith("#topic-")&&T[+_h.slice(7)-1])topic(+_h.slice(7)-1,0);else if(_h==="#quiz")exam();else if(_h==="#cards"&&DECK.length)flashcards();else if(_h==="#map"&&MAPSET.length)mindmap(0);else if(_h==="#pod"&&CONFIG.podcast){home();const pb=document.querySelector("#pod");if(pb)pb.click()}else home();
 </script>
 <script src="../_engine/ai-config.js"></script><script src="../_engine/ai.js"></script>

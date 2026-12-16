@@ -34,18 +34,23 @@ const ICON={
  doc:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',
  grad:'<path d="M1.5 9L12 4l10.5 5L12 14z"/><path d="M6 11.2V16c3.3 2.4 8.7 2.4 12 0v-4.8M21 10v5"/>',
  book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 0 4 21.5zM20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
+ slides:'<rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M12 16.5V21M8 21h8M7 12.5l3-3 2.5 2 4-4"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'
 };
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 /*COURSES*/
 const ALL=COURSES.flatMap(c=>c.items.map(it=>Object.assign({course:c},it)));
+const CATS=[{id:"r",name:"חובות קריאה",icon:"book",c:"var(--intro)",d:"פרקים ומאמרים מרשימת הקריאה של כל קורס",type:"לומדת חובת קריאה"},{id:"s",name:"מצגות",icon:"slides",c:"var(--mkt)",d:"לומדה וסיכום לכל מצגת שיעור, לפי המודלים מהשקפים",type:"לומדת מצגת"}];
+const catOf=it=>it.cat==="s"?"s":"r";
+const inCat=(c,cat)=>c.items.filter(it=>catOf(it)===cat);
 function load(key){try{return JSON.parse(localStorage.getItem(key)||"null")}catch(e){return null}}
 function stats(key){const s=load(key);if(!s||!s.q)return null;const v=Object.values(s.q);if(!v.some(x=>x.n))return null;return v.filter(x=>x.c>=2).length}
 const pct=it=>{const m=stats(it.key);return m==null?null:Math.min(100,Math.round(100*m/it.total))};
-const coursePct=c=>{const tot=c.items.reduce((a,i)=>a+i.total,0);if(!tot)return 0;return Math.round(100*c.items.reduce((a,i)=>a+(stats(i.key)||0),0)/tot)};
+const coursePct=(c,items=c.items)=>{const tot=items.reduce((a,i)=>a+i.total,0);if(!tot)return 0;return Math.round(100*items.reduce((a,i)=>a+(stats(i.key)||0),0)/tot)};
 const soon=d=>{if(!d)return "";const t=new Date(d+"T00:00"),now=new Date();now.setHours(0,0,0,0);const n=Math.round((t-now)/864e5);return n<0||n>14?"":n===0?"היום":n===1?"מחר":`בעוד ${n} ימים`};
 const view=document.getElementById("view");
 const word=n=>n===0?"אין עדיין לומדות":n===1?"לומדה אחת":`${n} לומדות`;
+const cw=n=>n===1?"קורס אחד":`${n} קורסים`;
 const pods=items=>items.filter(i=>i.pod).length;
 const SHORT={mgmt:"מבוא לניהול",intro:"מבוא לפסיכולוגיה",social:"פסיכולוגיה חברתית",dev:"פסיכולוגיה התפתחותית",phys:"יסודות פיזיולוגיים",mkt:"ניהול השיווק"};
 const DAYS=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"];
@@ -100,32 +105,45 @@ function resumeHTML(){
 function home(){
   const n=ALL.length,np=pods(ALL);
   view.innerHTML=`<div class="v-home">
-  <section class="intro"><div class="intro-text"><h1>חובות הקריאה של הסמסטר, בלומדות קצרות וברורות</h1><p class="lede">כל קריאת חובה הפכה ללומדה: קטעים קצרים עם איורים, בדיקת הבנה אחרי כל קטע, כרטיסיות לימוד, מפת חשיבה, סיכום, פודקאסט ומבחן מסכם עם ציון. מה שטועים בו חוזר בניסוח אחר עד שהוא נקלט.</p></div>
+  <section class="intro"><div class="intro-text"><h1>חובות הקריאה והמצגות של הסמסטר, בלומדות קצרות וברורות</h1><p class="lede">כל קריאת חובה וכל מצגת שיעור הפכו ללומדה: קטעים קצרים עם איורים, בדיקת הבנה אחרי כל קטע, סיכום ומבחן מסכם עם ציון. מה שטועים בו חוזר בניסוח אחר עד שהוא נקלט.</p></div>
    <dl class="facts"><div><dt>${n}</dt><dd>לומדות</dd></div><div><dt>${COURSES.length}</dt><dd>קורסים</dd></div><div><dt>${np}</dt><dd>פודקאסטים</dd></div></dl></section>
   ${resumeHTML()}
   <section id="week" class="week" aria-label="מערכת השבוע"></section>
-  <section class="csec"><div class="sec-h"><h2>הקורסים</h2><span>${COURSES.length} קורסים · ${word(n)}</span></div>
-  <div class="courses">${COURSES.map((c,k)=>{const p=coursePct(c);return `<a class="course" href="#${c.id}" style="--c:var(--${c.id});--i:${k}">
-    <span class="cicon">${ic(c.id)}</span><span class="ctag">${c.tag}</span><h3>${c.name}</h3>
-    <span class="cstats"><span>${word(c.items.length)}</span>${pods(c.items)?`<span>${pods(c.items)} פודקאסטים</span>`:""}</span>
-    <span class="cprog"><span class="bar"><i style="width:${p}%"></i></span><b>${p}%</b></span>
-    <span class="copen"><span>לקורס</span>${ic("arrowL")}</span></a>`}).join("")}</div></section>
+  <section class="csec"><div class="sec-h"><h2>מה לומדים?</h2><span>בוחרים סוג חומר, ואז קורס</span></div>
+  <div class="courses">${CATS.map((g,k)=>{const its=ALL.filter(it=>catOf(it)===g.id),nc=COURSES.filter(c=>inCat(c,g.id).length).length;return `<a class="course" href="#${g.id}" style="--c:${g.c};--i:${k}">
+    <span class="cicon">${ic(g.icon)}</span><span class="ctag">${cw(nc)}</span><h3>${g.name}</h3>
+    <span class="cstats"><span>${word(its.length)}</span>${pods(its)?`<span>${pods(its)} פודקאסטים</span>`:""}</span>
+    <span class="cstats"><span>${g.d}</span></span>
+    <span class="copen"><span>פתיחה</span>${ic("arrowL")}</span></a>`}).join("")}</div></section>
   <footer class="sfoot"><span>ההתקדמות נשמרת במכשיר שלכם בלבד.</span><span>חומר חדש עולה במהלך הסמסטר.</span></footer></div>`;
   renderWeek();
 }
-function course(c){
-  const sorted=[...c.items].sort((a,b)=>(a.ord||99)-(b.ord||99)),p=coursePct(c);
-  view.innerHTML=`<div class="v-course" style="--c:var(--${c.id})"><nav class="crumbs"><a href="./" id="back">הקורסים</a><span aria-hidden="true">/</span><span>${c.name}</span></nav>
-   <header class="chero"><span class="cicon">${ic(c.id)}</span><div class="ch-t"><span class="ctag">${c.tag}</span><h1>${c.name}</h1><span class="cstats"><span>${word(c.items.length)}</span>${pods(c.items)?`<span>${pods(c.items)} פודקאסטים</span>`:""}<span>התקדמות ${p}%</span></span></div><span class="cprog"><span class="bar"><i style="width:${p}%"></i></span></span></header>
+function category(g){
+  const cs=COURSES.filter(c=>inCat(c,g.id).length);
+  view.innerHTML=`<div class="v-home"><nav class="crumbs"><a href="./" id="back">ראשי</a><span aria-hidden="true">/</span><span>${g.name}</span></nav>
+  <section class="csec"><div class="sec-h"><h2>${g.name}</h2><span>${cw(cs.length)} · ${word(ALL.filter(it=>catOf(it)===g.id).length)}</span></div>
+  ${cs.length?`<div class="courses">${cs.map((c,k)=>{const its=inCat(c,g.id),p=coursePct(c,its);return `<a class="course" href="#${g.id}-${c.id}" style="--c:var(--${c.id});--i:${k}">
+    <span class="cicon">${ic(c.id)}</span><span class="ctag">${c.tag}</span><h3>${c.name}</h3>
+    <span class="cstats"><span>${word(its.length)}</span>${pods(its)?`<span>${pods(its)} פודקאסטים</span>`:""}</span>
+    <span class="cprog"><span class="bar"><i style="width:${p}%"></i></span><b>${p}%</b></span>
+    <span class="copen"><span>לקורס</span>${ic("arrowL")}</span></a>`}).join("")}</div>`:`<div class="empty">${ic("clock")}<span>הלומדות הראשונות יעלו בקרוב</span></div>`}</section></div>`;
+  document.getElementById("back").onclick=e=>{e.preventDefault();location.hash=""};
+}
+function course(c,g){
+  const items=inCat(c,g.id);
+  const sorted=[...items].sort((a,b)=>(a.ord||99)-(b.ord||99)),p=coursePct(c,items);
+  view.innerHTML=`<div class="v-course" style="--c:var(--${c.id})"><nav class="crumbs"><a href="./" id="back">ראשי</a><span aria-hidden="true">/</span><a href="#${g.id}">${g.name}</a><span aria-hidden="true">/</span><span>${c.name}</span></nav>
+   <header class="chero"><span class="cicon">${ic(c.id)}</span><div class="ch-t"><span class="ctag">${c.tag}</span><h1>${c.name}</h1><span class="cstats"><span>${g.name} · ${word(items.length)}</span>${pods(items)?`<span>${pods(items)} פודקאסטים</span>`:""}<span>התקדמות ${p}%</span></span></div><span class="cprog"><span class="bar"><i style="width:${p}%"></i></span></span></header>
    <p class="howto">בכל לומדה: קוראים קטע קצר ועונים על שאלת הבנה. בסוף כל נושא יש מבחן קצר, ובסוף הלומדה מבחן מסכם עם ציון. מהסבב השני המבחנים עוברים לשאלות הבנה על מקרים וסיפורים.</p>
-   ${c.items.length?`<ol class="mlist">${sorted.map((it,k)=>{const q=pct(it),sn=soon(it.date);return `<li class="mrow" style="--i:${k}"><div class="mr-main"><span class="mtype">${it.type||"לומדת חובת קריאה"}</span>
+   ${items.length?`<ol class="mlist">${sorted.map((it,k)=>{const q=pct(it),sn=soon(it.date);return `<li class="mrow" style="--i:${k}"><div class="mr-main"><span class="mtype">${it.type||g.type}</span>
      <a class="mname" href="${it.href}"${it.en?' dir="ltr" lang="en"':""}>${it.title}</a><span class="msub">${it.sub}</span>
      ${it.when?`<span class="mwhen">${ic("cal")}<span>${it.when}</span>${sn?`<span class="soon">${sn}</span>`:""}</span>`:""}</div>
      <div class="mr-side"><div class="mprog"><span class="bar"><i style="width:${q||0}%"></i></span><small>${q==null?"לא התחלת":q>=80?"שולט בחומר":"בתהליך"} · ${q||0}%</small></div><div class="acts">${acts(it)}</div></div></li>`}).join("")}</ol>`
    :`<div class="empty">${ic("clock")}<span>הלומדה הראשונה בקורס הזה תעלה בקרוב</span></div>`}</div>`;
   document.getElementById("back").onclick=e=>{e.preventDefault();location.hash=""};
 }
-function route(){const id=location.hash.slice(1),c=COURSES.find(x=>x.id===id);c?course(c):home();scrollTo({top:0,behavior:"instant"})}
+function route(){const h=location.hash.slice(1),m=h.match(/^([rs])-(\w+)$/),g=CATS.find(x=>x.id===(m?m[1]:h)),c=COURSES.find(x=>x.id===(m?m[2]:h));
+  if(m&&g&&c)course(c,g);else if(c)course(c,CATS[0]);else if(g)category(g);else home();scrollTo({top:0,behavior:"instant"})}
 document.getElementById("brand").onclick=e=>{e.preventDefault();location.hash=""};
 addEventListener("hashchange",route);route();
 </script>

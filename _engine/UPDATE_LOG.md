@@ -54,3 +54,8 @@
 | m39, m40, m48, m28 | ✅ | 17–33 שאלות; רוב הישנות נכתבו מחדש |
 | m2, m3, m12, m29, m13 | ✅ | 14–15 שאלות; רוב הישנות היו העתק של סבב 1 |
 | m31, m32, m54, m55, m56, m53 | ✅ | m32: רוב השאלות היו העתק של סבב 1 → נכתבו מחדש; שיווק הושלם ל־13–15 |
+
+## 2026-12-16
+- New site entry: two categories (חובות קריאה / מצגות), each with courses -> modules.
+- First presentation module: marketing lecture 2, ניתוח הסביבה העסקית (m60, mkt/lec2.html): 5 topics, summary, 26 round-1 + 28 round-2 questions.
+- app.js: CONFIG.pre (h1 label), CONFIG.slides (crumb to #s-course), CONFIG.noCards / noMaps, CONFIG.sumT / sumD.
