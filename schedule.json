@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-16",
  "note": "cancellations: status=בוטל; postponed: status=נדחה + newDate (YYYY-MM-DD)",
  "lessons": [
   {
@@ -140,9 +140,9 @@
    "mods": [
     "lomda-dev-ch7"
    ],
-   "status": "",
-   "newDate": "",
-   "note": ""
+   "status": "נדחה",
+   "newDate": "2027-01-12",
+   "note": "הודעת המרצה 16/12"
   },
   {
    "c": "dev",
@@ -152,9 +152,19 @@
    "mods": [
     "lomda-dev-phones"
    ],
+   "status": "בוטל",
+   "newDate": "",
+   "note": "אין שיעור פרונטלי, במקומו היחידה הא־סינכרונית (הודעת המרצה 16/12)"
+  },
+  {
+   "c": "dev",
+   "n": 14,
+   "date": "2027-01-05",
+   "topic": "לינה משותפת בקיבוצים: כיתה פעילה ועבודה בקבוצות להגשה",
+   "mods": [],
    "status": "",
    "newDate": "",
-   "note": ""
+   "note": "שיעור פרונטלי, נוכחות נדרשת (הודעת המרצה 16/12)"
   },
   {
    "c": "social",
@@ -504,6 +514,16 @@
    "status": "",
    "newDate": "",
    "note": ""
+  },
+  {
+   "c": "intro",
+   "n": 14,
+   "date": "2027-01-07",
+   "topic": "מפגש נוסף",
+   "mods": [],
+   "status": "",
+   "newDate": "",
+   "note": "שיעור השלמה, 13:00-14:30, לא חובה ומוקלט"
   },
   {
    "c": "phys",
