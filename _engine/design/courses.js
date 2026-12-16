@@ -38,6 +38,7 @@ const COURSES=[
   {type:"ספר הקורס · חובה",en:true,title:"Spielman, Ch. 15: Psychological Disorders",sub:"אבחון, חרדה, OCD, PTSD, מצב רוח, סכיזופרניה ואישיות",href:"intro/sp15.html",key:"lomda-intro-sp15",pod:27,total:34,ord:35,when:"חובה · ספר הקורס (Psychology 2e), פרק 15"},
  ]},
  {id:"social",name:"פסיכולוגיה חברתית א'",tag:"פסיכולוגיה",items:[
+  {cat:"s",title:"שיעור 9 - אישור התנהגותי, דעות קדומות ועמדות חבויות",sub:"מצגת · סממני שליטה, רושם ראשוני, אישור התנהגותי, ABC, סטריאוטיפ ואפליה, גלוי מול חבוי, IAT",href:"social/lec9.html",key:"lomda-social-lec9",total:11,ord:9,when:"מצגת שיעור 9 · דעות קדומות"},
   {cat:"s",title:"שיעור 8 - הטיות בשיפוט: מתאם מדומה, ביטחון יתר וטעות הייחוס",sub:"מצגת · מתאם מדומה, אשליית שליטה, רגרסיה לממוצע, דאנינג־קרוגר, טעות הייחוס הבסיסית, נבואה המגשימה את עצמה",href:"social/lec8.html",key:"lomda-social-lec8",total:11,ord:8,when:"מצגת שיעור 8 · שיפוטים והטיות"},
   {cat:"s",title:"שיעור 7 - מחשבות ״אילו״, אמונות וזיכרון",sub:"מצגת · מחשבות אילו וחרטה, מקורות ומדע פתוח, הטיית האישוש, השתמרות האמונה, בניית זיכרון",href:"social/lec7.html",key:"lomda-social-lec7",total:8,ord:7,when:"מצגת שיעור 7 · אמונות ושיפוטים"},
   {cat:"s",title:"שיעור 6 - איך קוראים מאמר אמפירי",sub:"מצגת · ממדי ייחוס, מבנה מאמר, השערה תיאורטית ואופרציונלית, מחקר 1 של דוידאי וגילוביץ׳",href:"social/lec6.html",key:"lomda-social-lec6",total:12,ord:6,when:"מצגת שיעור 6 · קריאת מאמר"},
