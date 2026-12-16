@@ -38,6 +38,7 @@ const COURSES=[
   {type:"ספר הקורס · חובה",en:true,title:"Spielman, Ch. 15: Psychological Disorders",sub:"אבחון, חרדה, OCD, PTSD, מצב רוח, סכיזופרניה ואישיות",href:"intro/sp15.html",key:"lomda-intro-sp15",pod:27,total:34,ord:35,when:"חובה · ספר הקורס (Psychology 2e), פרק 15"},
  ]},
  {id:"social",name:"פסיכולוגיה חברתית א'",tag:"פסיכולוגיה",items:[
+  {cat:"s",title:"שיעור 7 - מחשבות ״אילו״, אמונות וזיכרון",sub:"מצגת · מחשבות אילו וחרטה, מקורות ומדע פתוח, הטיית האישוש, השתמרות האמונה, בניית זיכרון",href:"social/lec7.html",key:"lomda-social-lec7",total:8,ord:7,when:"מצגת שיעור 7 · אמונות ושיפוטים"},
   {cat:"s",title:"שיעור 6 - איך קוראים מאמר אמפירי",sub:"מצגת · ממדי ייחוס, מבנה מאמר, השערה תיאורטית ואופרציונלית, מחקר 1 של דוידאי וגילוביץ׳",href:"social/lec6.html",key:"lomda-social-lec6",total:12,ord:6,when:"מצגת שיעור 6 · קריאת מאמר"},
   {cat:"s",title:"שיעור 5 - ייחוסים, מוטיבציות והיוריסטיקות",sub:"מצגת · היידר, מערכת 1 ו־2, לינדה וכשל החיתוך, ייצוגיות, כשל המהמר, שיעור הבסיס, זמינות",href:"social/lec5.html",key:"lomda-social-lec5",total:12,ord:5,when:"מצגת שיעור 5 · היוריסטיקות"},
   {cat:"s",title:"שיעור 4 - סכמת העצמי: ידע, ערך, הצגה ושליטה",sub:"מצגת · הטמעה והתאמה, ספר/סַפָּר, כשל התכנון, תפיסה עצמית, הצדקת יתר, הטיה לטובת העצמי, חבלה עצמית",href:"social/lec4.html",key:"lomda-social-lec4",total:15,ord:4,when:"מצגת שיעור 4 · סכמת העצמי"},
