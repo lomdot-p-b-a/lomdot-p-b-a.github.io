@@ -58,6 +58,7 @@ const COURSES=[
   {title:"פרק 5 - שיטות וגישות במחקר",sub:"עמ' \u2066185–226\u2069",href:"phys/ch5.html",key:"lomda-phys-ch5",total:46,ord:5,when:"שבוע 12"}
  ]},
  {id:"mkt",name:"מבוא לניהול השיווק",tag:"מנהל עסקים",items:[
+  {cat:"s",title:"שיעור 5 - תהליך הבחירה של הצרכן ופילוח שוק",sub:"מצגת · שלבי הבחירה, הטיות קוגניטיביות, בסיסי פילוח ורמות פילוח",href:"mkt/lec5.html",key:"lomda-mkt-lec5",total:26,ord:5,when:"מצגת שיעור 5 · צרכנים ופילוח"},
   {cat:"s",title:"שיעור 4 - מניתוח לתוכנית: SWOT, מטרות ויעדים",sub:"מצגת · SWOT, VRIO, TOWS, SBU, SMART ויעדים",href:"mkt/lec4.html",key:"lomda-mkt-lec4",total:25,ord:4,when:"מצגת שיעור 4 · SWOT ותכנון"},
   {cat:"s",title:"שיעור 3 - איסוף מידע ומחקר שיווקי",sub:"מצגת · מערכות מידע, שלבי המחקר, נתונים ראשוניים ומשניים, גישות מחקר",href:"mkt/lec3.html",key:"lomda-mkt-lec3",total:26,ord:3,when:"מצגת שיעור 3 · מחקר שיווקי"},
   {cat:"s",title:"שיעור 1 - מהו שיווק: מושגי יסוד וגישות",sub:"מצגת · צורך, רצון וביקוש, שוק וענף, פילוסופיות שיווק",href:"mkt/lec1.html",key:"lomda-mkt-lec1",total:24,ord:1,when:"מצגת שיעור 1 · מבוא"},
