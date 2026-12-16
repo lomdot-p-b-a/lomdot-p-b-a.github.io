@@ -59,3 +59,4 @@
 - New site entry: two categories (חובות קריאה / מצגות), each with courses -> modules.
 - First presentation module: marketing lecture 2, ניתוח הסביבה העסקית (m60, mkt/lec2.html): 5 topics, summary, 26 round-1 + 28 round-2 questions.
 - app.js: CONFIG.pre (h1 label), CONFIG.slides (crumb to #s-course), CONFIG.noCards / noMaps, CONFIG.sumT / sumD.
+- Presentation modules for marketing lectures 1, 3, 4, 5, 6, 7 (m61–m66, mkt/lec1.html … mkt/lec7.html). Lecture 2 is m60. Question generators kept outside the repo; banks checked for answer length ≤ 1.1× longest distractor.
