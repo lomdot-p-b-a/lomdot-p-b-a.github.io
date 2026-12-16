@@ -1,5 +1,6 @@
 const COURSES=[
  {id:"mgmt",name:"מבוא לניהול ומבנה ארגוני",tag:"מנהל עסקים",items:[
+  {cat:"s",title:"שיעור 1 - מבוא להתנהגות ארגונית ויסודות הניהול",sub:"מצגת · רמות ניתוח, פאיול, מינצברג, כץ, טיילור, וובר, הות׳ורן, X ו־Y",href:"mgmt/lec1.html",key:"lomda-mgmt-lec1",total:32,ord:1,when:"מצגת שיעור 1 · מבוא"},
    {title:"התופעה הארגונית",sub:"ארגונים · פרק 1",href:"org/ch1.html",key:"lomda-org-1",pod:20,total:45,ord:1,when:"נושא 1 מתוך 8 · מבוא"},
   {title:"מבנים ארגוניים",sub:"ארגונים · פרק 4",href:"org/ch4.html",key:"lomda-org-4",pod:12,total:48,ord:2,when:"נושא 1 מתוך 8 · מבוא (ספר ארגונים פרק 4)"},
    {title:"תפיסה וקבלת החלטות",sub:"פרק 6",href:"mgmt/ch6.html",key:"lomda-mgmt-ch6",pod:14,total:39,ord:4,when:"נושא 3 · תפיסה וקבלת החלטות"},
