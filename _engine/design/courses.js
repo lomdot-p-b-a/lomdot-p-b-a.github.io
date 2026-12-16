@@ -38,6 +38,7 @@ const COURSES=[
   {type:"ספר הקורס · חובה",en:true,title:"Spielman, Ch. 15: Psychological Disorders",sub:"אבחון, חרדה, OCD, PTSD, מצב רוח, סכיזופרניה ואישיות",href:"intro/sp15.html",key:"lomda-intro-sp15",pod:27,total:34,ord:35,when:"חובה · ספר הקורס (Psychology 2e), פרק 15"},
  ]},
  {id:"social",name:"פסיכולוגיה חברתית א'",tag:"פסיכולוגיה",items:[
+  {cat:"s",title:"שיעור 2 - שיטות מחקר: ניסוי, תוקף, מדידה ודגימה",sub:"מצגת · משתנה מתערבב, תוקף פנימי וחיצוני, מקדם המתאם, רצייה חברתית, מבחן המרשמלו",href:"social/lec2.html",key:"lomda-social-lec2",total:16,ord:2,when:"מצגת שיעור 2 · שיטות מחקר"},
   {cat:"s",title:"שיעור 1 - מבוא לפסיכולוגיה חברתית",sub:"מצגת · הגדרת אולפורט, 3 התחומים, ״ידעתי זאת מזמן״, פופר, מתאמי מול ניסויי",href:"social/lec1.html",key:"lomda-social-lec1",total:16,ord:1,when:"מצגת שיעור 1 · מבוא ושיטות מחקר"},
   {type:"מאמר קריאה",en:true,title:"Durably reducing conspiracy beliefs through dialogues with AI",sub:"שיחות עם בינה מלאכותית מפחיתות אמונה בקונספירציות",href:"social/costello.html",key:"lomda-social-costello",total:45,ord:7,when:"מפגשים 11–13 · עמדות ושכנוע"},
   {type:"מאמר קריאה",en:true,title:"The headwinds/tailwinds asymmetry: An availability bias in assessments of barriers and blessings",sub:"רוח נגדית ורוח גבית: הטיית זמינות",href:"social/davidai.html",key:"lomda-social-davidai",pod:33,total:52,ord:3.5,when:"מפגשים 5–6 · תהליכי חשיבה ושיפוט חברתי"},
