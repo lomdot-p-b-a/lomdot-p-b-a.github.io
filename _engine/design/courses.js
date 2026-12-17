@@ -19,6 +19,7 @@ const COURSES=[
    {title:"תרבות ארגונית",sub:"פרק 16",href:"mgmt/ch16.html",key:"lomda-mgmt-ch16",total:38,ord:8,when:"נושא 8 · תרבות ארגונית"}
  ]},
  {id:"intro",name:"מבוא לפסיכולוגיה",tag:"פסיכולוגיה",items:[
+  {cat:"s",title:"שיעור 1 - רקע וזרמים בפסיכולוגיה",sub:"מצגת · סטרוקטורליזם, פונקציונליזם, פרויד, ביהביוריזם, הומניזם, קוגניטיבית, ביולוגית, ביו־פסיכו־סוציאלי",href:"intro/lec1.html",key:"lomda-intro-lec1",total:15,ord:1,when:"מצגת שיעור 1 · רקע וזרמים"},
   {type:"מאמר חובת קריאה · בחירה 4/4",en:true,title:"Beneficial effects of a daytime nap on verbal memory in adolescents",sub:"תנומת צהריים וזיכרון מילולי אצל מתבגרים",href:"intro/ex3-1.html",key:"lomda-intro-ex3-1",total:32,ord:6,when:"בוחרים 1 מתוך 4 · תרגיל 3 · הגשה 6.1.27",date:"2027-01-06"},
   {type:"מאמר חובת קריאה · בחירה 1/4",en:true,title:"Effects of smartphone-based memory training for older adults with subjective memory complaints: a randomized controlled trial",sub:"אימון זיכרון בסמארטפון למבוגרים עם תלונות זיכרון",href:"intro/ex3-2.html",key:"lomda-intro-ex3-2",total:34,ord:4,when:"בוחרים 1 מתוך 4 · תרגיל 3 · הגשה 6.1.27",date:"2027-01-06"},
   {type:"מאמר חובת קריאה · בחירה 3/4",en:true,title:"One Month of Cannabis Abstinence in Adolescents and Young Adults is Associated with Improved Memory",sub:"חודש בלי קנאביס ושיפור בזיכרון",href:"intro/ex3-3.html",key:"lomda-intro-ex3-3",total:32,ord:5,when:"בוחרים 1 מתוך 4 · תרגיל 3 · הגשה 6.1.27",date:"2027-01-06"},
