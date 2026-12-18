@@ -79,6 +79,7 @@ const COURSES=[
   {type:"מאמר · רשימת קריאה",en:true,title:"Impact of parents mobile device use on parent-child interaction: A literature review",sub:"הורים, סמארטפונים ואינטראקציה עם הילד",href:"dev/phones.html",key:"lomda-dev-phones",total:55,ord:9,when:"שיעור 12.1.27 · הורים וילדים במסכים",date:"2027-01-12"}
  ]},
  {id:"phys",name:"יסודות פיזיולוגיים של התנהגות",tag:"פסיכולוגיה",items:[
+  {cat:"s",title:"מצגת 3 - פוטנציאל המנוחה",sub:"מצגת · יונים, כוח דיפוזי ואלקטרוסטטי, האקסון של הדיונון, ‎-70 מיליוולט, שקול הכוחות, תעלות, משאבת נתרן־אשלגן",href:"phys/lec3.html",key:"lomda-phys-lec3",total:8,ord:3,when:"מצגת 3 · פוטנציאל המנוחה"},
   {cat:"s",title:"מצגת 2 - תאי מערכת העצבים",sub:"מצגת · מבנה התא, הנוירון וחלקיו, afferent ו־efferent, תאי גליה, התחדשות אקסונים, טרשת נפוצה, מחסום הדם־מוח",href:"phys/lec2.html",key:"lomda-phys-lec2",total:10,ord:2,when:"מצגת 2 · תאי מערכת העצבים"},
   {cat:"s",title:"מצגת 1 - מבוא: גוף ונפש, לוקליזציה ומהפיכת המוח",sub:"מצגת · דואליזם ומוניזם, אריסטו והיפוקרטס, דקארט ובלוטת האצטרובל, גאל, ברוקה, פיניאס גייג׳, ממשק מוח־מחשב ונוירופידבק",href:"phys/lec1.html",key:"lomda-phys-lec1",total:9,ord:1,when:"מצגת 1 · מבוא"},
   {title:"פרק 1 - מבוא",sub:"עמ' \u206617–43\u2069",href:"phys/ch1.html",key:"lomda-phys-ch1",pod:18,total:39,ord:1,when:"שבועות 1–2"},
