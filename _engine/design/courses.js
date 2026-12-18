@@ -91,6 +91,7 @@ const COURSES=[
   {title:"פרק 5 - שיטות וגישות במחקר",sub:"עמ' \u2066185–226\u2069",href:"phys/ch5.html",key:"lomda-phys-ch5",total:46,ord:5,when:"שבוע 12"}
  ]},
  {id:"econ",name:"מבוא למיקרו כלכלה",tag:"מנהל עסקים",items:[
+  {cat:"s",title:"מבחן תרגול 3",sub:"שיעורים 7-8 · הקצאה, שכר ורווח",href:"econ/exam3.html",key:"lomda-econ-exam3",total:6,ord:9,when:"מבחן תרגול"},
   {cat:"s",title:"מבחן תרגול 2",sub:"שיעורים 5-6 · גורמי ייצור וסחר",href:"econ/exam2.html",key:"lomda-econ-exam2",total:6,ord:8,when:"מבחן תרגול"},
   {cat:"s",title:"מבחן תרגול 1",sub:"שיעורים 1-4 · עקומה, עלויות, עובדים",href:"econ/exam1.html",key:"lomda-econ-exam1",total:6,ord:7,when:"מבחן תרגול"},
   {cat:"s",title:"שכר ורווח",sub:"שיעור 8 · VMP, רווח, שכר מינימום",href:"econ/lec8.html",key:"lomda-econ-lec8",total:8,ord:6,when:"שיעור 8"},
