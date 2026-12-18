@@ -71,3 +71,8 @@
 - Source = the lecture slide PDF only (Moodle). Plain-language examples marked as illustration. References say "במצגת שקף N".
 - Round 1 (Q): hard but answerable from the module. Round 2 (H): scenario exam; questions beyond the slides start their explanation with "מעבר לחומר המצגת:".
 - First one: m60 (marketing lecture 2, mkt/lec2.html). Generator script for questions kept outside repo; Q/H/K are plain JSON files.
+
+## AI helper (2026-12-18)
+- ai.js now sends, per lomda: the T content (up to 52k chars), the summary, and the full question bank (Q round 1, H round 2/exam, K quick review) with correct answer, distractors and explanation. If over budget, distractors are dropped first. Total system text stays under 73k (worker cuts at 80k).
+- Slide modules (CONFIG.slides) get rules about "שקף N" and "הסבר שלי / מעבר לחומר המצגת".
+- Every new module is covered automatically (ai.js is shared). Run `python3 _engine/aicheck.py` after adding modules: it must report 0 problems.
