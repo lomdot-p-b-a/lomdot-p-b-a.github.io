@@ -37,7 +37,7 @@
   fab.innerHTML = icon + "<span>שאל את העוזר</span>";
   const panel = document.createElement("section");
   panel.className = "ai-panel"; panel.hidden = true; panel.setAttribute("aria-label","עוזר לימוד");
-  panel.innerHTML = `<div class="ai-head"><b>עוזר לימוד<small>עונה לפי חומר הקריאה והלומדה</small></b><button class="ai-x" type="button" aria-label="סגירה">×</button></div>
+  panel.innerHTML = `<div class="ai-head"><b>עוזר לימוד<small>עונה לפי הלומדה, הסיכום והשאלות</small></b><button class="ai-x" type="button" aria-label="סגירה">×</button></div>
     <div class="ai-log"></div>
     <form class="ai-form"><textarea rows="1" placeholder="מה לא ברור? אפשר לשאול כל דבר…"></textarea><button type="submit">שלח</button></form>
     <div class="ai-note">התשובות נוצרות ע״י AI ועלולות לטעות. אל תכתבו פרטים אישיים.</div>`;
@@ -71,15 +71,41 @@
       return T.map((t,i)=>`## ${i+1}. ${t.title||""}\n`+(t.blocks||[]).map(b=>(b.h?`### ${b.h}\n`:"")+strip(b.html||"")).join("\n\n")).join("\n\n");
     }catch(e){ return "" }
   }
+  function quizText(){
+    // Question banks of the lomda: R1 (Q), round 2 / exam (H), quick review (K).
+    const out=[]; let n=0;
+    const clean=x=>strip(String(x||"")).replace(/\s*📖[\s\S]*$/,"").trim();
+    const add=(label,bank)=>{
+      if(!bank||typeof bank!=="object") return;
+      const items=Array.isArray(bank)?bank:Object.values(bank);
+      items.forEach(it=>{
+        const vs=Array.isArray(it)?it:(it&&Array.isArray(it.v)?it.v:[it]);
+        vs.forEach(v=>{
+          if(!v||!v.q) return; n++;
+          out.push(`[${label}] ש: ${clean(v.q)}\nתשובה נכונה: ${clean(v.a)}${v.w&&v.w.length?"\nמסיחים: "+v.w.map(clean).join(" | "):""}${v.e?"\nהסבר: "+clean(v.e):""}`);
+        });
+      });
+    };
+    add("סבב 1",g("Q")); add("סבב 2 / מבחן",g("H")); add("חזרה מהירה",g("K"));
+    return out.join("\n\n");
+  }
+  // The worker keeps only the first 80,000 characters of the system text, so system() gives each part a budget.
   function system(){
     const C=g("CONFIG")||{}, T=g("T")||[];
     const topics=T.map((t,i)=>(i+1)+". "+(t.title||"")).join("\n");
+    // Priority: lomda content, then summary, then the question bank (shortened to question+answer+explanation if needed).
+    const L=lomdaText(), Su=summaryText(), CAP=73000;
+    const l=L.slice(0,Math.min(L.length,52000)), su=Su.slice(0,Math.max(0,Math.min(Su.length,CAP-l.length-6000)));
+    const room=CAP-l.length-su.length;
+    let qz=quizText(); if(qz.length>room) qz=qz.replace(/\nמסיחים: [^\n]*/g,""); if(qz.length>room) qz=qz.slice(0,Math.max(0,room));
+    const body=[l,su,qz];
     return `אתה עוזר לימוד אישי לסטודנטים לתואר ראשון בפסיכולוגיה ומנהל עסקים, בתוך לומדה על: "${C.title||document.title}"${C.eyebrow?" ("+C.eyebrow+")":""}.
 המטרה: שהסטודנט יבין באמת את החומר. ענה כמו מתרגל טוב: ברור, מדויק, בעברית פשוטה, בלשון פנייה ניטרלית (לא בלשון זכר או נקבה מסוימת).
 יש לך שלושה מקורות, לפי סדר הסמכות:
-1. חומר הקריאה עצמו (טקסט הספר או המאמר), אם הוא מצורף בסוף. זה המקור הראשי לעובדות, הגדרות, מחקרים ודוגמאות.
-2. תוכן הלומדה (ההסברים, הדוגמאות והתרגול שנבנו לפי הקריאה).
-3. הסיכום של הלומדה.
+1. תוכן הלומדה (ההסברים, הטבלאות והדוגמאות שנבנו לפי ${C.slides?"מצגת השיעור":"חומר הקריאה"}). זה המקור הראשי לעובדות, הגדרות, מחקרים ודוגמאות.
+2. הסיכום של הלומדה.
+3. בנק השאלות של הלומדה (סבב 1, סבב 2 וחזרה מהירה) עם התשובה הנכונה וההסבר לכל שאלה.
+${C.slides?"זו לומדת מצגת: \"שקף N\" מפנה לשקף במצגת של המרצה. דברים שמסומנים \"הסבר שלי\" או \"מעבר לחומר המצגת\" הם השלמה שלא הופיעה בשקפים; אם עונים מהם, ציין זאת.":""}
 איך לענות:
 - ענה ישירות על השאלה. אל תפתח ב"לפי הסיכום" או "לפי החומר"; פשוט הסבר.
 - כשמבקשים דוגמה: קודם הדוגמה מהספר (אם יש), ואז אפשר להוסיף דוגמה פשוטה מחיי היום־יום שממחישה את הרעיון, עם כותרת קצרה כמו "דוגמה להמחשה".
@@ -89,18 +115,23 @@
 - עיצוב: טקסט רגיל, אפשר **הדגשה** ורשימות. בלי LaTeX ובלי סימני $; נוסחאות כתוב במילים ובמספרים, למשל: עלות יחידה = 10 + (300,000 ÷ 50,000) = 16.
 - אם משהו לא מופיע בחומר, אמור את זה במשפט אחד, ואז אפשר להוסיף הסבר כללי קצר ולסמן אותו "ידע כללי, לא מהחומר של הקורס".
 - אל תמציא שמות חוקרים, מספרים או ממצאים. אל תצטט קטעים ארוכים מהספר; נסח במילים שלך.
-- בשאלות התרגול והמבחן של הלומדה: אל תיתן את התשובה הנכונה ישר; עזור לחשוב (רמז, שאלה מנחה), ואם הסטודנט כבר ענה, הסבר למה התשובה נכונה או לא.
+- בשאלות התרגול והמבחן של הלומדה: חפש את השאלה בבנק השאלות (גם אם הסטודנט מנסח אותה אחרת או שהיא מופיעה על המסך). אם הסטודנט עוד לא ענה, אל תיתן את התשובה ישר; תן רמז או שאלה מנחה. אם כבר ענה או ביקש הסבר, הסבר למה התשובה הנכונה נכונה ולמה המסיח שבחר שגוי, לפי ההסבר בבנק.
+- אם הסטודנט חושב שיש טעות בשאלה, בדוק מול תוכן הלומדה ואמור בכנות אם יש בעיה.
 
 נושאי הלומדה:
 ${topics}
 
 === תוכן הלומדה ===
-${lomdaText().slice(0,70000)}
+${body[0]}
 
 === הסיכום של הלומדה ===
-${summaryText().slice(0,40000)}`;
+${body[1]}
+
+=== בנק השאלות של הלומדה ===
+${body[2]}`;
   }
 
+  window.__aiSystem=system; // used by the site checks
   // ---- chat ----
   const hist = [];
   function md(t){
