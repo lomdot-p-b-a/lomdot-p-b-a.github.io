@@ -90,6 +90,9 @@ const COURSES=[
   {title:"פרק 4 - פסיכופרמקולוגיה",sub:"עמ' \u2066139–184\u2069",href:"phys/ch4.html",key:"lomda-phys-ch4",pod:23,total:48,ord:4,when:"שבוע 11"},
   {title:"פרק 5 - שיטות וגישות במחקר",sub:"עמ' \u2066185–226\u2069",href:"phys/ch5.html",key:"lomda-phys-ch5",total:46,ord:5,when:"שבוע 12"}
  ]},
+ {id:"econ",name:"מבוא למיקרו כלכלה",tag:"מנהל עסקים",items:[
+  {cat:"s",title:"עקומת התמורה ועלויות",sub:"שיעורים 1-2 · עלות כוללת, ממוצעת ושולית",href:"econ/lec12.html",key:"lomda-econ-lec12",total:9,ord:1,when:"שיעורים 1-2"},
+ ]},
  {id:"mkt",name:"מבוא לניהול השיווק",tag:"מנהל עסקים",items:[
   {cat:"s",title:"שיעור 7 - מיצוב, בידול ומותג",sub:"מצגת · אסטרטגיות מיצוב, ח״ן מסע״יר, USP, המותג ומפה תפיסתית",href:"mkt/lec7.html",key:"lomda-mkt-lec7",total:25,ord:7,when:"מצגת שיעור 7 · מיצוב ומיתוג"},
   {cat:"s",title:"שיעור 6 - כיסוי שוק: באילו פלחים להתמקד",sub:"מצגת · שיווק המוני, מטרה ויחידני, וחמש אסטרטגיות כיסוי",href:"mkt/lec6.html",key:"lomda-mkt-lec6",total:10,ord:6,when:"מצגת שיעור 6 · כיסוי שוק"},

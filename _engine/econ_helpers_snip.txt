@@ -1,0 +1,3 @@
+const tbl=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(x=>`<tr>${x.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join("")}</tr>`).join("")}</table>`;
+const F=(f,h)=>`<div class="def" style="border-inline-start-color:var(--econ)"><span class="lbl">נוסחה</span><p style="direction:ltr;text-align:center;font-weight:700;font-size:1.08em;margin:.2em 0 .5em">${f}</p><p>${h}</p></div>`;
+const L=t=>`<bdi dir="ltr">${t}</bdi>`;

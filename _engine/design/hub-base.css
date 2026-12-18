@@ -48,7 +48,7 @@ main .in{padding-block:30px 64px}
 .week{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
 .wtop{width:100%;background:none;border:none;display:flex;align-items:center;gap:14px;padding:16px 20px;text-align:right}
 .wico{flex:none;width:48px;height:48px;border-radius:var(--r-icon);background:var(--ink);color:var(--surface);display:grid;place-items:center;position:relative;overflow:hidden}
-.wico::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--mgmt) 0 16.6%,var(--intro) 0 33.3%,var(--social) 0 50%,var(--dev) 0 66.6%,var(--phys) 0 83.3%,var(--mkt) 0)}
+.wico::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--mgmt) 0 14.3%,var(--intro) 0 28.6%,var(--social) 0 42.9%,var(--dev) 0 57.1%,var(--phys) 0 71.4%,var(--mkt) 0 85.7%,var(--econ) 0)}
 .wico svg{width:24px;height:24px}
 .wtt{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.3}
 .wtt h2{font-size:1.35rem}
