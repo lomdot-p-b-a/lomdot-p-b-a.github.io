@@ -1,10 +1,11 @@
-import sys,subprocess,os,shutil,tempfile
+import sys,subprocess,os,shutil,tempfile,re
 d=os.path.dirname(os.path.abspath(__file__))
 COURSE={'mgmt':'מבוא לניהול ומבנה ארגוני','intro':'מבוא לפסיכולוגיה','social':"פסיכולוגיה חברתית א'",'dev':"פסיכולוגיה התפתחותית א'",'phys':'יסודות פיזיולוגיים של התנהגות','mkt':'מבוא לניהול השיווק'}
 def build(m,title,out,site=True,course='mgmt',course_name=None):
     r=lambda f:open(os.path.join(d,f),encoding='utf-8').read()
     opt=lambda f:r(f) if os.path.exists(os.path.join(d,f)) else ''
     js=r(f'{m}_cfg.js')+r('icons.js')+r(f'{m}_fig.js')+r('helpers.js')+r('acr.js')+r(f'{m}_T.js')+r(f'{m}_Q.js')+opt(f'{m}_H.js')+opt(f'{m}_sum.js')+opt(f'{m}_cards.js')+opt(f'{m}_maps.js')+r('app.js')
+    js=re.sub(r'(\d)\u2013(\d)',r'\1-\2',js)  # en dash between numbers renders reversed in RTL ("0–2" shows as "2–0"); a hyphen renders correctly
     if shutil.which('node'):
         chk=os.path.join(tempfile.gettempdir(),'_chk.js');open(chk,'w',encoding='utf-8').write(js);subprocess.run(['node','--check',chk],check=True)
     head=r('head.html').replace('__TITLE__',title)
