@@ -79,6 +79,7 @@ const COURSES=[
   {type:"מאמר · רשימת קריאה",en:true,title:"Impact of parents mobile device use on parent-child interaction: A literature review",sub:"הורים, סמארטפונים ואינטראקציה עם הילד",href:"dev/phones.html",key:"lomda-dev-phones",total:55,ord:9,when:"שיעור 12.1.27 · הורים וילדים במסכים",date:"2027-01-12"}
  ]},
  {id:"phys",name:"יסודות פיזיולוגיים של התנהגות",tag:"פסיכולוגיה",items:[
+  {cat:"s",title:"מצגת 1 - מבוא: גוף ונפש, לוקליזציה ומהפיכת המוח",sub:"מצגת · דואליזם ומוניזם, אריסטו והיפוקרטס, דקארט ובלוטת האצטרובל, גאל, ברוקה, פיניאס גייג׳, ממשק מוח־מחשב ונוירופידבק",href:"phys/lec1.html",key:"lomda-phys-lec1",total:9,ord:1,when:"מצגת 1 · מבוא"},
   {title:"פרק 1 - מבוא",sub:"עמ' \u206617–43\u2069",href:"phys/ch1.html",key:"lomda-phys-ch1",pod:18,total:39,ord:1,when:"שבועות 1–2"},
   {title:"פרק 2 - תאי מערכת העצבים, מבנם ותפקודיהם",sub:"עמ' \u206645–92\u2069",href:"phys/ch2.html",key:"lomda-phys-ch2",pod:18,total:53,ord:2,when:"שבועות 3–8"},
   {title:"פרק 3 - מבנה מערכת העצבים",sub:"עמ' \u206693–138\u2069",href:"phys/ch3.html",key:"lomda-phys-ch3",pod:12,total:44,ord:3,when:"שבועות 9–10"},
