@@ -1,5 +1,5 @@
 const tbl=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(x=>`<tr>${x.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join("")}</tr>`).join("")}</table>`;
-const F=(f,h)=>`<div class="def" style="border-inline-start-color:var(--econ)"><span class="lbl">נוסחה</span><p style="direction:ltr;text-align:center;font-weight:700;font-size:1.08em;margin:.2em 0 .5em">${f}</p><p>${h}</p></div>`;
+const F=(f,h)=>`<div style="border:1.5px solid var(--econ);border-radius:14px;padding:.6em .9em;margin:.8em 0;background:color-mix(in srgb,var(--econ) 8%,transparent)"><div style="font-size:.8em;font-weight:700;color:var(--econ)">נוסחה</div><p dir="ltr" style="text-align:center;font-weight:700;font-size:1.08em;margin:.3em 0 .45em">${f}</p><p style="margin:0">${h}</p></div>`;
 const L=t=>`<bdi dir="ltr">${t}</bdi>`;
 const T=[
  {id:"t1",icon:"hand",title:"שכר = ערך התפוקה השולית של העובד האחרון",blocks:[
