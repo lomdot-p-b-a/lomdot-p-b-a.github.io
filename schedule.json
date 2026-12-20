@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-20",
  "note": "cancellations: status=בוטל; postponed: status=נדחה + newDate (YYYY-MM-DD)",
  "lessons": [
   {
@@ -714,6 +714,16 @@
    "status": "",
    "newDate": "",
    "note": ""
+  },
+  {
+   "c": "phys",
+   "n": 14,
+   "date": "2026-12-24",
+   "topic": "תגבור בזום",
+   "mods": [],
+   "status": "",
+   "newDate": "",
+   "note": "שיעור השלמה, תגבור בזום 13:00-14:30, לא חובה ומוקלט (הודעת המזכירות 17/12)"
   },
   {
    "c": "mgmt",
