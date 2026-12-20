@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>סטטיסטיקה תיאורית 2: מדדי מרכז ומיקום</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+/* Structure and motion shared by every style. Skins set tokens and surface treatment. */
+@property --p{syntax:"<number>";inherits:true;initial-value:0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:var(--fs,18px);font-weight:400;line-height:1.75;direction:rtl;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 72px}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0;font-weight:var(--hw,700)}
+p{margin:0}
+a{color:var(--accent)}
+.stack{display:flex;flex-direction:column;gap:18px}
+.muted{color:var(--muted)}
+mark{background:linear-gradient(transparent 40%,var(--mark) 40%,var(--mark) 90%,transparent 90%);color:inherit;padding:0 2px;font-weight:600}
+svg{flex:none}
+button{font:inherit;cursor:pointer;border-radius:var(--r-btn);border:var(--bw) solid var(--line);background:var(--surface);color:var(--ink);padding:11px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),color var(--dur) var(--ease)}
+button svg{width:18px;height:18px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button[disabled]{opacity:.5;cursor:default}
+button:not([disabled]):active{transform:scale(.98)}
+.primary{background:var(--c,var(--accent));border-color:var(--c,var(--accent));color:var(--on-accent,#fff);font-weight:600}
+.primary:not([disabled]):hover{filter:brightness(1.08)}
+.ghost{background:transparent;border-color:transparent;color:var(--muted);padding:8px 4px}
+.ghost:hover{color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:var(--track,.02em);color:var(--c,var(--muted))}
+.badge{display:inline-block;align-self:flex-start;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
+.entitle{display:block;unicode-bidi:isolate;text-align:right;font-family:var(--latin,var(--body))}
+.hetitle{font-weight:600;font-size:1.08rem;color:var(--muted)}
+.cite{text-align:right;font-size:.82rem;color:var(--muted);line-height:1.6}
+.cite a{color:var(--accent)}
+
+/* crumbs */
+.crumbs{display:flex;gap:8px;align-items:center;font-size:.86rem;color:var(--muted);flex-wrap:wrap}
+.crumbs a{color:var(--muted);text-decoration:none;font-weight:600}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span:last-child{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40ch}
+
+/* module home */
+.mod-home{display:flex;flex-direction:column;gap:20px}
+.mhero{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
+.mhero-art{background:var(--art-bg,var(--raised));border-bottom:var(--bw) solid var(--line);padding:10px 10px 0}
+.mhero-art svg{display:block;width:100%;height:auto;max-height:200px}
+.mhero-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px}
+.mhero h1{font-size:clamp(1.7rem,5vw,2.3rem)}
+.h1pre{display:block;font-family:var(--body);font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:var(--track,.02em);margin-bottom:6px}
+.about{line-height:1.7}
+.progress-panel{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:18px 20px}
+.pp-text{display:flex;flex-direction:column;line-height:1.4;min-width:0}
+.pp-text b{font-size:1.05rem}.pp-text span{font-size:.9rem;color:var(--muted)}
+.big-cta{padding:13px 20px}
+@media (max-width:560px){.progress-panel{grid-template-columns:auto 1fr}.big-cta{grid-column:1/-1}}
+.ring{--p:0;width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--c,var(--accent)) calc(var(--p)*1%),var(--track-bg,var(--line)) 0);display:grid;place-items:center;flex:none;transition:--p 1s cubic-bezier(.2,.7,.2,1)}
+.ring>span{width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;background:var(--surface);display:grid;place-items:center;align-content:center;line-height:1.05;font-variant-numeric:tabular-nums;text-align:center}
+.ring b{font-weight:700;font-size:.95rem}.ring small{font-size:.62rem;color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tool{justify-content:flex-start;text-align:right;gap:12px;padding:14px;border-radius:var(--r-card-s);background:var(--surface);box-shadow:var(--shadow-s);align-items:center}
+.tool .ti,.pod-head .ti{width:40px;height:40px;border-radius:var(--r-icon);display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 11%,var(--surface));color:var(--accent);flex:none}
+.tool .ti svg,.pod-head .ti svg{width:21px;height:21px}
+.tool .tt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.tool b{font-size:.98rem;font-weight:600}.tool small{font-size:.8rem;color:var(--muted)}
+.tool:not([disabled]):hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-1px)}
+.tool.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.podbox{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.podbox:not([hidden]){animation:drop var(--dur-l) var(--ease) both}
+.pod-head{display:flex;gap:12px;align-items:flex-start}
+.pod-head div{display:flex;flex-direction:column;line-height:1.45}
+.pod-head small{font-size:.8rem;color:var(--muted)}
+.podframe iframe{width:100%;height:96px;border:0;border-radius:var(--r-btn);display:block}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.sec-h h2{font-size:1.35rem}.sec-h span{font-size:.85rem;color:var(--muted)}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--list-gap,8px)}
+.trow-btn{width:100%;display:grid;grid-template-columns:auto 1fr minmax(90px,26%);gap:14px;align-items:center;text-align:right;padding:14px 16px;border-radius:var(--r-card-s);background:var(--surface);box-shadow:var(--shadow-s)}
+.trow-btn:hover{border-color:color-mix(in srgb,var(--c) 50%,var(--line))}
+.tn{width:34px;height:34px;border-radius:var(--r-icon);display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--c) 12%,var(--surface));color:var(--c)}
+.tn svg{width:20px;height:20px}
+.trow-btn.done .tn{background:var(--c);color:var(--on-accent,#fff)}
+.tb{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.tb b{font-weight:600}.tb small{font-size:.8rem;color:var(--muted)}
+.tm{display:flex;flex-direction:column;gap:6px;align-items:stretch;font-size:.75rem;color:var(--muted);text-align:left}
+@media (max-width:520px){.trow-btn{grid-template-columns:auto 1fr}.tm{grid-column:2}}
+.bar{display:block;height:6px;background:var(--track-bg,var(--line));border-radius:var(--r-pill);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--accent));border-radius:inherit}
+.trow .bar i{width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.trow .bar i.go{width:var(--w)}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);border-top:var(--bw) solid var(--line);padding-top:14px}
+.foot a{font-weight:600;text-decoration:none}
+
+/* reading */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-block:8px 10px;margin-inline:-6px;padding-inline:6px;display:flex;flex-direction:column;gap:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{font-weight:600}
+.steps{display:flex;gap:4px}
+.steps i{flex:1;height:4px;border-radius:var(--r-pill);background:var(--track-bg,var(--line));position:relative;overflow:hidden}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--c);transform:scaleX(0);transform-origin:right;transition:transform var(--dur-l) var(--ease)}
+.steps i.on::after{transform:none}
+.steps i.now::after{animation:fill var(--dur-l) var(--ease) both}
+.prog{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ctx{margin-top:-6px}
+.card{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;gap:14px}
+.page .ph{font-size:1.45rem;color:var(--c)}
+.card h3{font-size:1.2rem;color:var(--c)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pager .primary{padding:13px 22px}
+.fig{background:var(--raised);border-radius:var(--r-card-s);padding:10px;margin-inline:-4px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:4px}
+figure{margin:0}
+.def{border:var(--bw) solid color-mix(in srgb,var(--c) 30%,var(--line));border-inline-start:3px solid var(--c);background:color-mix(in srgb,var(--c) 5%,var(--surface));border-radius:var(--r-card-s);padding:14px 16px}
+.lbl{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:var(--track,.02em);color:var(--c);margin-bottom:4px}
+.who{display:flex;gap:12px;align-items:flex-start}
+.who .av{flex:none;width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--c);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.1rem}
+.who .yr{font-size:.8rem;color:var(--muted)}
+.lec{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:var(--r-pill);padding:2px 10px;margin:0 0 8px}.lec svg{width:14px;height:14px}
+.cpt{border:var(--bw) solid var(--line);border-inline-start:3px solid var(--c,var(--accent));border-radius:var(--r-card-s);padding:14px 16px;margin:12px 0;background:var(--surface)}
+.cpt-h{display:flex;gap:10px;align-items:center;font-size:1.05rem}.cpt-h svg{width:24px;height:24px;color:var(--c,var(--accent))}
+.cpt p{margin:.5rem 0 .7rem;line-height:1.75}.cpt p.cpt-d{font-weight:600;margin-bottom:.3rem}
+.cpt-ex{background:var(--raised);border-radius:var(--r-btn);padding:10px 12px;line-height:1.7;font-size:.96rem}.cpt-ex b{color:var(--c,var(--accent))}
+.tiles>.cpt{grid-column:1/-1;margin:0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--raised);border-radius:var(--r-card-s);padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile svg{width:28px;height:28px;color:var(--c)}
+.tile b{font-size:.98rem;font-weight:600}
+.tile span{font-size:.88rem;color:var(--muted);line-height:1.5}
+.ex{background:var(--raised);border-radius:var(--r-card-s);padding:12px 14px;font-size:.96rem}
+.ex .lbl{color:var(--muted)}
+.yesno{display:flex;flex-wrap:wrap;gap:8px}
+.yn{padding:5px 12px;border-radius:var(--r-pill);font-size:.88rem;display:inline-flex;gap:6px;align-items:center}
+.yn.y{background:var(--good-soft);color:var(--good)} .yn.n{background:var(--bad-soft);color:var(--bad)}
+.spectrum{display:flex;flex-direction:column;gap:6px}
+.spectrum .track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--bad),var(--line) 50%,var(--good));position:relative}
+.spectrum .dot{position:absolute;top:50%;left:50%;width:18px;height:18px;border-radius:50%;background:var(--surface);border:3px solid var(--ink);transform:translate(-50%,-50%)}
+.spectrum .ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);gap:10px}
+.remember{display:flex;gap:10px;align-items:flex-start;font-size:.96rem;border-top:1px dashed var(--line);padding-top:12px}
+.remember svg{width:22px;height:22px;color:var(--c)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card-s);overflow:hidden}
+.tbl th,.tbl td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl th{background:color-mix(in srgb,var(--c) 8%,var(--surface));color:var(--c);font-weight:700;font-size:.85rem}
+.tbl .in{color:var(--c);font-weight:700}.tbl .out{color:var(--muted);font-weight:700}
+.tblwrap,.tw{overflow-x:auto}
+.card table:not(.tbl){border-collapse:collapse;width:100%;font-size:.93rem}
+.card table:not(.tbl) th,.card table:not(.tbl) td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+.card table:not(.tbl) th{background:color-mix(in srgb,var(--c) 8%,var(--surface))}
+.en{font-size:.82em;color:var(--muted);font-weight:500;direction:ltr;unicode-bidi:isolate}
+.ak{white-space:nowrap}
+.acr{font-size:.82em;color:var(--muted)}
+.acrnote{font-size:.85rem;color:var(--muted);background:color-mix(in srgb,var(--c,var(--accent)) 6%,var(--surface));border-radius:var(--r-btn);padding:8px 12px;line-height:1.6}
+
+/* term cards: name only, tap for the explanation */
+.terms{display:flex;flex-direction:column;gap:10px;margin:4px 0}
+.terms-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.terms-count{font-variant-numeric:tabular-nums;background:var(--raised);border-radius:var(--r-pill);padding:1px 10px}
+.term-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.term-grid[data-n="1"]{grid-template-columns:1fr}
+.term-grid[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.term-grid[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.term-grid[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.term-grid[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.term-grid[data-n="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.term{position:relative;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:right;gap:10px;min-height:104px;padding:14px 14px 16px;border-radius:var(--r-card-s);background:var(--term-bg,var(--surface));border:var(--bw) solid color-mix(in srgb,var(--c) 22%,var(--line));box-shadow:var(--shadow-s)}
+.term-grid[data-n="1"] .term{flex-direction:row;align-items:center;min-height:0}
+.term:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:var(--shadow)}
+.term-ic{width:40px;height:40px;border-radius:var(--r-icon);display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,var(--surface));color:var(--c);flex:none;transition:inherit}
+.term-ic svg{width:22px;height:22px}
+.term-t{display:flex;flex-direction:column;gap:2px;min-width:0;padding-inline-end:22px}
+.term-name{font-weight:700;font-size:1.02rem;line-height:1.3}
+.term-en{font-size:.76rem;color:var(--muted);font-weight:500;text-align:right;unicode-bidi:isolate}
+.term-go{position:absolute;top:12px;left:12px;width:22px;height:22px;border-radius:50%;background:var(--raised);color:var(--c);display:grid;place-items:center;transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.term-go::before{content:"+";font-weight:700;font-size:15px;line-height:1}
+.term.seen .term-go{background:color-mix(in srgb,var(--good) 15%,var(--surface));color:var(--good)}
+.term.seen .term-go::before{content:"✓";font-size:12px}
+.term[aria-expanded="true"]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 8px 24px color-mix(in srgb,var(--c) 30%,transparent)}
+.term[aria-expanded="true"] .term-ic{background:rgba(255,255,255,.18);color:#fff}
+.term[aria-expanded="true"] .term-en{color:rgba(255,255,255,.8)}
+.term[aria-expanded="true"] .term-go{background:rgba(255,255,255,.22);color:#fff;transform:rotate(45deg)}
+.term[aria-expanded="true"] .term-go::before{content:"+";font-size:15px}
+.term-panel{display:grid;grid-template-rows:1fr}
+.tp-in{min-height:0;overflow:hidden;background:color-mix(in srgb,var(--c) 5%,var(--surface));border:var(--bw) solid color-mix(in srgb,var(--c) 30%,var(--line));border-top:3px solid var(--c);border-radius:var(--r-card-s);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.tp-head{display:flex;gap:12px;align-items:center}
+.tp-title{flex:1;display:flex;flex-direction:column;min-width:0}
+.tp-title h4{font-size:1.2rem;color:var(--c);font-family:var(--display)}
+.tp-x{width:34px;height:34px;padding:0;border-radius:50%;font-size:20px;line-height:1;color:var(--muted);background:var(--surface)}
+.tp-body{display:flex;flex-direction:column;gap:10px;line-height:1.8}
+.tp-body p{margin:0}
+.td-lead,.tp-body .cpt-d{font-weight:600}
+.tp-body .cpt-ex{background:var(--surface)}
+.tp-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px;font-size:.84rem;color:var(--muted)}
+.tp-next{padding:8px 14px;font-size:.9rem;font-weight:600;color:var(--c);border-color:color-mix(in srgb,var(--c) 35%,var(--line))}
+.tp-next:hover{background:var(--c);color:#fff;border-color:var(--c)}
+.tp-done{color:var(--good);font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  .enter .term{animation:rise var(--dur-l) var(--ease) both;animation-delay:calc(var(--i,0) * 60ms + 200ms)}
+  .term-panel.show{animation:open var(--dur-l) var(--ease) both}
+  .term-panel.show .tp-body>*{animation:rise var(--dur-l) var(--ease) both}
+  .term-panel.show .tp-body>*:nth-child(2){animation-delay:60ms}
+  .term-panel.show .tp-body>*:nth-child(3){animation-delay:120ms}
+}
+
+/* mind map */
+.mm-cta{justify-content:flex-start;text-align:right;gap:12px;padding:14px 16px;border-radius:var(--r-card-s);border:1.5px dashed color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 5%,var(--surface))}
+.mm-cta .ti{width:40px;height:40px;border-radius:var(--r-icon);display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
+.mm-cta .ti svg{width:22px;height:22px}
+.mm-cta .tt{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.mm-cta small{font-size:.8rem;color:var(--muted)}
+.mm-cta>svg{color:var(--c)}
+.mm-cta:hover{border-style:solid;border-color:var(--c)}
+.mm-head h2{font-size:1.7rem;margin:2px 0 4px}
+.mm-head p{font-size:.9rem}
+.mm-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.88rem;color:var(--muted);min-height:28px}
+.mm-crumbs button{padding:3px 12px;border-radius:var(--r-pill);font-size:.85rem;font-weight:600}
+.mm-crumbs b{color:var(--ink)}
+.mm{position:relative;height:clamp(460px,62vw,560px);background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden;background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.3px);background-size:22px 22px}
+.mm-lines{position:absolute;inset:0;width:100%;height:100%}
+.mm-lines path{fill:none;stroke:var(--c);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.55;stroke-dasharray:1;stroke-dashoffset:0}
+.mm-node{position:absolute;left:var(--x,50%);top:var(--y,50%);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;line-height:1.25;padding:10px 14px;max-width:min(30%,190px);border-radius:var(--r-card-s);z-index:1}
+.mm-node.center{width:clamp(112px,22%,150px);height:auto;aspect-ratio:1;max-width:none;border-radius:50%;background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 14%,transparent),var(--shadow);z-index:2}
+.mm-node.center .mm-n{font-family:var(--display);font-weight:700;font-size:clamp(1rem,2.6vw,1.25rem)}
+.mm-node.center .mm-en{color:rgba(255,255,255,.75)}
+.mm-up{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;opacity:.8;margin-top:4px}
+.mm-up svg{width:12px;height:12px}
+.mm-n{font-weight:700;font-size:.93rem}
+.mm-en{font-size:.68rem;color:var(--muted);unicode-bidi:isolate}
+.mm-cnt{font-size:.7rem;opacity:.85}
+.mm-node.branch{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--c) 28%,transparent)}
+.mm-node.branch:hover{transform:translate(-50%,-50%) scale(1.05)}
+.mm-node.leaf{background:var(--surface);border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:var(--shadow-s)}
+.mm-node.leaf:hover{border-color:var(--c);transform:translate(-50%,-50%) scale(1.04)}
+.mm-node.leaf.seen{border-color:var(--c)}
+.mm-node.leaf.seen::after{content:"✓";position:absolute;top:-8px;left:-8px;width:20px;height:20px;border-radius:50%;background:var(--good);color:#fff;font-size:11px;display:grid;place-items:center}
+.mm-node.leaf.sel{background:var(--c);color:#fff;border-color:var(--c)}
+.mm-node.leaf.sel .mm-en{color:rgba(255,255,255,.8)}
+.mm-node:not([disabled]):active{transform:translate(-50%,-50%) scale(.97)}
+@media (max-width:560px){.mm{height:500px}.mm-node{max-width:31%;padding:8px 8px}.mm-n{font-size:.82rem}.mm-en{display:none}.mm-node.center .mm-en{display:block}}
+.mm-detail:empty{display:none}
+.mmd-in{background:var(--surface);border-radius:var(--r-card);border-top:4px solid var(--c);box-shadow:var(--shadow);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.mmd-h{display:flex;gap:12px;align-items:center}
+.mmd-dot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 18%,transparent)}
+.mmd-h h3{font-size:1.25rem;color:var(--c);margin:0}
+.mmd-h .mm-en{display:block;font-size:.78rem}
+.mmd-in>p,.mmd-body{line-height:1.8}
+.mmd-body{display:flex;flex-direction:column;gap:8px}
+.mmd-body p{margin:0}.mmd-body .cpt-d,.mmd-body .td-lead{font-weight:600}.mmd-body .cpt-ex{background:var(--raised)}
+.mmd-ex{background:var(--raised);border-radius:var(--r-btn);padding:10px 14px;font-size:.95rem;line-height:1.7}
+.mmd-ex b{color:var(--c)}
+.mmd-note{font-size:.86rem;color:var(--muted)}
+.mmd-next{align-self:flex-start;flex-direction:row-reverse;font-weight:600;color:var(--c);border-color:color-mix(in srgb,var(--c) 35%,var(--line));padding:8px 14px}
+.mmd-next:hover{background:var(--c);color:#fff}
+@keyframes mmIn{from{left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) scale(.4)}}
+@keyframes mmDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mmPop{from{transform:translate(-50%,-50%) scale(.6);opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .mm.mm-go .mm-node.kid{animation:mmIn .55s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--i) * 55ms + 80ms)}
+  .mm.mm-go .mm-node.center{animation:mmPop .45s cubic-bezier(.3,1.4,.5,1) both}
+  .mm.mm-go .mm-lines path{animation:mmDraw .5s ease-out both;animation-delay:calc(var(--i) * 55ms + 40ms)}
+  .mm-detail.show .mmd-in{animation:rise var(--dur-l) var(--ease) both}
+}
+
+/* flashcards */
+.fc-stage{perspective:1400px}
+.fc{display:grid;width:100%;padding:0;border:none;background:none;box-shadow:none;border-radius:var(--r-card);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.2,.4,1)}
+.fc:not([disabled]):active{transform:scale(.99)}
+.fc.flipped{transform:rotateY(180deg)}
+.fc.flipped:not([disabled]):active{transform:rotateY(180deg) scale(.99)}
+.fc-face{grid-area:1/1;min-height:320px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:32px 28px;border-radius:var(--r-card);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow)}
+.fc-front{background:var(--c);color:#fff}
+.fc-back{background:var(--surface);border:var(--bw) solid color-mix(in srgb,var(--c) 30%,var(--line));border-top:4px solid var(--c);transform:rotateY(180deg);align-items:stretch;text-align:right;justify-content:flex-start}
+.fc-topic{font-size:.8rem;font-weight:600;letter-spacing:var(--track,.02em);opacity:.85}
+.fc-back .fc-topic{color:var(--c);opacity:1;font-size:1.1rem;font-family:var(--display);font-weight:700}
+.fc-term{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.2;text-wrap:balance}
+.fc-q{font-size:1.02rem;opacity:.9}
+.fc-hint{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.82rem;background:rgba(255,255,255,.16);border-radius:var(--r-pill);padding:5px 12px}
+.fc-hint svg{width:15px;height:15px}
+.fc-ans{font-size:1.05rem;line-height:1.85}
+.fc-ex{background:var(--raised);border-radius:var(--r-btn);padding:10px 14px;font-size:.95rem;line-height:1.7}
+.fc-ex b{color:var(--c)}
+.fc-actions{min-height:56px;display:flex;justify-content:center;align-items:center}
+.fc-tip{font-size:.88rem;color:var(--muted);text-align:center}
+.fc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.fc-btns button{padding:14px;font-weight:600}
+.fc-no{background:var(--surface);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+.fc-no:hover{background:var(--bad-soft)}
+.fc-yes{--c:var(--good)}
+@media (prefers-reduced-motion:reduce){.fc{transition:none}}
+@media (prefers-reduced-motion:no-preference){.fc-btns{animation:rise var(--dur-l) var(--ease) both}}
+
+/* questions */
+.q{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:14px}
+.qtext{font-weight:600;font-size:1.1rem;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{justify-content:flex-start;text-align:right;line-height:1.5;gap:12px;align-items:flex-start;padding:13px 14px;background:var(--opt-bg,var(--raised));border:var(--bw-opt,1.5px) solid var(--opt-line,transparent);border-radius:var(--r-opt)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:var(--r-k);background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--c,var(--accent));transition:inherit}
+.opt .k svg{width:18px;height:18px}
+.opt .ot{padding-top:1px}
+.opt:hover:not([disabled]):not([aria-disabled]){border-color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 5%,var(--opt-bg,var(--raised)))}
+.opt.sel{border-color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 10%,var(--surface))}
+.opt.sel .k{background:var(--c,var(--accent));border-color:var(--c,var(--accent));color:var(--on-accent,#fff)}
+.answered .opt:not(.right):not(.wrong){opacity:.55}
+.opt[disabled]{opacity:1}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.right .k{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt[aria-disabled]{cursor:default}
+.fb{display:grid;grid-template-rows:1fr;border-radius:var(--r-card-s);border-inline-start:3px solid;font-size:.96rem}
+.fbi{padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-height:0;overflow:hidden}
+.fb.ok{background:var(--good-soft);border-color:var(--good)}.fb.ok strong{color:var(--good)}
+.fb.no{background:var(--bad-soft);border-color:var(--bad)}.fb.no strong{color:var(--bad)}
+.next{align-self:flex-start}
+.ckq{border-style:dashed;border-color:color-mix(in srgb,var(--c,var(--accent)) 45%,var(--line));box-shadow:none}
+.cknote{font-size:.86rem;color:var(--muted)}
+
+/* results */
+.score{align-items:stretch}
+.score-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.score .ring{width:112px;height:112px}
+.score .ring b{font-size:1.9rem;font-family:var(--display)}
+.big{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}
+.big small{font-family:var(--body);font-size:.95rem;color:var(--muted);margin-inline-start:4px}
+.score-row p{max-width:44ch}
+.trows{display:flex;flex-direction:column;gap:10px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,32%) auto;gap:12px;align-items:center}
+.trow .tt{font-size:.98rem;font-weight:600;line-height:1.35}
+.trow .sc{font-variant-numeric:tabular-nums;font-weight:700;min-width:3ch;text-align:left}
+.sec-title{font-size:1.2rem}
+.card.rev{align-items:stretch}
+.go{align-self:flex-start}
+.tag{align-self:flex-start;font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);background:var(--raised)}
+.tag.good{background:var(--good-soft);color:var(--good)} .tag.low{background:var(--bad-soft);color:var(--bad)} .tag.mid{background:color-mix(in srgb,var(--mark) 50%,var(--raised))}
+
+/* summary */
+.card.sum{gap:6px;align-items:stretch}
+.card.sum h2{font-size:1.5rem;margin:6px 0 2px;color:var(--accent)}
+.card.sum h3{margin:22px 0 6px;color:var(--ink);border-bottom:var(--bw) solid var(--line);padding-bottom:6px;font-size:1.2rem}
+.card.sum h4{margin:12px 0 2px}
+.card.sum p,.card.sum li{line-height:1.8}
+.card.sum ul,.card.sum ol{margin:4px 0;padding-inline-start:22px}
+.card.sum .key{background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-inline-start:3px solid var(--accent);border-radius:var(--r-btn);padding:10px 14px;margin:8px 0}
+.card.sum .trap{background:var(--bad-soft);border-inline-start:3px solid var(--bad);border-radius:var(--r-btn);padding:10px 14px;margin:8px 0}
+
+/* svg figure classes */
+.s-line{stroke:var(--muted);stroke-width:1.5;fill:none}
+.s-c{stroke:var(--c);stroke-width:2;fill:none}
+.f-c{fill:var(--c)}
+.f-soft{fill:color-mix(in srgb,var(--c) 16%,var(--surface))}
+.f-surf{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.f-ink{fill:var(--ink)}
+.f-mut{fill:var(--muted)}
+.f-inv{fill:var(--surface)}
+svg text{font-family:var(--body)}
+.ai-fab{font-family:var(--body)!important;background:var(--fab-bg,var(--ink))!important;border-radius:var(--r-pill)!important}
+
+/* motion */
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(var(--dist))}to{opacity:1;transform:none}}
+@keyframes inFwd{from{opacity:0;transform:translateX(calc(var(--dist) * -2))}to{opacity:1;transform:none}}
+@keyframes inBack{from{opacity:0;transform:translateX(calc(var(--dist) * 2))}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes open{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}
+@keyframes check{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference){
+  .enter.up>*{animation:rise var(--dur-l) var(--ease) both}
+  .enter.up>*:nth-child(2){animation-delay:40ms}.enter.up>*:nth-child(3){animation-delay:80ms}.enter.up>*:nth-child(4){animation-delay:120ms}.enter.up>*:nth-child(5){animation-delay:160ms}.enter.up>*:nth-child(n+6){animation-delay:200ms}
+  .enter.fwd .card,.enter.fwd .q,.enter.fwd #slot{animation:inFwd var(--dur-l) var(--ease) both}
+  .enter.back .card,.enter.back .q,.enter.back #slot{animation:inBack var(--dur-l) var(--ease) both}
+  .enter.back.mod-home>*{animation:rise var(--dur-l) var(--ease) both}
+  .enter .tool,.enter .tlist li,.card.rev{animation:rise var(--dur-l) var(--ease) both;animation-delay:calc(var(--i,0) * 35ms + 120ms)}
+  .enter .opt:not([aria-disabled]){animation:rise var(--dur) var(--ease) both;animation-delay:calc(var(--i,0) * 45ms + 140ms)}
+  .answered .opt.right{animation:pop .4s var(--ease)}
+  .answered .opt.wrong{animation:shake .38s ease-out}
+  .answered .opt.right .k path:last-child{stroke-dasharray:24;animation:check .35s .1s ease-out both}
+  .fb{animation:open var(--dur-l) var(--ease) both}
+  .next{animation:rise var(--dur) var(--ease) .12s both}
+}
+
+/* Style 3 · צבעוני: the original course colours, carried with confidence; soft depth and springy motion */
+:root{
+  --display:"Rubik","Segoe UI",Arial,sans-serif; --body:"Rubik","Segoe UI",Arial,sans-serif; --latin:"Rubik","Segoe UI",Arial,sans-serif;
+  --hw:700; --track:.02em; --fs:17.5px;
+  --bg:#eef1f6; --surface:#ffffff; --raised:#f4f6fa; --ink:#111827; --muted:#596275; --line:#e2e6ee; --track-bg:#e6e9f0;
+  --accent:#2457a6; --on-accent:#fff; --mark:#ffe27a;
+  --good:#1f8a52; --good-soft:#e3f5eb; --bad:#c8402b; --bad-soft:#fde9e5;
+  --mgmt:#2457a6; --intro:#6a46c2; --social:#d0532c; --dev:#2b8546; --phys:#b5305a; --mkt:#0e7c86; --econ:#b06a12; --stat:#4b5bd6;
+  --t1:#d35d36; --t2:#3667cf; --t3:#0e8a7c; --t4:#8448c9; --t5:#b9800c; --t6:#2a7fa6; --t7:#b4436c; --t8:#5a6b2e;
+  --bar-bg:#111827; --bar-ink:#fff; --bar-line:#111827; --mark-bg:linear-gradient(135deg,#2457a6,#6a46c2); --mark-ink:#fff;
+  --r-card:20px; --r-card-s:16px; --r-btn:12px; --r-icon:14px; --r-pill:999px; --r-opt:14px; --r-k:9px;
+  --bw:1px; --shadow:0 1px 2px rgba(17,24,39,.05),0 12px 32px rgba(17,24,39,.07); --shadow-s:0 1px 2px rgba(17,24,39,.05),0 4px 14px rgba(17,24,39,.05);
+  --dur:220ms; --dur-l:440ms; --ease:cubic-bezier(.22,1.2,.36,1); --dist:14px;
+  --fab-bg:#111827; --art-bg:color-mix(in srgb,var(--accent) 8%,#fff);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1018; --surface:#141b26; --raised:#1a2330; --ink:#eef2f7; --muted:#9aa6b8; --line:#243042; --track-bg:#243042;
+  --accent:#7fa6ec; --on-accent:#0b1018; --mark:rgba(255,214,77,.3);
+  --good:#5fd197; --good-soft:#123222; --bad:#f08a72; --bad-soft:#3b1f1a;
+  --mgmt:#7fa6ec; --intro:#ad90f2; --social:#f28a64; --dev:#6dcf8e; --phys:#f07a9e; --mkt:#4cc9d4; --econ:#f0b45c; --stat:#9aa6ff;
+  --t1:#f08a64; --t2:#7ea4f5; --t3:#4fcab9; --t4:#b58cf0; --t5:#e8b445; --t6:#6cc0e6; --t7:#ef8fb2; --t8:#b8cc7a;
+  --bar-bg:#070b11; --bar-line:#1a2230; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.3); --shadow-s:0 1px 2px rgba(0,0,0,.35);
+  --fab-bg:#243042; --art-bg:#1a2330; color-scheme:dark}}
+.mark{background:var(--mark-bg)}
+
+/* hub */
+.intro{background:var(--ink);color:#fff;border-radius:var(--r-card);padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.intro::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,var(--mgmt) 0 14.3%,var(--intro) 0 28.6%,var(--social) 0 42.9%,var(--dev) 0 57.1%,var(--phys) 0 71.4%,var(--mkt) 0 85.7%,var(--econ) 0)}
+.intro .lede{color:rgba(255,255,255,.75)}
+.facts{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);box-shadow:none}
+.facts div+div{border-color:rgba(255,255,255,.12)}
+.facts dt{color:#fff}.facts dd{color:rgba(255,255,255,.65)}
+@media (prefers-color-scheme:dark){.intro{background:#18212e}}
+.course{padding:0;border:none;gap:0}
+.course .cicon{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.18);color:#fff}
+.course .ctag{background:var(--c);color:rgba(255,255,255,.85);padding:20px 20px 4px}
+.course .cstats{margin-top:14px}.course .cprog{margin-top:10px}.course .copen{margin-top:10px}
+.course h3{background:var(--c);color:#fff;padding:0 20px 22px 76px;min-height:72px;display:flex;align-items:flex-end}
+.course .cstats,.course .cprog,.course .copen{padding-inline:20px}
+.course .copen{padding-bottom:18px}
+.week{border:none}
+.wh{background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.lmod{background:color-mix(in srgb,var(--c) 6%,var(--surface))}
+.chero{--chero-bg:var(--c);--chero-ink:#fff;--chero-line:transparent;box-shadow:var(--shadow)}
+.chero .ctag{color:rgba(255,255,255,.8)}
+.chero .cstats{color:rgba(255,255,255,.8)}
+.chero .cicon{background:rgba(255,255,255,.16);color:#fff}
+.chero .bar{background:rgba(255,255,255,.22)}.chero .bar i{background:#fff}
+.mrow{border:none}
+.act{border-color:color-mix(in srgb,var(--c) 30%,var(--line))}
+
+/* module */
+.mhero{border:none}
+.mhero-art{border-bottom:none}
+.mhero h1 .entitle,.mhero h1{color:var(--ink)}
+.h1pre{color:var(--accent)}
+.tool{border:none}
+.trow-btn{border:none}
+.card,.q{border:none}
+.page .ph{font-size:1.5rem}
+.opt{--opt-bg:var(--raised)}
+.big{color:var(--c)}
+
+</style>
+<style>:root{--accent:var(--stat)}</style>
+<script>window.COURSE_ID="stat";window.COURSE_NAME="סטטיסטיקה למנהלים א";</script>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const CONFIG={pre:"לומדת מצגת",slides:1,noCards:1,noMaps:1,sumT:"סיכום המצגת",sumD:"מדדי מרכז ומיקום בעמוד אחד",key:"lomda-stat-desc2",cover:"cover111",eyebrow:"סטטיסטיקה למנהלים א · סטטיסטיקה תיאורית, חלק 2",title:"ממוצע, חציון, שכיח, רבעונים ומאונים",about:"החלק השני של מצגת הסטטיסטיקה התיאורית: איך מחשבים ממוצע, חציון ושכיח בשלוש צורות הנתונים (רשימה, טבלה בדידה ומחלקות), מה התכונות של כל מדד ומתי מעדיפים כל אחד, איך צורת ההתפלגות קובעת את הסדר בין המדדים, ואיך מוצאים רבעונים ומאונים.",note:"מבוסס על מצגת הקורס (סטטיסטיקה תיאורית). הדוגמאות המספריות חדשות."};
+const I={
+ building:'<path d="M4 21V5l8-3 8 3v16M2 21h20M8 8h2M14 8h2M8 12h2M14 12h2M10 21v-4h4v4"/>',
+ people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/>',
+ cycle:'<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+ pyramid:'<path d="M12 3L2.5 20h19z"/><path d="M8.2 10.5h7.6M5.5 15.2h13"/>',
+ chart:'<path d="M4 20V10M9.5 20V4M15 20v-7M20.5 20V8M2 20h20"/>',
+ gear:'<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7.5" stroke-dasharray="3.2 2.7" stroke-width="3.2"/>',
+ sprout:'<path d="M12 21v-9"/><path d="M12 14C7 14 4.5 11 4.5 6.5 9 6.5 12 9 12 14z"/><path d="M12 12c0-4.5 3-7 7.5-7 0 4.5-3 7-7.5 7z"/>',
+ scales:'<path d="M12 3v17M7 20h10M4 7h16"/><path d="M4 7l-2.5 6h5zM20 7l-2.5 6h5z"/>',
+ factory:'<path d="M3 21V10l5 3v-3l5 3V5h4v16zM1.5 21h21M17 9h4v12"/>',
+ question:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8"/><path d="M12 17h.01"/>',
+ data:'<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-6M4.5 11.5v6c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-6"/>',
+ doc:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',
+ split:'<circle cx="12" cy="4.5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 6.7v10M12 11l-6 6M12 11l6 6"/>',
+ grad:'<path d="M1.5 9L12 4l10.5 5L12 14z"/><path d="M6 11.2V16c3.3 2.4 8.7 2.4 12 0v-4.8M21 10v5"/>',
+ copies:'<rect x="3" y="7" width="12" height="14" rx="2"/><path d="M7 4h11a2 2 0 0 1 2 2v12"/>',
+ link:'<rect x="2" y="8" width="11" height="8" rx="4"/><rect x="11" y="8" width="11" height="8" rx="4"/>',
+ hand:'<circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6 1.6 0 3 .7 4 1.9 1-1.2 2.4-1.9 4-1.9 3 0 5.5 2.7 5.5 6"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+ id:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.3"/><path d="M5 16c.6-1.6 2-2.4 3.5-2.4S11.4 14.4 12 16M14.5 10h4M14.5 13.5h3"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+ cart:'<path d="M2 3h3l2.5 12h11l2-8H6.5"/><circle cx="9" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+ check:'<circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/>',
+ x:'<circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>',
+ lock:'<rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',
+ moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
+ brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+ phone:'<rect x="6.5" y="2" width="11" height="20" rx="2.5"/><path d="M10.5 18.5h3"/>',
+ flask:'<path d="M9 2.5h6M10 2.5v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 8.5v-6"/><path d="M7 15h10"/>',
+ leaf:'<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19l8-8"/>'
+};
+const ic=(k,cls="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${I[k]}</svg>`;
+
+const arrowDef=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-c"/></marker></defs>`;
+
+const sl=n=>`<span class="lec">${ic("doc")}במצגת: ${n}</span>`;
+const svgX=(vb,label,body)=>`<svg viewBox="${vb}" role="img" aria-label="${label}">${body}</svg>`;
+const tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${o.s||14}" font-weight="${o.w||700}" ${o.fill?`fill="${o.fill}"`:`class="${o.c||"f-ink"}"`}>${t}</text>`;
+const box=(x,y,w,h,t,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r||10}" class="${o.on?"f-c":"f-soft"}"/>${(Array.isArray(t)?t:[t]).map((l,i,a)=>tx(x+w/2,y+h/2+5-(a.length-1)*9+i*18,l,{s:o.s||14,c:o.on?"f-inv":"f-ink",w:i&&o.sub?400:700})).join("")}`;
+const arr=(d)=>`<path d="${d}" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#ah)"/>`;
+const defsA=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>`;
+const curve=(pts,o={})=>`<path d="M${pts.map(p=>p.join(" ")).join("L")}" style="stroke:${o.c||"var(--c)"};stroke-width:3;fill:none;stroke-linejoin:round"/>`;
+const bell=(x0,y0,w,h,skew)=>{let p=[];for(let i=0;i<=40;i++){const t=i/40;let u=t;if(skew)u=skew>0?Math.pow(t,2.6):1-Math.pow(1-t,2.6);const y=Math.exp(-Math.pow((u-0.5)*4.2,2));p.push([x0+t*w,y0-y*h])}return p};
+const FIG={
+ cover111:()=>svgX("0 0 400 228","מדדי מרכז",`<rect x="0" y="0" width="400" height="228" class="f-soft"/><path d="M50 190H350" style="stroke:var(--ink);stroke-width:2"/>${curve(bell(60,188,280,140,-1))}${(()=>{const p=bell(60,188,280,140,-1);const pk=p.reduce((a,b)=>b[1]<a[1]?b:a);return `<path d="M${pk[0]} 190V${pk[1]}" style="stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4"/><path d="M${pk[0]+34} 190V80" style="stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4"/><path d="M${pk[0]+80} 190V120" style="stroke:var(--c);stroke-width:3"/>`})()}`),
+ skew111:()=>svgX("0 0 360 330","הסדר בין המדדים לפי צורה",`${[["מזדנבת לימין",-1,["שכיח","חציון","ממוצע"]],["סימטרית",0,["ממוצע = חציון = שכיח"]],["מזדנבת לשמאל",1,["ממוצע","חציון","שכיח"]]].map(([n,s,lab],i)=>{const y=8+i*108;const p=bell(30,y+78,300,62,s);let pk=p.reduce((a,b)=>b[1]<a[1]?b:a);let xs=s==0?[pk[0]]:(s<0?[pk[0],pk[0]+42,pk[0]+92]:[pk[0]-92,pk[0]-42,pk[0]]);return `<rect x="10" y="${y}" width="340" height="100" rx="10" class="f-soft"/>`+`<path d="M24 ${y+78}H336" style="stroke:var(--ink);stroke-width:1"/>`+curve(p)+xs.map((x,j)=>`<path d="M${x} ${y+78}V${y+22}" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 3"/>`).join("")+tx(330,y+18,n,{s:12,a:"start"})+(s==0?tx(180,y+94,lab[0],{s:11,w:400}):xs.map((x,j)=>tx(x,y+94,lab[j],{s:10,w:400})).join(""))}).join("")}`),
+ halves111:()=>svgX("0 0 360 152","רבעונים ברשימה",`${[4,7,8,10,12,15,18,20,25].map((v,i)=>`<rect x="${14+i*37}" y="40" width="32" height="34" rx="6" class="${i==4?"f-c":(i==2||i==6?"f-ink":"f-soft")}" style="${i==2||i==6?"opacity:.8":""}"/>`+tx(30+i*37,62,v,{s:14,c:i==4||i==2||i==6?"f-inv":"f-ink"})).join("")}${tx(98,102,"חצי תחתון",{s:12})}${tx(98,120,"Q₁ = 8",{s:12})}${tx(262,102,"חצי עליון",{s:12})}${tx(262,120,"Q₃ = 18",{s:12})}${tx(178,28,"Med = 12",{s:12})}<path d="M14 84H182M178 90H346" style="stroke:var(--ink);stroke-width:1.5"/>${tx(180,144,"מספר ערכים אי־זוגי: החציון נכנס לשני החצאים",{s:11,w:400,c:"f-mut"})}`)
+};
+const E=t=>`<span class="en">(${t})</span>`;
+const fig=(k,cap)=>`<figure class="fig">${FIG[k]()}${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`;
+const def=(l,h)=>`<div class="def"><span class="lbl">${l}</span><p>${h}</p></div>`;
+const who=(a,n,y,h)=>`<div class="who"><span class="av">${a}</span><div><b>${n}</b> <span class="yr">${y}</span><p>${h}</p></div></div>`;
+const _dot=s=>{const t=String(s).replace(/<[^>]+>/g,"").trim();return /[.!?:׃…]$/.test(t)?s:s+"."};
+const tiles=a=>{const s=a.filter(x=>x.length<4),c=a.filter(x=>x.length>=4);return (s.length?`<div class="tiles">${s.map(([i,t,d])=>`<div class="tile">${ic(i)}<b>${t}</b><span>${d}</span></div>`).join("")}</div>`:"")+c.map(([i,t,d,x,e])=>`<div class="cpt"><div class="cpt-h">${ic(i)}<b>${t}</b></div>${String(d).replace(/<[^>]+>/g,"").trim()?`<p class="cpt-d">${_dot(d)}</p>`:""}${x?`<p>${x}</p>`:""}${e?`<div class="cpt-ex"><b>דוגמה:</b> ${e}</div>`:""}</div>`).join("")};
+const ex=h=>`<div class="ex"><span class="lbl">דוגמה</span><p>${h}</p></div>`;
+const rem=h=>`<div class="remember">${ic("bulb")}<p>${h}</p></div>`;
+const yn=(y,n)=>`<div class="yesno">${y.map(t=>`<span class="yn y">${ic("check")}${t}</span>`).join("")}${n.map(t=>`<span class="yn n">${ic("x")}${t}</span>`).join("")}</div>`;
+const spectrum=(r,l,dot)=>`<div class="spectrum"><div class="track">${dot?'<span class="dot"></span>':""}</div><div class="ends"><span>${r}</span><span>${l}</span></div></div>`;
+document.head.insertAdjacentHTML("beforeend",'<style>.yn svg{width:16px;height:16px}</style>');
+
+
+const LEC=`<span class="lec">${ic("doc")}מהשיעור (מצגת)</span>`;
+const xp=(t,h)=>`<div class="ex"><span class="lbl">${t}</span><p>${h}</p></div>`;
+const ACR={
+"AAI":["Adult Attachment Interview","ריאיון ההיקשרות למבוגרים"],
+"ABA":["","תבנית הברות שבה הראשונה והאחרונה זהות (גה טי גה)"],
+"ABB":["","תבנית הברות שבה השתיים האחרונות זהות (וו פי פי)"],
+"ACh":["Acetylcholine","אצטילכולין"],
+"AChE":["Acetylcholinesterase","אצטילכולין־אסטראז, האנזים שמפרק אצטילכולין"],
+"ADD":["Attention Deficit Disorder","הפרעת קשב"],
+"ADHD":["Attention Deficit Hyperactivity Disorder","הפרעת קשב וריכוז עם היפראקטיביות"],
+"AI":["Artificial Intelligence","בינה מלאכותית"],
+"AMPA":["","סוג של קולטן גלוטמט יונוטרופי, הנפוץ ביותר"],
+"ANOVA":["Analysis of Variance","ניתוח שונות, מבחן סטטיסטי להשוואת כמה ממוצעים"],
+"AP5":["","חומר שחוסם את אתר הגלוטמט בקולטן NMDA"],
+"AST":["Attention Switching Task","משימת מעבר קשב בין כללים"],
+"ATP":["Adenosine Triphosphate","אדנוזין טריפוספט, מולקולת האנרגיה של התא"],
+"AVG":["","ארגון שערך את הסקר על ילדים והטלפונים של הוריהם"],
+"BCTI":["Belief in Conspiracy Theories Inventory","שאלון האמונה בתיאוריות קונספירציה"],
+"BEIP":["Bucharest Early Intervention Project","מחקר ההתערבות המוקדמת בבוקרשט"],
+"BRAIN":["Brain Research through Advancing Innovative Neurotechnologies","מיזם חקר המוח האמריקני"],
+"CANTAB":["Cambridge Neuropsychological Test Automated Battery","סוללת מבחנים נוירופסיכולוגיים ממוחשבת"],
+"CASQ":["Cleveland Adolescent Sleepiness Questionnaire","שאלון ישנוניות כללית"],
+"CB1":["Cannabinoid receptor 1","קולטן קנבינואידים מסוג 1, במוח"],
+"CBT":["Cognitive Behavioral Therapy","טיפול קוגניטיבי־התנהגותי"],
+"CCT":["Computerized Cognitive Training","אימון קוגניטיבי ממוחשב"],
+"CES-D":["Center for Epidemiologic Studies Depression scale","שאלון לדיכאון"],
+"CFA":["Confirmatory Factor Analysis","ניתוח גורמים מאשש"],
+"ChAT":["Choline Acetyltransferase","האנזים שבונה אצטילכולין"],
+"ChR2":["Channelrhodopsin-2","תעלה רגישה לאור כחול שמעוררת נוירון"],
+"CNS":["Central Nervous System","מערכת העצבים המרכזית: המוח ומוח השדרה"],
+"CR":["Conditioned Response","תגובה מותנית"],
+"CS":["Conditioned Stimulus","גירוי מותנה"],
+"CSF":["Cerebrospinal Fluid","נוזל המוח והשדרה"],
+"CT":["Computed Tomography","טומוגרפיה ממוחשבת, צילום רנטגן בפרוסות"],
+"DBS":["Deep Brain Stimulation","גרייה מוחית עמוקה"],
+"DMS":["Delayed Matching to Sample","משימת התאמה לדוגמה אחרי השהיה (זיכרון חזותי)"],
+"DNA":["Deoxyribonucleic Acid","החומר התורשתי, שנמצא בכרומוזומים"],
+"DQ":["Developmental Quotient","מנת הרמה ההתפתחותית"],
+"DRD4":["Dopamine Receptor D4","גן של קולטן דופמין מסוג D4"],
+"DSM-5":["DSM, 5th edition","המהדורה החמישית של המדריך האמריקני לאבחון הפרעות נפשיות"],
+"DSM-IV":["DSM, 4th edition","המהדורה הרביעית של המדריך לאבחון הפרעות נפשיות"],
+"DSM-III":["DSM, 3rd edition","המהדורה השלישית של המדריך לאבחון הפרעות נפשיות"],
+"5-HT1A":["","קולטן סרוטונין מסוג 1A"],
+"5-HT3":["","קולטן סרוטונין מסוג 3, יונוטרופי"],
+"MAO-A":["Monoamine Oxidase A","מונואמין אוקסידאז מסוג A"],
+"MAO-B":["Monoamine Oxidase B","מונואמין אוקסידאז מסוג B"],
+"GPT-4":["Generative Pre-trained Transformer 4","מודל שפה של OpenAI"],
+"DSM":["Diagnostic and Statistical Manual of Mental Disorders","המדריך האמריקני לאבחון הפרעות נפשיות"],
+"DTI":["Diffusion Tensor Imaging","הדמיה של מסילות אקסונים לפי תנועת המים"],
+"EEG":["Electroencephalogram","רישום הפעילות החשמלית של המוח מהקרקפת"],
+"EPSP":["Excitatory Postsynaptic Potential","פוטנציאל פוסט־סינפטי מעורר"],
+"ERA":["English and Romanian Adoptees study","מחקר המאומצים מרומניה לאנגליה"],
+"ERP":["Event-Related Potential","פוטנציאל מעורר: תגובה חשמלית במוח לאירוע מסוים"],
+"FDG":["Fluorodeoxyglucose","גלוקוז רדיואקטיבי שמשמש בסריקת PET"],
+"FDR":["False Discovery Rate","תיקון סטטיסטי להשוואות מרובות"],
+"fMRI":["functional MRI","MRI תפקודי, מודד פעילות לפי רמת החמצן בדם"],
+"GABA":["Gamma-Aminobutyric Acid","גאבא, הנוירוטרנסמיטר המעכב העיקרי"],
+"GABAA":["","קולטן גאבא מסוג A, תעלת כלוריד"],
+"GAD":["Glutamic Acid Decarboxylase","האנזים שבונה גאבא מגלוטמט"],
+"GE":["General Electric","חברת ג'נרל אלקטריק"],
+"GLOBE":["Global Leadership and Organizational Behavior Effectiveness","מחקר בין־לאומי על מנהיגות ותרבות"],
+"GPS":["Global Positioning System","מערכת ניווט לווייני"],
+"HOME":["Home Observation for Measurement of the Environment","תצפית בבית למדידת הסביבה"],
+"IACUC":["Institutional Animal Care and Use Committee","ועדה מוסדית לפיקוח על מחקר בבעלי חיים"],
+"ICD":["International Classification of Diseases","הסיווג הבין־לאומי של מחלות"],
+"ICV":["Intracerebroventricular","מתן לתוך חדרי המוח"],
+"IM":["Intramuscular","הזרקה לתוך שריר"],
+"IP":["Intraperitoneal","הזרקה לחלל הבטן"],
+"IPSP":["Inhibitory Postsynaptic Potential","פוטנציאל פוסט־סינפטי מעכב"],
+"IQ":["Intelligence Quotient","מנת משכל"],
+"IRB":["Institutional Review Board","ועדת אתיקה מוסדית למחקר בבני אדם"],
+"IV":["Intravenous","הזרקה לווריד"],
+"LA":["Long-acting","שחרור ממושך"],
+"LLMs":["Large Language Models","מודלי שפה גדולים"],
+"LMX":["Leader-Member Exchange","תיאוריית חילופי מנהיג־עובד"],
+"LPC":["Least Preferred Coworker","שאלון העמית הפחות מועדף"],
+"LPD":["Letter Position Dyslexia","דיסלקסיית מיקום אותיות"],
+"MAO":["Monoamine Oxidase","מונואמין אוקסידאז, האנזים שמפרק מונואמינים"],
+"MBO":["Management by Objectives","ניהול לפי יעדים"],
+"MDMA":["","אקסטזי"],
+"MDS":["","סוללה ממוחשבת שנותנת מנות לקשב, זיכרון, זיכרון עבודה ותפקוד ניהולי"],
+"AQ":["Attention Quotient","מנת קשב"],
+"EFQ":["Executive Function Quotient","מנת התפקוד הניהולי"],
+"MEG":["Magnetoencephalography","מגנטו־אנצפלוגרפיה, מדידת השדות המגנטיים של המוח"],
+"MMQ":["Multifactorial Memory Questionnaire","שאלון זיכרון רב־גורמי"],
+"MMQ-C":["Multifactorial Memory Questionnaire - Contentment","שביעות רצון מהזיכרון"],
+"MMQ-S":["Multifactorial Memory Questionnaire - Strategy","שימוש באסטרטגיות זיכרון"],
+"MPTP":["","רעלן שהורס נוירונים דופמינרגיים"],
+"MQ":["Memory Quotient","מנת זיכרון כללית"],
+"MRI":["Magnetic Resonance Imaging","הדמיית תהודה מגנטית"],
+"mRNA":["messenger RNA","RNA שליח, העתק של גן שמשמש לבניית חלבון"],
+"NBAS":["Neonatal Behavioral Assessment Scale","סולם ברזלטון להערכת התנהגות יילודים"],
+"NCCP":["National Center for Children in Poverty","המרכז הלאומי לילדים בעוני"],
+"NE":["Norepinephrine","נוראפינפרין"],
+"NICHD":["National Institute of Child Health and Human Development","המכון הלאומי האמריקני לבריאות הילד"],
+"NMDA":["N-methyl-D-aspartate","סוג של קולטן גלוטמט שמעביר סידן"],
+"NpHR":["Halorhodopsin","נשא רגיש לאור צהוב שמעכב נוירון"],
+"OCD":["Obsessive-Compulsive Disorder","הפרעה טורדנית־כפייתית"],
+"OCPD":["Obsessive-Compulsive Personality Disorder","הפרעת אישיות טורדנית־כפייתית"],
+"OECD":["Organisation for Economic Co-operation and Development","הארגון לשיתוף פעולה ולפיתוח כלכלי"],
+"PAG":["Periaqueductal Gray","החומר האפור המרכזי"],
+"PBS":["Public Broadcasting Service","רשת השידור הציבורית האמריקנית"],
+"PCP":["Phencyclidine","פנציקלידין, ״אבק מלאכים״"],
+"PET":["Positron Emission Tomography","טומוגרפיה בפליטת פוזיטרונים"],
+"PHA-L":["Phaseolus vulgaris leucoagglutinin","חומר לסימון קדומני של אקסונים"],
+"PNS":["Peripheral Nervous System","מערכת העצבים ההיקפית"],
+"PSD":["Parental Screen Distraction","הסחת מסך הורית"],
+"RAVLT":["Rey Auditory Verbal Learning Test","מבחן הלמידה המילולית של ריי"],
+"REM":["Rapid Eye Movement","שנת חלומות, שבה העיניים זזות מהר"],
+"RNA":["Ribonucleic Acid","חומצה ריבונוקלאית"],
+"RQ1":["Research Question 1","שאלת המחקר הראשונה"],
+"RQ2":["Research Question 2","שאלת המחקר השנייה"],
+"RQ3":["Research Question 3","שאלת המחקר השלישית"],
+"RQ4":["Research Question 4","שאלת המחקר הרביעית"],
+"RVP":["Rapid Visual Information Processing","משימת קשב מתמשך"],
+"SAT":["Separation Anxiety Test","מבחן חרדת הפרידה"],
+"SC":["Subcutaneous","הזרקה מתחת לעור"],
+"SES":["Socioeconomic Status","מעמד סוציו־אקונומי"],
+"SfN":["Society for Neuroscience","העמותה למדע העצב"],
+"SLT":["Situational Leadership Theory","תיאוריית המנהיגות המצבית"],
+"SMC":["Subjective Memory Complaints","תלונות זיכרון סובייקטיביות"],
+"SQUID":["Superconducting Quantum Interference Device","גלאי רגיש במיוחד לשדות מגנטיים"],
+"SR":["Slow Release","שחרור איטי"],
+"SSP":["Spatial Span","משימת טווח זיכרון מרחבי"],
+"SSRI":["Selective Serotonin Reuptake Inhibitor","מעכב סלקטיבי של קליטה חוזרת של סרוטונין"],
+"SSS":["Stanford Sleepiness Scale","סולם הישנוניות של סטנפורד, ישנוניות ברגע"],
+"STAI-S":["State-Trait Anxiety Inventory - State","שאלון חרדת מצב"],
+"SVZ":["Subventricular Zone","האזור התת־חדרי"],
+"THC":["Tetrahydrocannabinol","החומר הפעיל בקנאביס"],
+"THCCOOH":["","תוצר הפירוק של THC שנמדד בבדיקה"],
+"TMN":["Tuberomammillary Nucleus","גרעין הפקעת הדדי"],
+"TMS":["Transcranial Magnetic Stimulation","גרייה מגנטית חוצת גולגולת"],
+"UCR":["Unconditioned Response","תגובה לא מותנית"],
+"UCS":["Unconditioned Stimulus","גירוי לא מותנה"],
+"VMH":["Ventromedial Hypothalamus","ההיפותלמוס הגחוני־מדיאלי"],
+"VRM":["Verbal Recognition Memory","זיכרון זיהוי מילולי"],
+"VTA":["Ventral Tegmental Area","אזור הטגמנטום הגחוני"],
+"VZ":["Ventricular Zone","האזור החדרי"],
+"WMQ":["Working Memory Quotient","מנת זיכרון העבודה"],
+"5-HT":["5-hydroxytryptamine","סרוטונין"],
+"2-DG":["2-deoxyglucose","גלוקוז מסומן שנקלט ולא מתפרק"],
+"L-DOPA":["","מולקולת־הקדם של דופמין"],
+"6-OHDA":["6-hydroxydopamine","רעלן שהורס נוירונים דופמינרגיים ונוראדרנרגיים"]
+};
+const ACR_RE=new RegExp("(?<![A-Za-z0-9])(?<![A-Za-z0-9]-)("+Object.keys(ACR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[-]/g,"\\-")).join("|")+")(?![A-Za-z0-9])(?!-[A-Za-z0-9])","g");
+const acrText=k=>{const [en,he]=ACR[k];return en?`${he}; <bdi dir="ltr">${en}</bdi>`:he};
+function acrExpand(html){
+  const plain=html.replace(/<[^>]+>/g," ");const seen=new Set();
+  for(const k of Object.keys(ACR)){const [en,he]=ACR[k];if((he&&plain.includes(he))||(en&&plain.toLowerCase().includes(en.toLowerCase())))seen.add(k)}
+  let inSvg=0;
+  return html.split(/(<svg[\s\S]*?<\/svg>|<[^>]+>)/).map(p=>{if(p.startsWith("<"))return p;
+    return p.replace(ACR_RE,(m,k,off,str)=>{if(seen.has(k))return m;seen.add(k);
+      const before=str.slice(0,off),inP=before.lastIndexOf("(")>before.lastIndexOf(")");
+      return inP?`<bdi class="ak">${m}</bdi>: ${acrText(k)}`:`<bdi class="ak">${m}</bdi> <span class="acr">(${acrText(k)})</span>`})}).join("");
+}
+function acrNote(...texts){const s=texts.join(" "),f=new Set();let m;ACR_RE.lastIndex=0;while((m=ACR_RE.exec(s)))f.add(m[1]);
+  return f.size?`<div class="acrnote"><b>ראשי תיבות:</b> ${[...f].map(k=>`<bdi class="ak">${k}</bdi> = ${acrText(k)}`).join(" · ")}</div>`:""}
+const tbl=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(x=>`<tr>${x.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join("")}</tr>`).join("")}</table>`;
+const F=(f,h)=>`<div style="border:1.5px solid var(--stat);border-radius:14px;padding:.6em .9em;margin:.8em 0;background:color-mix(in srgb,var(--stat) 8%,transparent)"><div style="font-size:.8em;font-weight:700;color:var(--stat)">נוסחה</div><p dir="ltr" style="text-align:center;font-weight:700;font-size:1.08em;margin:.3em 0 .45em">${f}</p><p style="margin:0">${h}</p></div>`;
+const L=t=>`<bdi dir="ltr">${t}</bdi>`;
+const T=[
+ {id:"t1",icon:"target",title:"ממוצע",blocks:[
+  {h:"שלוש דרכים לחשב",html:`${def("על מה הנושא",`המדד הנפוץ ביותר, בשלוש צורות הנתונים.<br><b>מה נלמד כאן:</b> ממוצע ברשימה, בטבלה ובמחלקות · התכונות שלו`)}${sl("מצגת סטטיסטיקה תיאורית, שקפים 38-47")}${F("X̄ = ΣXᵢ ÷ n<br>X̄ = ΣXᵢ·fᵢ ÷ n","רשימה: מחברים ומחלקים. טבלה: כל ערך כפול השכיחות שלו. במחלקות: X הוא <b>אמצע המחלקה</b>.")}${tbl(["צורה","דוגמה","חישוב"],[["רשימה",L("6, 8, 10, 12"),L("36 ÷ 4 = 9")],["טבלה בדידה","ילדים 0-4 עם שכיחויות "+L("3, 5, 7, 4, 1"),L("(0 + 5 + 14 + 12 + 4) ÷ 20 = 1.75")],["מחלקות",L("0-10, 10-20, 20-30")+" עם "+L("4, 10, 6")+"; אמצעים "+L("5, 15, 25"),L("(20 + 150 + 150) ÷ 20 = 16")]])}`},
+  {h:"תכונות הממוצע",html:`<ul><li>לא חייב להיות אחד מהערכים (1.75 ילדים).</li><li>תמיד בתוך הטווח, בין הקטן לגדול.</li><li><b>מושפע מכל הערכים, ובמיוחד מערכים קיצוניים.</b></li><li>מוסיפים ערך קטן מהממוצע ← הממוצע יורד. גדול ממנו ← עולה. שווה לו ← לא משתנה.</li><li><b>סכום הסטיות מהממוצע תמיד 0:</b> ${L("Σ(Xᵢ − X̄) = 0")}.</li><li>אי אפשר לחשב אותו כשיש מחלקה פתוחה (כמו ״40 ומעלה״), כי אין לה אמצע.</li></ul>${ex("ברשימה "+L("6, 8, 10, 12")+" (ממוצע 9) הסטיות הן "+L("−3, −1, 1, 3")+", והסכום שלהן 0.")}`}]},
+ {id:"t2",icon:"split",title:"חציון",blocks:[
+  {h:"רשימה וטבלה בדידה",html:`${def("על מה הנושא",`הערך שבאמצע: חצי מהתצפיות מתחתיו וחצי מעליו.<br><b>מה נלמד כאן:</b> חציון ברשימה, בטבלה ובמחלקות · למה הוא כמעט לא מושפע מקיצוניים`)}${sl("מצגת סטטיסטיקה תיאורית, שקפים 48-62")}${F("Med = X₍ₙ₊₁₎⁄₂<br>Med = (Xₙ⁄₂ + Xₙ⁄₂₊₁) ÷ 2","קודם מסדרים מהקטן לגדול. כש־n אי־זוגי לוקחים את האיבר האמצעי (הנוסחה העליונה), וכש־n זוגי את ממוצע שני האמצעיים (התחתונה).")}${tbl(["מקרה","נתונים","חציון"],[["n = 5",L("5, 6, 7.5, 11, 25"),"האיבר השלישי: 7.5"],["n = 6",L("2, 4, 4, 5, 7, 8"),L("(4 + 5) ÷ 2 = 4.5")]])}<p><b>בטבלה בדידה</b> מוסיפים עמודת שכיחות מצטברת F ומחפשים בה את המיקום. בטבלת הילדים (n = 20) מחפשים את האיברים ה־10 וה־11. השכיחויות המצטברות הן ${L("3, 8, 15, 19, 20")}, ושני המיקומים נופלים אצל X = 2, ולכן <b>Med = 2</b>.</p>`},
+  {h:"מחלקות, ותכונות החציון",html:`${F("Med = L + (C ÷ f) · (n/2 − F⁻¹)","מוצאים את המחלקה הראשונה שבה "+L("F ≥ n/2")+". L = הגבול התחתון שלה, C = הרוחב, f = השכיחות בה, F⁻¹ = המצטברת של המחלקה שלפניה.")}${ex("מחלקות "+L("0-10, 10-20, 20-30")+" עם "+L("4, 10, 6")+" תצפיות. n/2 = 10, והמחלקה היא 10-20.")}<p>${L("Med = 10 + (10 ÷ 10) · (10 − 4) = 16")}</p><p><b>תכונות:</b></p><ul><li>מבוסס על <b>מיקום</b>, לא על הערכים עצמם, ולכן כמעט לא מושפע מערכים קיצוניים.</li><li>בדוגמה מהמצגת: אם השכר 5 עולה ל־100, החציון זז רק מ־7.5 ל־11, והממוצע קופץ.</li><li>מוסיפים שני ערכים, אחד מתחת לחציון ואחד מעליו ← החציון לא משתנה.</li><li>אפשר לחשב אותו גם כשיש מחלקה פתוחה.</li></ul>`}]},
+ {id:"t3",icon:"chart",title:"שכיח, ומה צורת ההתפלגות אומרת על המדדים",blocks:[
+  {h:"שכיח",html:`${def("על מה הנושא",`המדד היחיד שמתאים גם למשתנה שמי, והקשר בין שלושת המדדים לצורה.<br><b>מה נלמד כאן:</b> שכיח בשלוש צורות · הסדר בין ממוצע, חציון ושכיח`)}${sl("מצגת סטטיסטיקה תיאורית, שקפים 63-77")}${tbl(["צורה","איך מוצאים"],[["רשימה","הערך שמופיע הכי הרבה פעמים. יכולים להיות שניים או יותר"],["טבלה בדידה","הערך עם השכיחות f הגבוהה ביותר"],["מחלקות","המחלקה עם <b>הצפיפות</b> הגבוהה (d = f ÷ C). ברוחב שווה מספיק להסתכל על f"]])}${rem("כל השכיחויות שוות ← <b>אין שכיח</b> (התפלגות אחידה). השכיח מתאים לכל סוגי המשתנים, ובמיוחד לאיכותיים, ולא מושפע מערכים קיצוניים.")}`},
+  {h:"צורה וסדר המדדים",html:`${fig("skew111","הממוצע ״נמשך״ לכיוון הזנב")}${tbl(["צורה","סדר המדדים"],[["סימטרית חד־שיאית","ממוצע = חציון = שכיח"],["מזדנבת לימין","שכיח < חציון < ממוצע"],["מזדנבת לשמאל","ממוצע < חציון < שכיח"],["דו־שיאית סימטרית","ממוצע = חציון, ושני שכיחים במרחק שווה ממנו"],["אחידה","ממוצע = חציון, אין שכיח"]])}${rem("כיוון ההפוך לא בהכרח נכון: ממוצע שווה לחציון <b>לא</b> מוכיח שההתפלגות סימטרית. במצגת יש דוגמה של חמש משפחות עם התפלגות לא סימטרית, וממוצע וחציון ששניהם 3.")}<p><b>מתי מעדיפים מה:</b> ממוצע להתפלגות סימטרית · חציון להתפלגות מזדנבת · שכיח למשתנה איכותי או לדו־שיאית.</p>`}]},
+ {id:"t4",icon:"data",title:"רבעונים ומאונים",blocks:[
+  {h:"ברשימה",html:`${def("על מה הנושא",`מדדי מיקום: עד איזה ערך נמצאים 25%, 75% או כל אחוז אחר.<br><b>מה נלמד כאן:</b> רבעונים ברשימה, בטבלה ובמחלקות · מאונים`)}${sl("מצגת סטטיסטיקה תיאורית, רבעונים ומאונים")}<p>רבעונים מחלקים את הנתונים לארבעה חלקים שווים: <b>Q₁</b> (25% מתחתיו), <b>Q₂</b> = החציון, <b>Q₃</b> (75% מתחתיו).</p><p><b>ברשימה</b> (כמו במצגת): החציון מחלק לחצי תחתון וחצי עליון. Q₁ הוא החציון של החצי התחתון, ו־Q₃ של העליון.</p>${fig("halves111","תשעה ערכים מסודרים")}${ex("שמונה ערכים: "+L("3, 5, 6, 9, 11, 14, 16, 20")+". החציון 10; החצי התחתון "+L("3, 5, 6, 9")+" והעליון "+L("11, 14, 16, 20")+".")}<p>${L("Q₁ = (5 + 6) ÷ 2 = 5.5")}<br>${L("Q₃ = (14 + 16) ÷ 2 = 15")}</p>`},
+  {h:"בטבלה ובמחלקות",html:`${F("n·i ÷ 4<br>n·α ÷ 100","העליונה: המיקום של רבעון i. התחתונה: המיקום של מאון α. בטבלה בדידה מחפשים את המיקום בעמודת F, ועוברים לעמודת X.")}${ex("טבלת הילדים (n = 20, F = "+L("3, 8, 15, 19, 20")+"):")}${tbl(["מדד","מיקום","בעמודת F","ערך"],[["Q₁","5","בין 3 ל־8","1"],["Q₃","15","בדיוק 15","2"],["P₉₀","18","בין 15 ל־19","3"]])}${F("Qᵢ = L + (C ÷ f) · (n·i/4 − F⁻¹)<br>P_α% = L + (C ÷ f) · (n·α/100 − F⁻¹)","במחלקות: אותה שיטה כמו בחציון, עם מיקום אחר.")}${ex("מחלקות "+L("0-10, 10-20, 20-30")+" עם "+L("4, 10, 6")+":")}<p>${L("Q₁: 5 → 10 + 1·(5 − 4) = 11")}<br>${L("Q₃: 15 → 20 + (10/6)·(15 − 14) ≈ 21.67")}<br>${L("P₉₀: 18 → 20 + (10/6)·(18 − 14) ≈ 26.67")}</p>${rem("איך קוראים את התוצאה: ״P₉₀ = 26.67״ אומר ש־90% מהתצפיות קטנות או שוות ל־26.67.")}`}]}
+];
+const Q={"e1": {"t": "t1", "v": [{"q": "מה תמיד שווה לאפס?", "a": "סכום הסטיות מהממוצע", "w": ["סכום הסטיות מהחציון", "הממוצע פחות השכיח", "סכום השכיחויות"], "e": "Σ(X − X̄) = 0."}, {"q": "ממוצע 5 ערכים הוא 8. מוסיפים ערך 8. מה יקרה לממוצע?", "a": "לא ישתנה", "w": ["יעלה מעט", "ירד מעט", "יוכפל"], "e": "ערך ששווה לממוצע לא משנה אותו."}]}, "e2": {"t": "t1", "v": [{"q": "ילדים: X = 0, 1, 2, 3, 4 עם שכיחויות 3, 5, 7, 4, 1. מהו הממוצע?", "a": "1.75", "w": ["2.00", "1.50", "2.25"], "e": "35 ÷ 20."}, {"q": "במחלקות, איזה X מציבים בנוסחת הממוצע?", "a": "אמצע המחלקה", "w": ["הגבול התחתון", "הגבול העליון", "רוחב המחלקה"], "e": "נציג המחלקה = האמצע."}]}, "e3": {"t": "t2", "v": [{"q": "רשימה 3, 9, 4, 12, 7. מהו החציון?", "a": "7", "w": ["9", "4", "8"], "e": "מסדרים: 3, 4, 7, 9, 12."}, {"q": "רשימה 2, 5, 6, 10. מהו החציון?", "a": "5.5", "w": ["6.0", "5.0", "5.75"], "e": "(5 + 6) ÷ 2."}]}, "e4": {"t": "t2", "v": [{"q": "ילדים: X = 0, 1, 2, 3, 4 עם שכיחויות 3, 5, 7, 4, 1. מהו החציון?", "a": "2", "w": ["1", "1.75", "3"], "e": "המיקומים 10 ו־11 נופלים ב־X = 2."}, {"q": "איזה מדד כמעט לא מושפע מערך קיצוני אחד?", "a": "החציון", "w": ["הממוצע", "הטווח", "השונות"], "e": "החציון תלוי במיקום."}]}, "e5": {"t": "t3", "v": [{"q": "בהתפלגות מזדנבת לימין, מה הסדר?", "a": "שכיח < חציון < ממוצע", "w": ["ממוצע < חציון < שכיח", "כולם שווים", "חציון < שכיח < ממוצע"], "e": "הממוצע נמשך לזנב הימני."}, {"q": "לאיזה משתנה מתאים רק השכיח?", "a": "שמי", "w": ["רציף", "בדיד", "סדר"], "e": "אי אפשר לחשב ממוצע או חציון של עיר."}]}, "e6": {"t": "t4", "v": [{"q": "מה אומר Q₁ = 40?", "a": "25% מהתצפיות עד 40", "w": ["40% מהתצפיות עד 25", "75% מעל 25", "החציון הוא 40"], "e": "הרבעון הראשון = 25%."}, {"q": "ילדים: X = 0, 1, 2, 3, 4 עם שכיחויות 3, 5, 7, 4, 1. מהו Q₃?", "a": "2", "w": ["3", "1", "2.5"], "e": "מיקום 15; F מגיע ל־15 ב־X = 2."}]}, "e7": {"t": "t3", "v": [{"q": "בהתפלגות סימטרית חד־שיאית:", "a": "ממוצע = חציון = שכיח", "w": ["ממוצע > חציון > שכיח", "אין שכיח בכלל", "שכיח > חציון > ממוצע"], "e": "הכול מתלכד במרכז."}, {"q": "כל השכיחויות בטבלה שוות. מה השכיח?", "a": "אין שכיח", "w": ["הערך האמצעי", "הערך הראשון", "כל הערכים"], "e": "התפלגות אחידה."}]}, "e8": {"t": "t4", "v": [{"q": "מהו Q₂?", "a": "החציון", "w": ["הממוצע", "השכיח", "הטווח"], "e": "50% מתחתיו."}, {"q": "מה אומר P₈₀ = 70?", "a": "80% מהתצפיות עד 70", "w": ["70% מהתצפיות עד 80", "20% עד 70", "הממוצע 70"], "e": "מאון 80."}]}};
+const H={"h1": {"t": "t1", "v": [{"q": "שכר 5 עובדים: 5, 6, 7.5, 11, 25 אלף. מה הממוצע?", "a": "10.9", "w": ["7.50", "11.0", "9.10"], "e": "54.5 ÷ 5."}]}, "h2": {"t": "t1", "v": [{"q": "מחלקות 0-10, 10-20, 20-30 עם 4, 10, 6 תצפיות. מהו הממוצע?", "a": "16", "w": ["15", "20", "14"], "e": "(5·4 + 15·10 + 25·6) ÷ 20."}]}, "h3": {"t": "t1", "v": [{"q": "ממוצע ציוני 10 סטודנטים 80. מצטרף סטודנט עם 58. מה הממוצע החדש?", "a": "78", "w": ["79", "69", "80"], "e": "(800 + 58) ÷ 11."}]}, "h4": {"t": "t1", "v": [{"q": "מחלקה אחרונה: ״60 ומעלה״. איזה מדד אי אפשר לחשב?", "a": "הממוצע", "w": ["החציון", "השכיח", "הרבעון הראשון"], "e": "אין אמצע למחלקה פתוחה."}]}, "h5": {"t": "t2", "v": [{"q": "שכר 5 עובדים: 5, 6, 7.5, 11, 25. שכר של 5 עולה ל־100. מה החציון החדש?", "a": "11", "w": ["7.5", "25", "6"], "e": "מסדרים: 6, 7.5, 11, 25, 100."}]}, "h6": {"t": "t2", "v": [{"q": "שכר 5 עובדים: 5, 6, 7.5, 11, 25. מצטרפים שני עובדים עם 5 ו־12. מה קורה לחציון?", "a": "לא משתנה", "w": ["עולה", "יורד", "הופך ל־9.25"], "e": "אחד מתחת ואחד מעל: היחס נשמר."}]}, "h7": {"t": "t2", "v": [{"q": "מחלקות 0-20 (5), 20-40 (15), 40-60 (10). מהו החציון?", "a": "33.33", "w": ["30.00", "40.00", "26.67"], "e": "n/2 = 15 במחלקה 20-40: 20 + (20/15)·(15 − 5)."}]}, "h8": {"t": "t2", "v": [{"q": "מחלקות 0-20 (5), 20-40 (15), 40-60 (10). באיזו מחלקה החציון?", "a": "20-40", "w": ["0-20", "40-60", "בגבול 40"], "e": "F: 5, 20, 30. הראשונה עם F ≥ 15."}]}, "h9": {"t": "t3", "v": [{"q": "מחלקות 0-5 (10), 5-15 (12), 15-20 (4). מהי המחלקה השכיחה?", "a": "0-5", "w": ["5-15", "15-20", "אין שכיח"], "e": "צפיפויות: 2, 1.2, 0.8."}]}, "h10": {"t": "t3", "v": [{"q": "ממוצע 12, חציון 10, שכיח 8. מה צורת ההתפלגות?", "a": "מזדנבת לימין", "w": ["מזדנבת לשמאל", "סימטרית", "אחידה"], "e": "שכיח < חציון < ממוצע."}]}, "h11": {"t": "t3", "v": [{"q": "בהתפלגות מסוימת הממוצע שווה לחציון. מה אפשר לקבוע בוודאות?", "a": "לא בטוח שהיא סימטרית", "w": ["היא בוודאות סימטרית", "היא בוודאות פעמון", "בוודאות אין לה שכיח"], "e": "שוויון לא מוכיח סימטריה (דוגמת המצגת)."}]}, "h12": {"t": "t3", "v": [{"q": "ציוני מבחן קל: רוב הסטודנטים קיבלו ציון גבוה. איזה מדד הכי גבוה?", "a": "השכיח", "w": ["הממוצע", "החציון", "כולם שווים"], "e": "מזדנבת לשמאל: ממוצע < חציון < שכיח."}]}, "h13": {"t": "t4", "v": [{"q": "רשימה 4, 7, 8, 10, 12, 15, 18, 20, 25. מהו Q₁?", "a": "8", "w": ["7", "7.5", "10"], "e": "חצי תחתון (כולל החציון): 4, 7, 8, 10, 12."}]}, "h14": {"t": "t4", "v": [{"q": "רשימה 3, 5, 6, 9, 11, 14, 16, 20. מהו Q₃?", "a": "15", "w": ["14", "16", "13.5"], "e": "חצי עליון: 11, 14, 16, 20."}]}, "h15": {"t": "t4", "v": [{"q": "מחלקות 0-10 (4), 10-20 (10), 20-30 (6). מהו P₉₀?", "a": "26.67", "w": ["27.00", "25.00", "28.33"], "e": "מיקום 18: 20 + (10/6)·4."}]}, "h16": {"t": "t4", "v": [{"q": "n = 200. באיזה מיקום מחפשים את P₃₀?", "a": "60", "w": ["30", "140", "70"], "e": "200 · 30 ÷ 100."}]}};
+const SUM=`<h2>סיכום: מדדי מרכז ומיקום</h2>
+<h3>ממוצע</h3><ul><li><b>ΣX ÷ n</b> · בטבלה <b>ΣX·f ÷ n</b> (במחלקות: אמצע המחלקה).</li><li>מושפע מקיצוניים · סכום הסטיות ממנו 0 · לא מחושב במחלקה פתוחה.</li></ul>
+<h3>חציון</h3><ul><li>מסדרים: אי־זוגי ← האמצעי, זוגי ← ממוצע שני האמצעיים · טבלה: לפי F.</li><li>מחלקות: <b>L + (C/f)(n/2 − F⁻¹)</b> · כמעט לא מושפע מקיצוניים.</li></ul>
+<h3>שכיח</h3><ul><li>הערך הנפוץ; במחלקות לפי הצפיפות · יכולים להיות כמה, או אף אחד.</li></ul>
+<h3>צורה</h3><ul><li>סימטרית: הכול שווה · מזדנבת לימין: שכיח < חציון < ממוצע · לשמאל: ממוצע < חציון < שכיח.</li><li>ממוצע = חציון לא מוכיח סימטריה.</li></ul>
+<h3>רבעונים ומאונים</h3><ul><li>רשימה: חציון של כל חצי (אי־זוגי: החציון בשני החצאים).</li><li>טבלה: מיקום <b>n·i/4</b> או <b>n·α/100</b> ב־F · מחלקות: <b>L + (C/f)(מיקום − F⁻¹)</b>.</li></ul>`;
+Object.assign(I,{
+ headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="1.8"/><rect x="16.5" y="14" width="5" height="7" rx="1.8"/>',
+ play:'<path d="M8 5.5v13l11-6.5z"/>',
+ book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 0 4 21.5zM20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
+ arrowL:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ arrowR:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+ cards:'<rect x="7" y="3" width="13" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/>',
+ flip:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>'
+});
+I.map='<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M9.6 10.2L6 6.4M14.4 10.2L18 6.4M9.6 13.8L6 17.6M14.4 13.8L18 17.6"/>';
+if(typeof H!=="undefined")for(const k in H)Q[k]=Object.assign({},H[k],{lv:2});
+const isH=id=>Q[id].lv===2;
+for(const t of T){t.qids=Object.keys(Q).filter(k=>Q[k].t===t.id&&!isH(k));t.hids=Object.keys(Q).filter(k=>Q[k].t===t.id&&isH(k))}
+const HAS_H=T.some(t=>t.hids.length);
+const KEY=CONFIG.key;
+let S={q:{},read:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.q) S=s;}catch(e){}
+S.pos=S.pos||{};S.done=S.done||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const st=id=>S.q[id]||(S.q[id]={n:0,c:0,w:0,t:0,lv:-1});
+const mastered=id=>(S.q[id]?.c||0)>=2;
+const topicStarted=t=>S.read[t.id]||S.pos[t.id]!=null||t.qids.some(id=>S.q[id]&&S.q[id].n);
+const allIds=Object.keys(Q).filter(id=>!isH(id));
+const rnd=t=>S.done[t.id]?(S.done[t.id].k||1)+1:1;
+const hardOn=t=>rnd(t)>1&&t.hids.length>0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pickVariant=id=>{const s=st(id),n=Q[id].v.length;return n>1?(s.lv+1)%n:0};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const color=t=>`var(--${t.id})`;
+const app=document.getElementById("app");
+const LET=["א","ב","ג","ד","ה"];
+const strength=t=>Math.round(100*t.qids.filter(id=>S.q[id]&&S.q[id].n&&S.q[id].c>0).length/t.qids.length);
+const COURSE=window.COURSE_ID||"mgmt",COURSE_NAME=window.COURSE_NAME||"";
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* render with a direction-aware entrance: "fwd" = next (enters from the left in RTL), "back" = previous, "up" = new screen */
+function show(html,dir="up"){
+  app.innerHTML=html;
+  const v=app.firstElementChild;if(v)v.classList.add("enter",dir);
+  scrollTo({top:0,behavior:"instant"});
+}
+/* animate a ring and a number from 0 to their value */
+function countUp(root){
+  root.querySelectorAll("[data-count]").forEach(el=>{
+    const to=+el.dataset.count,suf=el.dataset.suffix||"",tot=el.dataset.total;
+    if(REDUCED){el.textContent=to+suf;return}
+    const t0=performance.now(),d=900;
+    const f=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf+(tot?"/"+tot:"");if(k<1)requestAnimationFrame(f)};
+    requestAnimationFrame(f);
+  });
+  root.querySelectorAll(".ring[data-p]").forEach(r=>{requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.setProperty("--p",r.dataset.p)))});
+}
+const ring=(p,label)=>`<div class="ring" data-p="${p}" style="--p:${REDUCED?p:0}"><span>${label}</span></div>`;
+
+function qCard(id,onDone,label){
+  const vi=pickVariant(id),v=Q[id].v[vi],opts=shuffle([v.a,...v.w]);
+  const box=document.createElement("div");box.className="q";
+  box.innerHTML=(label?`<span class="eyebrow">${label}</span>`:"")+`<div class="qtext">${esc(v.q)}</div>${acrNote(v.q,v.a,...v.w)}<div class="opts"></div>`;
+  const wrap=box.querySelector(".opts");
+  opts.forEach((o,k)=>{const b=document.createElement("button");b.className="opt";b.style.setProperty("--i",k);b.dataset.a=o===v.a?"1":"";
+    b.innerHTML=`<span class="k">${LET[k]}</span><span class="ot">${esc(o)}</span>`;
+    b.onclick=()=>{const ok=o===v.a,s=st(id);s.n++;s.t=Date.now();s.lv=vi;ok?s.c++:(s.c=0,s.w++);save();
+      box.classList.add("answered");
+      wrap.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.a){x.classList.add("right");x.querySelector(".k").innerHTML=ic("check")}});
+      if(!ok){b.classList.add("wrong");b.querySelector(".k").innerHTML=ic("x")}
+      const fb=document.createElement("div");fb.className="fb "+(ok?"ok":"no");
+      fb.innerHTML=`<div class="fbi"><strong>${ok?"נכון":"לא בדיוק"}</strong><p>${esc(v.e)}</p></div>`;box.appendChild(fb);
+      const nx=document.createElement("button");nx.className="primary next";nx.innerHTML=`<span>המשך</span>${ic("arrowL")}`;
+      nx.onclick=()=>onDone(ok);box.appendChild(nx);nx.focus({preventScroll:true});setTimeout(()=>nx.scrollIntoView({block:"nearest",behavior:REDUCED?"auto":"smooth"}),120);
+    };wrap.appendChild(b)});
+  return box;
+}
+
+function resumeTarget(){
+  if(S.at&&T[S.at.ti])return S.at;
+  const i=T.findIndex(t=>!S.done[t.id]);return i<0?null:{ti:i,bi:S.pos[T[i].id]||0};
+}
+
+function home(dir="up"){
+  document.body.style.removeProperty("--c");if(S.at){}
+  const started=T.filter(topicStarted);
+  const total=Math.round(T.reduce((a,t)=>a+strength(t)*t.qids.length,0)/allIds.length);
+  const weak=allIds.filter(id=>S.q[id]&&S.q[id].n&&!mastered(id)).length;
+  const r=resumeTarget(),rt=r?T[r.ti]:null;
+  const resumeLabel=!started.length?"להתחיל ללמוד":r?`להמשיך: נושא ${r.ti+1}`:"לחזור על החומר";
+  const examN=Math.min(allIds.length,Math.max(15,Math.min(20,T.length*3)));
+  const tools=[
+    MAPSET.length?{id:"map",i:"map",t:"מפת חשיבה",d:MAPSET.length>1?`${MAPSET.length} מפות · כל החומר במבט אחד`:`${MAPSET[0].title} · כל החלקים במבט אחד`}:null,
+    DECK.length?{id:"crd",i:"cards",t:"כרטיסיות לימוד",d:`${DECK.length} מושגים מרכזיים · הופכים ובודקים את עצמכם`}:null,
+    typeof SUM!=="undefined"?{id:"sum",i:"doc",t:CONFIG.sumT||"סיכום הקריאה",d:CONFIG.sumD||"כל החומר בעמוד אחד, לקריאה לפני השיעור"}:null,
+    CONFIG.podcast?{id:"pod",i:"headphones",t:"פודקאסט",d:`${CONFIG.podcast.min?CONFIG.podcast.min+" דקות · ":""}לשמיעה בדרך`}:null,
+    {id:"exm",i:"grad",t:"מבחן מסכם",d:`${examN} שאלות עם ציון${S.exam?` · אחרון: ${S.exam.pct}`:""}`},
+    {id:"rev",i:"cycle",t:"חזרה מהירה",d:started.length?"12 שאלות ממה שכדאי לחזק":"נפתח אחרי הנושא הראשון",off:!started.length},
+    {id:"wk",i:"target",t:"נושאים לחיזוק",d:started.length?"מהחלש לחזק, לפי התשובות שלך":"נפתח אחרי הנושא הראשון",off:!started.length}
+  ].filter(Boolean);
+  show(`<div class="mod-home">
+   <nav class="crumbs"><a href="../#${CONFIG.slides?"s-":""}${COURSE}">${COURSE_NAME}</a><span aria-hidden="true">/</span><span>${CONFIG.he||CONFIG.title}</span></nav>
+   <section class="mhero" style="--c:var(--accent)">
+    <div class="mhero-art">${FIG[CONFIG.cover]()}</div>
+    <div class="mhero-body">
+     <span class="eyebrow">${CONFIG.eyebrow}</span>
+     ${CONFIG.badge?`<span class="badge">${CONFIG.badge}</span>`:""}
+     <h1><span class="h1pre">${CONFIG.pre||"לומדת חובת קריאה"}</span>${CONFIG.en?`<span dir="ltr" lang="en" class="entitle">${CONFIG.title}</span>`:CONFIG.title}</h1>
+     ${CONFIG.en&&CONFIG.he?`<p class="hetitle">${CONFIG.he}</p>`:""}
+     ${CONFIG.cite?`<p class="cite" dir="ltr">${CONFIG.cite}</p>`:""}
+     ${CONFIG.about?`<p class="about">${CONFIG.about}</p>`:""}
+    </div>
+   </section>
+   <section class="progress-panel">
+    ${ring(total,`<b data-count="${total}" data-suffix="%">${REDUCED?total+"%":"0%"}</b>`)}
+    <div class="pp-text"><b>${total===0&&!started.length?"עוד לא התחלת":total>=80?"אתה שולט בחומר":`התקדמת ב־${total}% מהשאלות`}</b><span>${weak?`${weak} שאלות מחכות לחיזוק`:`${T.length} נושאים · ${allIds.length} שאלות`}</span></div>
+    <button class="primary big-cta" id="go"><span>${resumeLabel}</span>${ic("arrowL")}</button>
+   </section>
+   <section class="tools" aria-label="כלי הלומדה">${tools.map((x,k)=>`<button class="tool" id="${x.id}" style="--i:${k}" ${x.off?"disabled":""}><span class="ti">${ic(x.i)}</span><span class="tt"><b>${x.t}</b><small>${x.d}</small></span></button>`).join("")}</section>
+   ${CONFIG.podcast?`<section id="podbox" class="podbox" hidden><div class="pod-head"><span class="ti">${ic("headphones")}</span><div><b>פודקאסט: ${CONFIG.he||CONFIG.title}</b><small>נוצר ב־Gemini Notebook מקריאת החובה. כמו כל סיכום אוטומטי הוא עלול לטעות, והקריאה עצמה קובעת.</small></div></div><div class="podframe"></div></section>`:""}
+   <section class="topics"><div class="sec-h"><h2>נושאי הלומדה</h2><span>${T.length} נושאים</span></div><ol class="tlist" id="list"></ol></section>
+   <footer class="foot"><span>${CONFIG.note}</span><button class="ghost" id="reset">איפוס התקדמות</button></footer>
+  </div>`,dir);
+  const list=app.querySelector("#list");
+  T.forEach((t,i)=>{const p=strength(t),pos=S.pos[t.id],dn=S.done[t.id],li=document.createElement("li"),b=document.createElement("button");
+    b.className="trow-btn"+(dn?" done":"");b.style.setProperty("--c",color(t));b.style.setProperty("--i",i);
+    const status=dn?`הושלם · מבחן ${dn.r}/${dn.n}${t.hids.length?" · הבא: סבב "+rnd(t):""}`:pos!=null?`באמצע · קטע ${pos+1} מתוך ${t.blocks.length}`:S.read[t.id]?"נקרא":topicStarted(t)?"בתהליך":"לא התחלת";
+    b.innerHTML=`<span class="tn">${dn?ic("check"):i+1}</span><span class="tb"><b>${t.title}</b><small>${status}</small></span><span class="tm"><span class="bar"><i style="width:${dn&&!p?100*dn.r/dn.n:p}%"></i></span><small>${t.blocks.length} קטעים</small></span>`;
+    b.onclick=()=>topic(i,pos!=null?pos:0,"fwd");li.appendChild(b);list.appendChild(li)});
+  app.querySelector("#go").onclick=()=>{if(!started.length)return topic(0,0,"fwd");if(r){if(r.quiz)return quiz(r.ti);return topic(r.ti,Math.min(r.bi||0,T[r.ti].blocks.length-1),"fwd")}review()};
+  const on=(id,f)=>{const e=app.querySelector("#"+id);if(e)e.onclick=f};
+  on("rev",review);on("sum",()=>summary());on("crd",()=>flashcards());on("map",()=>MAPSET.length>1?mapList():mindmap(0));on("exm",exam);on("wk",weakTopics);
+  on("pod",()=>{const bx=app.querySelector("#podbox");bx.hidden=!bx.hidden;app.querySelector("#pod").classList.toggle("on",!bx.hidden);const f=bx.querySelector(".podframe");if(!bx.hidden){if(!f.firstChild)f.innerHTML=`<iframe src="https://drive.google.com/file/d/${CONFIG.podcast.id}/preview" allow="autoplay" title="פודקאסט" loading="lazy"></iframe>`;bx.scrollIntoView({block:"nearest",behavior:REDUCED?"auto":"smooth"})}});
+  const rs=app.querySelector("#reset");rs.onclick=()=>{if(rs.dataset.sure){S={q:{},read:{},pos:{},done:{}};save();home()}else{rs.dataset.sure=1;rs.textContent="לחץ שוב כדי לאפס"}};
+  countUp(app);
+}
+
+function bar(title,n,i,label,backLabel="כל הנושאים"){
+  return `<div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>${backLabel}</span></button><span class="prog">${label}</span></div><div class="steps" style="--n:${n}">${Array.from({length:n},(_,k)=>`<i class="${k<i?"on":k===i?"on now":""}"></i>`).join("")}</div></div><span class="eyebrow ctx">${title}</span>`;
+}
+
+function topic(ti,bi,dir="fwd"){
+  const t=T[ti],blk=t.blocks[bi];document.body.style.setProperty("--c",color(t));
+  const last=bi+1>=t.blocks.length;
+  show(`<div class="stack reading">${bar(`נושא ${ti+1} · ${t.title}`,t.blocks.length,bi,`קטע ${bi+1} מתוך ${t.blocks.length}`)}
+   <article class="card page"><h2 class="ph">${blk.h}</h2>${acrExpand(blk.html)}</article>${MAPSET.length&&bi===0?MAPSET.map((m,k)=>m.topic===t.id?`<button class="mm-cta" data-map="${k}"><span class="ti">${ic("map")}</span><span class="tt"><b>מפת חשיבה: ${m.title}</b><small>${m.sub}</small></span>${ic("arrowL")}</button>`:"").join(""):""}<div id="ck"></div>
+   <div class="pager">${bi>0?`<button class="ghost" id="prev">${ic("arrowR")}<span>הקטע הקודם</span></button>`:"<span></span>"}<button class="primary" id="next"><span>${last?`למבחן הנושא · ${t.qids.length} שאלות`:"הקטע הבא"}</span>${ic("arrowL")}</button></div></div>`,dir);
+  enhanceTerms(app.querySelector(".page"));
+  S.pos[t.id]=bi;S.at={ti,bi};save();
+  app.querySelector("#back").onclick=()=>home("back");
+  app.querySelector("#next").onclick=()=>{if(!last)topic(ti,bi+1,"fwd");else{S.read[t.id]=1;delete S.pos[t.id];S.at={ti,quiz:1};save();quiz(ti)}};
+  const pv=app.querySelector("#prev");if(pv)pv.onclick=()=>topic(ti,bi-1,"back");
+  app.querySelectorAll(".mm-cta").forEach(b=>b.onclick=()=>mindmap(+b.dataset.map,()=>topic(ti,bi,"back")));
+  checkBox(t,bi);
+}
+
+/* Definitions become term cards: only the name shows, a tap opens the full explanation underneath.
+   Source blocks: tiles() squares (.tile), tiles() long cards (.cpt) and def() boxes, except the topic intro. */
+const INTRO_LBL="על מה הנושא";
+const isTerm=el=>el.matches(".tiles,.cpt")||(el.matches(".def")&&el.querySelector(".lbl")?.textContent.trim()!==INTRO_LBL);
+function termItem(el){
+  if(el.matches(".tile"))return{icon:el.querySelector("svg")?.outerHTML||"",name:el.querySelector("b").innerHTML,en:"",body:`<p class="td-lead">${el.querySelector("span").innerHTML}</p>`};
+  if(el.matches(".cpt")){const h=el.querySelector(".cpt-h");return{icon:h.querySelector("svg")?.outerHTML||"",name:h.querySelector("b").innerHTML,en:"",body:[...el.children].filter(c=>c!==h).map(c=>c.outerHTML).join("")}}
+  const lbl=el.querySelector(".lbl").textContent.trim(),p=el.querySelector("p").cloneNode(true),enEl=p.querySelector(".en");
+  const en=enEl?enEl.textContent.replace(/[()]/g,"").trim():"";
+  const name=lbl==="מושג מפתח"&&p.querySelector("mark")?p.querySelector("mark").textContent:lbl;
+  if(enEl)enEl.remove();
+  return{icon:ic(lbl==="מושג מפתח"?"bulb":"doc"),name,en,body:`<p class="td-lead">${p.innerHTML.replace(/^\s*:?\s*/,"")}</p>`};
+}
+let termSeq=0;
+function enhanceTerms(root){
+  if(!root)return;
+  const kids=[...root.children],groups=[];let cur=null;
+  for(const el of kids){if(isTerm(el)){if(!cur){cur=[];groups.push(cur)}cur.push(el)}else cur=null}
+  for(const g of groups){
+    const items=g.flatMap(el=>el.matches(".tiles")?[...el.children]:[el]).map(termItem);
+    const id="tp"+(++termSeq),wrap=document.createElement("div");wrap.className="terms";
+    wrap.innerHTML=`<div class="terms-head"><span>${items.length>1?`${items.length} מושגים · לחצו על מושג להסבר`:"מושג מפתח · לחצו להסבר"}</span>${items.length>1?`<span class="terms-count">0/${items.length}</span>`:""}</div>
+     <div class="term-grid" data-n="${Math.min(items.length,4)}">${items.map((it,k)=>`<button class="term" style="--i:${k}" aria-expanded="false" aria-controls="${id}"><span class="term-ic">${it.icon}</span><span class="term-t"><span class="term-name">${it.name}</span>${it.en?`<span class="term-en" dir="ltr" lang="en">${it.en}</span>`:""}</span><span class="term-go" aria-hidden="true"></span></button>`).join("")}</div>
+     <div class="term-panel" id="${id}" role="region" hidden></div>`;
+    g[0].before(wrap);g.forEach(el=>el.remove());
+    const btns=[...wrap.querySelectorAll(".term")],panel=wrap.querySelector(".term-panel"),seen=new Set();let open=-1;
+    const count=wrap.querySelector(".terms-count");
+    const openAt=k=>{
+      if(k===open){close();return}
+      open=k;seen.add(k);const it=items[k];
+      btns.forEach((b,j)=>{b.setAttribute("aria-expanded",j===k);b.classList.toggle("seen",seen.has(j))});
+      if(count)count.textContent=`${seen.size}/${items.length}`;
+      panel.innerHTML=`<div class="tp-in"><div class="tp-head"><span class="term-ic">${it.icon}</span><div class="tp-title"><h4>${it.name}</h4>${it.en?`<span class="term-en" dir="ltr" lang="en">${it.en}</span>`:""}</div><button class="tp-x" aria-label="סגירה">×</button></div>
+       <div class="tp-body">${it.body}</div>
+       ${items.length>1?`<div class="tp-foot"><span>${k+1} מתוך ${items.length}</span>${k+1<items.length?`<button class="tp-next"><span>המושג הבא: ${items[k+1].name}</span>${ic("arrowL")}</button>`:`<span class="tp-done">${seen.size===items.length?"עברתם על כל המושגים":"זה המושג האחרון בקבוצה"}</span>`}</div>`:""}</div>`;
+      panel.hidden=false;panel.classList.remove("show");void panel.offsetWidth;panel.classList.add("show");
+      panel.querySelector(".tp-x").onclick=close;
+      const nx=panel.querySelector(".tp-next");if(nx)nx.onclick=()=>openAt(k+1);
+      const r=panel.getBoundingClientRect();if(r.bottom>innerHeight||r.top<80)panel.scrollIntoView({block:"nearest",behavior:REDUCED?"auto":"smooth"});
+    };
+    const close=()=>{open=-1;panel.hidden=true;btns.forEach(b=>b.setAttribute("aria-expanded","false"))};
+    btns.forEach((b,k)=>b.onclick=()=>openAt(k));
+  }
+}
+
+function checkBox(t,bi){
+  const list=typeof K!=="undefined"&&K[t.id+":"+bi];const host=app.querySelector("#ck");if(!list||!host)return;
+  S.ck=S.ck||{};const key=t.id+":"+bi;
+  const showQ=i=>{const v=list[i],opts=shuffle([v.a,...v.w]);
+    host.innerHTML=`<div class="q ckq"><span class="eyebrow">בדיקת הבנה · ${i+1} מתוך ${list.length}</span><div class="qtext">${esc(v.q)}</div><p class="cknote">${i?"שאלה אחרונה על הקטע.":"לא בטוחים? חזרו לטקסט למעלה לפני שעונים."}</p><div class="opts"></div></div>`;
+    const box=host.firstChild,wrap=box.querySelector(".opts");
+    opts.forEach((o,k)=>{const b=document.createElement("button");b.className="opt";b.style.setProperty("--i",k);b.dataset.a=o===v.a?"1":"";
+      b.innerHTML=`<span class="k">${LET[k]}</span><span class="ot">${esc(o)}</span>`;
+      b.onclick=()=>{const ok=o===v.a;(S.ck[key]=S.ck[key]||[])[i]=ok?1:0;save();box.classList.add("answered");
+        wrap.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.a){x.classList.add("right");x.querySelector(".k").innerHTML=ic("check")}});
+        if(!ok){b.classList.add("wrong");b.querySelector(".k").innerHTML=ic("x")}
+        const fb=document.createElement("div");fb.className="fb "+(ok?"ok":"no");
+        fb.innerHTML=`<div class="fbi"><strong>${ok?"נכון":"לא בדיוק"}</strong><p>${esc(v.e)}${ok?"":" כדאי לחזור לטקסט ולקרוא שוב."}</p></div>`;box.appendChild(fb);
+        if(i+1<list.length){const nx=document.createElement("button");nx.className="ghost";nx.innerHTML=`<span>לשאלה ${i+2}</span>${ic("arrowL")}`;
+          nx.onclick=()=>{const y=scrollY;showQ(i+1);scrollTo(0,y)};box.appendChild(nx)}
+        else{const d=document.createElement("p");d.className="cknote";const r=(S.ck[key]||[]).filter(Boolean).length;d.textContent=`סיימתם את בדיקת ההבנה של הקטע: ${r} מתוך ${list.length} נכון.`;box.appendChild(d)}
+      };wrap.appendChild(b)});
+  };showQ(0);
+}
+
+function runSet(title,ids,c,onEnd){
+  let i=0,right=0;document.body.style.setProperty("--c",c);
+  const step=()=>{
+    if(i>=ids.length)return onEnd(right,ids.length);
+    const id=ids[i],from=T.find(t=>t.id===Q[id].t);
+    show(`<div class="stack quiz">${bar(title,ids.length,i,`שאלה ${i+1} מתוך ${ids.length}`)}<div id="slot"></div></div>`,i?"fwd":"up");
+    app.querySelector("#back").onclick=()=>home("back");
+    const card=qCard(id,ok=>{if(ok)right++;i++;step()},from.title);card.style.setProperty("--c",color(from));
+    app.querySelector("#slot").appendChild(card);
+  };step();
+}
+
+function quiz(ti){
+  const t=T[ti];
+  if(hardOn(t)){const weak=shuffle(t.qids.filter(id=>!mastered(id))).slice(0,2);
+    return runSet(`מבחן הנושא · סבב ${rnd(t)} · שאלות הבנה`,shuffle(shuffle(t.hids).slice(0,Math.max(8,t.qids.length)).concat(weak)),color(t),(r,n)=>done(r,n,ti))}
+  const prev=T.slice(0,ti).filter(topicStarted).flatMap(x=>x.qids);
+  const extra=shuffle(prev).sort((a,b)=>st(a).c-st(b).c).slice(0,2);
+  runSet(`מבחן סיום · ${t.title}`,shuffle(t.qids).concat(extra),color(t),(r,n)=>done(r,n,ti));
+}
+
+function review(){
+  const pool=T.filter(topicStarted).flatMap(t=>S.done[t.id]?t.qids.concat(t.hids):t.qids),now=Date.now();
+  const tw={};T.forEach(t=>tw[t.id]=(100-strength(t))/20);
+  const score=id=>{const s=S.q[id]||{n:0,c:0,w:0,t:0};return (s.n?0:2)+s.w*2+(s.c<2?3:0)+Math.min(3,(now-s.t)/864e5)+tw[Q[id].t]+Math.random()*2};
+  const ids=pool.map(id=>[id,score(id)]).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>x[0]);
+  runSet("חזרה מהירה",shuffle(ids),"var(--accent)",(r,n)=>done(r,n,null));
+}
+
+function practice(ti){const t=T[ti];if(hardOn(t))return quiz(ti);runSet(`תרגול · ${t.title}`,shuffle(t.qids),color(t),(r,n)=>done(r,n,ti))}
+
+function exam(){
+  const N=Math.min(allIds.length,Math.max(15,Math.min(20,T.length*3)));
+  const xh=S.exam&&HAS_H,pools=T.map(t=>xh&&t.hids.length?shuffle(t.hids).concat(shuffle(t.qids)):shuffle(t.qids)),ids=[];
+  for(let k=0;ids.length<N;k++)for(const p of pools){if(ids.length>=N)break;if(k<p.length)ids.push(p[k])}
+  const items=shuffle(ids).map(id=>{const vi=pickVariant(id),v=Q[id].v[vi];return{id,vi,v,opts:shuffle([v.a,...v.w]),pick:null}});
+  document.body.style.setProperty("--c","var(--accent)");
+  let i=0;
+  const step=(dir)=>{
+    const it=items[i],from=T.find(t=>t.id===Q[it.id].t),last=i===items.length-1,answered=items.filter(x=>x.pick!=null).length;
+    show(`<div class="stack quiz exam">${bar(xh?`מבחן מסכם · סבב ${(S.exam.k||1)+1} · שאלות הבנה`:"מבחן מסכם",items.length,i,`שאלה ${i+1} מתוך ${items.length} · נענו ${answered}`,"יציאה מהמבחן")}
+     <div class="q"><span class="eyebrow">${esc(from.title)}</span><div class="qtext">${esc(it.v.q)}</div>${acrNote(it.v.q,it.v.a,...it.v.w)}<div class="opts"></div></div>
+     <div class="pager">${i?`<button class="ghost" id="pv">${ic("arrowR")}<span>הקודמת</span></button>`:"<span></span>"}<button class="primary" id="nx" ${it.pick==null?"disabled":""}><span>${last?"הגשה ובדיקה":"השאלה הבאה"}</span>${ic("arrowL")}</button></div></div>`,dir);
+    {const bk=app.querySelector("#back");bk.onclick=()=>{if(bk.dataset.sure)home("back");else{bk.dataset.sure=1;bk.querySelector("span").textContent="לחצו שוב ליציאה (התשובות לא יישמרו)"}}}
+    const wrap=app.querySelector(".opts"),nx=app.querySelector("#nx");
+    it.opts.forEach((o,k)=>{const b=document.createElement("button");b.className="opt"+(it.pick===o?" sel":"");b.style.setProperty("--i",k);
+      b.innerHTML=`<span class="k">${LET[k]}</span><span class="ot">${esc(o)}</span>`;
+      b.onclick=()=>{it.pick=o;wrap.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");nx.disabled=false};
+      wrap.appendChild(b)});
+    nx.onclick=()=>{if(last)grade(items);else{i++;step("fwd")}};
+    const pv=app.querySelector("#pv");if(pv)pv.onclick=()=>{i--;step("back")};
+  };step("up");
+}
+
+function grade(items){
+  const now=Date.now();let r=0;const per={};
+  items.forEach(it=>{const ok=it.pick===it.v.a,s=st(it.id),tid=Q[it.id].t;s.n++;s.t=now;s.lv=it.vi;ok?(s.c++,r++):(s.c=0,s.w++);
+    it.ok=ok;(per[tid]=per[tid]||{r:0,n:0}).n++;if(ok)per[tid].r++});
+  const n=items.length,pct=Math.round(100*r/n);S.exam={pct,t:now,k:S.exam?(S.exam.k||1)+1:1};save();
+  const rows=T.filter(t=>per[t.id]).map((t,k)=>{const p=per[t.id],q=Math.round(100*p.r/p.n);
+    return `<div class="trow" style="--c:${color(t)};--i:${k}"><span class="tt">${esc(t.title)}</span><span class="bar"><i style="--w:${q}%"></i></span><span class="sc">${p.r}/${p.n}</span></div>`}).join("");
+  const wrong=items.filter(it=>!it.ok);
+  const verdict=pct>=90?"מצוין. אתה שולט בחומר.":pct>=70?"טוב. עבור על הטעויות למטה וחזור על הנושאים החלשים.":"כדאי לחזור על החומר. לכל טעות למטה יש כפתור לחזרה על הנושא.";
+  show(`<div class="stack results"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button></div></div>
+   <article class="card score">
+    <span class="eyebrow">ציון המבחן המסכם</span>
+    <div class="score-row">${ring(pct,`<b data-count="${pct}">${REDUCED?pct:0}</b><small>מתוך 100</small>`)}<div><div class="big"><span data-count="${r}">${REDUCED?r:0}</span><small>/${n} נכונות</small></div><p>${verdict}</p></div></div>
+    <h3>לפי נושא</h3><div class="trows">${rows}</div>
+    <div class="row"><button class="primary" id="again">מבחן מסכם חדש</button><button id="hm">לכל הנושאים</button></div>
+   </article>
+   ${wrong.length?`<h3 class="sec-title">הטעויות שלך · ${wrong.length}</h3>`:`<p class="muted">לא היו טעויות.</p>`}
+   <div class="stack" id="wl"></div></div>`,"up");
+  const wl=app.querySelector("#wl");
+  wrong.forEach((it,k)=>{const ti=T.findIndex(t=>t.id===Q[it.id].t),t=T[ti],c=document.createElement("article");c.className="card rev";c.style.setProperty("--c",color(t));c.style.setProperty("--i",k);
+    c.innerHTML=`<span class="eyebrow">${esc(t.title)}</span><div class="qtext">${esc(it.v.q)}</div>${acrNote(it.v.q,it.v.a,it.pick,it.v.e)}
+     <div class="opt wrong" aria-disabled="true"><span class="k">${ic("x")}</span><span class="ot"><b>התשובה שלך:</b> ${esc(it.pick)}</span></div>
+     <div class="opt right" aria-disabled="true"><span class="k">${ic("check")}</span><span class="ot"><b>התשובה הנכונה:</b> ${esc(it.v.a)}</span></div>
+     <div class="fb no"><div class="fbi"><strong>למה?</strong><p>${esc(it.v.e)}</p></div></div>
+     <div class="row"><button class="go">${ic("book")}<span>חזרה על הנושא: ${esc(t.title)}</span></button></div>`;
+    c.querySelector(".go").onclick=()=>topic(ti,0,"fwd");wl.appendChild(c)});
+  app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");app.querySelector("#again").onclick=exam;
+  countUp(app);requestAnimationFrame(()=>requestAnimationFrame(()=>app.querySelectorAll(".trow .bar i").forEach(x=>x.classList.add("go"))));
+}
+
+function weakTopics(){
+  document.body.style.setProperty("--c","var(--accent)");
+  const list=T.map((t,i)=>({t,i,s:strength(t),started:topicStarted(t)})).sort((a,b)=>(a.started-b.started)||(a.s-b.s));
+  const lab=x=>!x.started?"עוד לא תרגלת":x.s>=80?"חזק":x.s>=50?"בינוני":"צריך חיזוק";
+  show(`<div class="stack"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button></div></div>
+   <span class="eyebrow">נושאים לחיזוק</span><p class="muted">מהחלש לחזק, לפי התשובות האחרונות שלך בכל שאלה.</p>
+   <div class="stack" id="wl"></div></div>`,"up");
+  const wl=app.querySelector("#wl");
+  list.forEach((x,k)=>{const c=document.createElement("article");c.className="card rev";c.style.setProperty("--c",color(x.t));c.style.setProperty("--i",k);
+    c.innerHTML=`<div class="trow"><span class="tt">${x.i+1}. ${esc(x.t.title)}</span><span class="bar"><i class="go" style="--w:${x.s}%"></i></span><span class="sc">${x.started?x.s+"%":"—"}</span></div>
+     <span class="tag ${!x.started?"":x.s>=80?"good":x.s>=50?"mid":"low"}">${lab(x)}</span>
+     <div class="row"><button class="primary pr">תרגול שאלות הנושא</button><button class="rd">קריאה חוזרת</button></div>`;
+    c.querySelector(".pr").onclick=()=>practice(x.i);c.querySelector(".rd").onclick=()=>topic(x.i,0,"fwd");wl.appendChild(c)});
+  app.querySelector("#back").onclick=()=>home("back");
+}
+
+function done(r,n,ti){
+  if(ti!=null){const o=S.done[T[ti].id];S.done[T[ti].id]={r,n,k:o?(o.k||1)+1:1};}if(S.at){delete S.at}save();
+  const nextT=ti!=null&&ti+1<T.length?ti+1:null,pct=Math.round(100*r/n);
+  show(`<div class="stack results"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button></div></div>
+   <article class="card score">
+    <span class="eyebrow">${ti!=null?`סיום נושא ${ti+1} · ${T[ti].title}`:"סיום חזרה מהירה"}</span>
+    <div class="score-row">${ring(pct,`<b data-count="${pct}" data-suffix="%">${REDUCED?pct+"%":"0%"}</b>`)}<div><div class="big"><span data-count="${r}">${REDUCED?r:0}</span><small>/${n} נכונות</small></div>
+    <p>${r===n?"מצוין, הכל נכון.":r>=n*0.7?"טוב מאוד. מה שטעית בו יחזור בחזרה המהירה, בניסוח אחר.":"כדאי לעבור שוב על הנושא. השאלות שטעית בהן יחזרו בחזרה המהירה."}</p></div></div>
+    <div class="row">${nextT!=null?`<button class="primary" id="nx" style="--c:${color(T[nextT])}"><span>לנושא הבא: ${T[nextT].title}</span>${ic("arrowL")}</button>`:""}<button id="hm">לכל הנושאים</button></div>
+   </article></div>`,"up");
+  app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");
+  const nx=app.querySelector("#nx");if(nx)nx.onclick=()=>topic(nextT,0,"fwd");
+  countUp(app);
+}
+/* Flashcards: front = the term and a prompt, back = the answer and an example.
+   "יודע" removes the card from this round, "עוד לא" sends it to the end of the deck. */
+function flashcards(only){
+  S.cards=S.cards||{};
+  let deck=shuffle((only||DECK.map((_,k)=>k)));const total=deck.length,known=new Set(),missed=new Set();let flipped=false;
+  const topicOf=c=>T.find(t=>t.id===c.t);
+  const step=dir=>{
+    if(!deck.length)return cardsDone(total,known,missed);
+    const k=deck[0],c=DECK[k],t=topicOf(c),pos=total-deck.length;flipped=false;
+    document.body.style.setProperty("--c",t?color(t):"var(--accent)");
+    show(`<div class="stack fc-view">${bar("כרטיסיות לימוד",total,pos,`נשארו ${deck.length} · ידעת ${known.size}`)}
+     <div class="fc-stage"><button class="fc" id="fc" aria-label="הפיכת הכרטיס" aria-pressed="false">
+      <span class="fc-face fc-front"><span class="fc-topic">${t?`נושא ${T.indexOf(t)+1} · ${t.title}`:""}</span><span class="fc-term">${c.f}</span><span class="fc-q">${c.q}</span><span class="fc-hint">${ic("flip")}<span>לחצו כדי להפוך</span></span></span>
+      <span class="fc-face fc-back"><span class="fc-topic">${c.f}</span><span class="fc-ans">${c.b}</span>${c.ex?`<span class="fc-ex"><b>דוגמה:</b> ${c.ex}</span>`:""}</span>
+     </button></div>
+     <div class="fc-actions" aria-live="polite"><p class="fc-tip">נסו לענות בראש, ורק אז הפכו את הכרטיס.</p></div></div>`,dir);
+    app.querySelector("#back").onclick=()=>home("back");
+    const card=app.querySelector("#fc"),acts=app.querySelector(".fc-actions");
+    const flip=()=>{flipped=!flipped;card.classList.toggle("flipped",flipped);card.setAttribute("aria-pressed",flipped);
+      if(flipped&&!acts.querySelector(".fc-btns")){acts.innerHTML=`<div class="fc-btns"><button class="fc-no" id="no">${ic("cycle")}<span>עוד לא</span></button><button class="primary fc-yes" id="yes">${ic("check")}<span>ידעתי</span></button></div>`;
+        acts.querySelector("#yes").onclick=()=>{known.add(k);S.cards[k]=1;save();deck.shift();step("fwd")};
+        acts.querySelector("#no").onclick=()=>{missed.add(k);S.cards[k]=0;save();deck.push(deck.shift());step("fwd")};}};
+    card.onclick=flip;
+    document.onkeydown=e=>{if(!document.body.contains(card))return document.onkeydown=null;if(e.key===" "||e.key==="Enter"){if(document.activeElement===card||document.activeElement===document.body){e.preventDefault();flip()}}};
+  };
+  step("up");
+}
+/* Mind map: one level at a time. The current node sits in the middle, its children around it.
+   A branch opens into its own ring; a leaf opens its explanation under the map. */
+function mapList(){
+  document.body.style.setProperty("--c","var(--accent)");
+  show(`<div class="stack"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button></div></div>
+   <span class="eyebrow">מפות חשיבה</span><div class="tools">${MAPSET.map((m,k)=>`<button class="tool" data-k="${k}" style="--i:${k}"><span class="ti">${ic("map")}</span><span class="tt"><b>${m.title}</b><small>${m.sub}</small></span></button>`).join("")}</div></div>`,"up");
+  app.querySelector("#back").onclick=()=>home("back");
+  app.querySelectorAll(".tool").forEach(b=>b.onclick=()=>mindmap(+b.dataset.k));
+}
+function mindmap(mi,onBack){
+  const M=MAPSET[mi],seen=new Set();
+  const tint=(n,c)=>{n._c=c;(n.c||[]).forEach(x=>tint(x,c))};
+  M.root._c="var(--accent)";M.root.c.forEach((b,k)=>tint(b,`var(--t${k%8+1})`));
+  const leaves=n=>n.c?n.c.flatMap(leaves):[n],total=leaves(M.root).length;
+  let path=[M.root],sel=null;
+  document.body.style.setProperty("--c","var(--accent)");
+  show(`<div class="stack mm-view"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>${onBack?"חזרה לנושא":"כל הנושאים"}</span></button><span class="prog" id="mmc">0 מתוך ${total} מושגים</span></div></div>
+   <div class="mm-head"><span class="eyebrow">מפת חשיבה</span><h2>${M.title}</h2><p class="muted">לחצו על ענף כדי לפתוח אותו, ועל מושג כדי לקרוא עליו. לחיצה על המרכז חוזרת רמה אחת אחורה.</p></div>
+   <nav class="mm-crumbs" id="mmb" aria-label="מיקום במפה"></nav>
+   <div class="mm" id="mm"><svg class="mm-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+   <div class="mm-detail" id="mmd" aria-live="polite"></div></div>`,"up");
+  app.querySelector("#back").onclick=onBack||(()=>home("back"));
+  const box=app.querySelector("#mm"),svg=box.querySelector("svg"),det=app.querySelector("#mmd"),crumbs=app.querySelector("#mmb");
+  const enLine=n=>n.en?`<span class="mm-en" dir="ltr" lang="en">${n.en}</span>`:"";
+  const detail=(n,isBranch)=>{
+    const sib=path[path.length-1].c||[],k=sib.indexOf(n),next=!isBranch?sib.slice(k+1).find(x=>!x.c):null;
+    det.style.setProperty("--c",n._c);
+    det.innerHTML=`<div class="mmd-in"><div class="mmd-h"><span class="mmd-dot"></span><div><h3>${n.n}</h3>${enLine(n)}</div></div><div class="mmd-body">${n.d}</div>${n.ex?`<div class="mmd-ex"><b>דוגמה:</b> ${n.ex}</div>`:""}
+     ${isBranch?`<p class="mmd-note">${n.c.some(x=>x.c)?`${n.c.length} ענפים. לחצו על ענף כדי לפתוח אותו.`:`${n.c.length} מושגים בענף הזה. לחצו על מושג כדי לקרוא עליו.`}</p>`:next?`<button class="mmd-next">${ic("arrowL")}<span>המושג הבא: ${next.n}</span></button>`:""}</div>`;
+    det.classList.remove("show");void det.offsetWidth;det.classList.add("show");
+    const nb=det.querySelector(".mmd-next");if(nb)nb.onclick=()=>pick(next);
+  };
+  const pick=n=>{if(n.c){path.push(n);sel=null;render();detail(n,true);return}
+    sel=n;seen.add(n);app.querySelector("#mmc").textContent=`${seen.size} מתוך ${total} מושגים`;
+    box.querySelectorAll(".mm-node.kid").forEach(b=>{const on=b._n===n;b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on);if(seen.has(b._n))b.classList.add("seen")});
+    detail(n,false);if(det.getBoundingClientRect().top>innerHeight-120)det.scrollIntoView({block:"nearest",behavior:REDUCED?"auto":"smooth"})};
+  const render=()=>{
+    const cur=path[path.length-1],kids=cur.c||[],n=kids.length;
+    crumbs.innerHTML=path.map((p,k)=>k<path.length-1?`<button data-k="${k}">${p.n}</button><span aria-hidden="true">‹</span>`:`<b>${p.n}</b>`).join("");
+    crumbs.querySelectorAll("button").forEach(b=>b.onclick=()=>{path=path.slice(0,+b.dataset.k+1);sel=null;render();det.innerHTML=""});
+    box.querySelectorAll(".mm-node").forEach(e=>e.remove());
+    const wide=box.clientWidth>620,rx=wide?36:34,ry=wide?37:39;
+    const pos=kids.map((_,k)=>{const a=(-90+360*k/n)*Math.PI/180;return[50+rx*Math.cos(a),50+ry*Math.sin(a)]});
+    svg.innerHTML=pos.map(([x,y],k)=>{const mx=(50+x)/2+(y-50)*.12,my=(50+y)/2-(x-50)*.12;return `<path d="M50 50Q${mx.toFixed(2)} ${my.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)}" pathLength="1" style="--c:${kids[k]._c};--i:${k}"/>`}).join("");
+    const ctr=document.createElement("button");ctr.className="mm-node center";ctr.style.setProperty("--c",cur._c);
+    ctr.innerHTML=`<span class="mm-n">${cur.n}</span>${enLine(cur)}${path.length>1?`<span class="mm-up">${ic("arrowR")} חזרה</span>`:""}`;
+    ctr.setAttribute("aria-label",path.length>1?`${cur.n}, חזרה רמה אחת`:cur.n);
+    ctr.onclick=()=>{if(path.length>1){path.pop();sel=null;render();det.innerHTML=""}else detail(cur,true)};
+    box.appendChild(ctr);
+    kids.forEach((k2,k)=>{const b=document.createElement("button");b._n=k2;
+      b.className="mm-node kid "+(k2.c?"branch":"leaf")+(seen.has(k2)?" seen":"");b.style.cssText=`--c:${k2._c};--x:${pos[k][0]}%;--y:${pos[k][1]}%;--i:${k}`;
+      b.innerHTML=`<span class="mm-n">${k2.n}</span>${k2.c?`<span class="mm-cnt">${k2.c.length} מושגים</span>`:enLine(k2)}`;
+      if(!k2.c)b.setAttribute("aria-pressed","false");
+      b.onclick=()=>pick(k2);box.appendChild(b)});
+    box.classList.remove("mm-go");void box.offsetWidth;box.classList.add("mm-go");
+  };
+  render();detail(M.root,true);
+}
+function cardsDone(total,known,missed){
+  document.onkeydown=null;
+  const miss=[...missed],n=total-miss.length,pct=Math.round(100*n/total);
+  show(`<div class="stack results"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button></div></div>
+   <article class="card score">
+    <span class="eyebrow">סיום כרטיסיות</span>
+    <div class="score-row">${ring(pct,`<b data-count="${pct}" data-suffix="%">${REDUCED?pct+"%":"0%"}</b>`)}<div><div class="big"><span data-count="${n}">${REDUCED?n:0}</span><small>/${total} ידעת בסיבוב הראשון</small></div>
+    <p>${miss.length?"כרטיסים שסימנת ״עוד לא״ חזרו לסוף החפיסה עד שידעת אותם. אפשר לעבור עליהם שוב בנפרד.":"מצוין, ידעת את כל הכרטיסים."}</p></div></div>
+    <div class="row">${miss.length?`<button class="primary" id="again-miss">${ic("cycle")}<span>שוב רק את ${miss.length} שהתקשיתי בהם</span></button>`:""}<button id="again-all">${ic("cards")}<span>כל הכרטיסים מחדש</span></button><button id="hm">לכל הנושאים</button></div>
+   </article></div>`,"up");
+  app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");
+  app.querySelector("#again-all").onclick=()=>flashcards();
+  const am=app.querySelector("#again-miss");if(am)am.onclick=()=>flashcards(miss);
+  countUp(app);
+}
+function summary(sec){
+  document.body.style.setProperty("--c","var(--accent)");
+  show(`<div class="stack"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button><span class="prog">${CONFIG.sumT||"סיכום הקריאה"}</span></div></div>
+   <article class="card sum">${acrExpand(SUM)}</article>
+   <div class="row"><button class="primary" id="hm">חזרה לכל הנושאים</button></div></div>`,"up");
+  app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");if(sec){const h=[...app.querySelectorAll(".sum h3")].find(x=>x.textContent.trim().startsWith(sec+"."));if(h)h.scrollIntoView()}
+}
+function absView(){
+  document.body.style.setProperty("--c","var(--accent)");
+  const tmp=document.createElement("div");tmp.innerHTML=SUM;const a=tmp.querySelector("#abs");
+  show(`<div class="stack"><div class="topbar"><div class="topline"><button class="ghost back" id="back">${ic("arrowR")}<span>כל הנושאים</span></button><span class="prog">כותרת ותקציר</span></div></div>
+   <article class="card sum"><h2>${CONFIG.title}: כותרת ותקציר</h2><div class="key">לתרגול הזה קוראים <b>רק את הכותרת והתקציר</b>. הסיכום המלא נמצא בכפתור ״סיכום הקריאה״ בלומדה.</div>${a?acrExpand(a.innerHTML):""}</article>
+   <div class="row"><button class="primary" id="hm">ללומדה</button><button id="full">לסיכום המלא</button></div></div>`,"up");
+  app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");app.querySelector("#full").onclick=()=>summary();
+}
+/* Every module gets flashcards and a mind map. A hand-written CARDS or MAPS file wins;
+   otherwise both are built from the module's own definitions (tiles, long concept cards, def boxes). */
+const strip=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.trim()};
+function deriveTerms(){
+  return T.flatMap((t,ti)=>t.blocks.map((blk,bi)=>{const d=document.createElement("div");d.innerHTML=blk.html;
+    const items=[...d.children].filter(isTerm).flatMap(el=>el.matches(".tiles")?[...el.children]:[el]).map(termItem).filter(x=>strip(x.name));
+    return{t,ti,bi,h:blk.h,items}}).filter(b=>b.items.length));
+}
+function autoCards(blocks){
+  const byTopic=T.map(t=>blocks.filter(b=>b.t===t).flatMap(b=>b.items.map(it=>({it,t})))
+    .sort((a,b)=>strip(b.it.body).length-strip(a.it.body).length));
+  const out=[],used=new Set();
+  for(let r=0;out.length<12&&byTopic.some(x=>x.length>r);r++)for(const list of byTopic){if(out.length>=12)break;const x=list[r];if(!x)continue;const key=strip(x.it.name);if(used.has(key))continue;used.add(key);
+    const hasEx=/cpt-ex/.test(x.it.body);out.push({t:x.t.id,f:x.it.name,q:hasEx?"מה זה? נסו גם לחשוב על דוגמה":"מה ההגדרה?",b:x.it.body,ex:""})}
+  return out;
+}
+function autoMap(blocks){
+  const chunk=(name,items)=>{const leaves=items.map(it=>({n:it.name,en:it.en,d:it.body}));if(leaves.length<=8)return[{n:name,c:leaves}];
+    const parts=Math.ceil(leaves.length/7);return Array.from({length:parts},(_,k)=>({n:`${name} (${k+1}/${parts})`,c:leaves.slice(k*7,k*7+7)}))};
+  const kids=T.map(t=>{const bs=blocks.filter(b=>b.t===t);if(!bs.length)return null;
+    const sub=bs.flatMap(b=>chunk(b.h,b.items));
+    const c=sub.length===1?sub[0].c:sub.map(s=>({n:s.n,d:`${s.c.length} מושגים מהקטע ״${s.n}״.`,c:s.c}));
+    return{n:t.title,d:`נושא ${T.indexOf(t)+1} בלומדה. ${c.length} ${sub.length===1?"מושגים":"קטעים"} בענף.`,c}}).filter(Boolean);
+  if(kids.length<2)return null;
+  return{id:"module",title:"מפת הלומדה",sub:"כל הנושאים והמושגים במבט אחד",root:{n:CONFIG.he||CONFIG.title,d:CONFIG.about||"כל הנושאים של הלומדה. לחצו על נושא כדי לפתוח את המושגים שלו.",c:kids}};
+}
+const TERM_BLOCKS=deriveTerms();
+const DECK=CONFIG.noCards?[]:typeof CARDS!=="undefined"&&CARDS.length?CARDS:autoCards(TERM_BLOCKS);
+const MAPSET=CONFIG.noMaps?[]:(typeof MAPS!=="undefined"?MAPS:[]).concat([autoMap(TERM_BLOCKS)].filter(Boolean));
+const _h=location.hash;if(_h)history.replaceState(null,"",location.pathname+location.search);if(_h==="#abs"&&typeof SUM!=="undefined"&&SUM.includes('id="abs"'))absView();else if(_h.startsWith("#sum")&&typeof SUM!=="undefined")summary(+_h.slice(5)||0);else if(_h.startsWith("#topic-")&&T[+_h.slice(7)-1])topic(+_h.slice(7)-1,0);else if(_h==="#quiz")exam();else if(_h==="#cards"&&DECK.length)flashcards();else if(_h==="#map"&&MAPSET.length)mindmap(0);else if(_h==="#pod"&&CONFIG.podcast){home();const pb=document.querySelector("#pod");if(pb)pb.click()}else home();
+</script>
+<script src="../_engine/ai-config.js"></script><script src="../_engine/ai.js"></script>
+</body>
+</html>
