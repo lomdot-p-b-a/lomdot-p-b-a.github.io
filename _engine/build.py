@@ -1,6 +1,6 @@
 import sys,subprocess,os,shutil,tempfile,re
 d=os.path.dirname(os.path.abspath(__file__))
-COURSE={'mgmt':'מבוא לניהול ומבנה ארגוני','intro':'מבוא לפסיכולוגיה','social':"פסיכולוגיה חברתית א'",'dev':"פסיכולוגיה התפתחותית א'",'phys':'יסודות פיזיולוגיים של התנהגות','mkt':'מבוא לניהול השיווק','econ':'מבוא למיקרו כלכלה'}
+COURSE={'stat':'סטטיסטיקה למנהלים א','mgmt':'מבוא לניהול ומבנה ארגוני','intro':'מבוא לפסיכולוגיה','social':"פסיכולוגיה חברתית א'",'dev':"פסיכולוגיה התפתחותית א'",'phys':'יסודות פיזיולוגיים של התנהגות','mkt':'מבוא לניהול השיווק','econ':'מבוא למיקרו כלכלה'}
 def build(m,title,out,site=True,course='mgmt',course_name=None):
     r=lambda f:open(os.path.join(d,f),encoding='utf-8').read()
     opt=lambda f:r(f) if os.path.exists(os.path.join(d,f)) else ''

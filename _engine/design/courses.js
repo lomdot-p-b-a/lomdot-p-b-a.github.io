@@ -90,6 +90,9 @@ const COURSES=[
   {title:"פרק 4 - פסיכופרמקולוגיה",sub:"עמ' \u2066139–184\u2069",href:"phys/ch4.html",key:"lomda-phys-ch4",pod:23,total:48,ord:4,when:"שבוע 11"},
   {title:"פרק 5 - שיטות וגישות במחקר",sub:"עמ' \u2066185–226\u2069",href:"phys/ch5.html",key:"lomda-phys-ch5",total:46,ord:5,when:"שבוע 12"}
  ]},
+ {id:"stat",name:"סטטיסטיקה למנהלים א",tag:"מנהל עסקים",items:[
+  {cat:"s",title:"דף הנוסחאות, מוסבר",sub:"כל נוסחה: מתי משתמשים ודוגמה",href:"stat/formulas.html",key:"lomda-stat-formulas",total:9,ord:0,when:"דף נוסחאות"},
+ ]},
  {id:"econ",name:"מבוא למיקרו כלכלה",tag:"מנהל עסקים",items:[
   {cat:"s",title:"מבחן תרגול 3",sub:"שיעורים 7-8 · הקצאה, שכר ורווח",href:"econ/exam3.html",key:"lomda-econ-exam3",total:6,ord:9,when:"מבחן תרגול"},
   {cat:"s",title:"מבחן תרגול 2",sub:"שיעורים 5-6 · גורמי ייצור וסחר",href:"econ/exam2.html",key:"lomda-econ-exam2",total:6,ord:8,when:"מבחן תרגול"},
