@@ -953,7 +953,7 @@ function home(dir="up"){
     <button class="primary big-cta" id="go"><span>${resumeLabel}</span>${ic("arrowL")}</button>
    </section>
    <section class="tools" aria-label="כלי הלומדה">${tools.map((x,k)=>`<button class="tool" id="${x.id}" style="--i:${k}" ${x.off?"disabled":""}><span class="ti">${ic(x.i)}</span><span class="tt"><b>${x.t}</b><small>${x.d}</small></span></button>`).join("")}</section>
-   ${CONFIG.podcast?`<section id="podbox" class="podbox" hidden><div class="pod-head"><span class="ti">${ic("headphones")}</span><div><b>פודקאסט: ${CONFIG.he||CONFIG.title}</b><small>נוצר ב־Gemini Notebook מקריאת החובה. כמו כל סיכום אוטומטי הוא עלול לטעות, והקריאה עצמה קובעת.</small></div></div><div class="podframe"></div></section>`:""}
+   ${CONFIG.podcast?`<section id="podbox" class="podbox" hidden><div class="pod-head"><span class="ti">${ic("headphones")}</span><div><b>פודקאסט: ${CONFIG.he||CONFIG.title}</b><small>${CONFIG.slides?"נוצר ב־Gemini Notebook ממצגת השיעור. כמו כל סיכום אוטומטי הוא עלול לטעות, והמצגת עצמה קובעת.":"נוצר ב־Gemini Notebook מקריאת החובה. כמו כל סיכום אוטומטי הוא עלול לטעות, והקריאה עצמה קובעת."}</small></div></div><div class="podframe"></div></section>`:""}
    <section class="topics"><div class="sec-h"><h2>נושאי הלומדה</h2><span>${T.length} נושאים</span></div><ol class="tlist" id="list"></ol></section>
    <footer class="foot"><span>${CONFIG.note}</span><button class="ghost" id="reset">איפוס התקדמות</button></footer>
   </div>`,dir);

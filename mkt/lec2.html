@@ -453,7 +453,7 @@ svg text{font-family:var(--body)}
 <body>
 <div class="wrap" id="app"></div>
 <script>
-const CONFIG={pre:"לומדת מצגת",slides:1,noCards:1,noMaps:1,sumT:"סיכום המצגת",sumD:"כל השיעור בעמוד אחד, לחזרה לפני מבחן",key:"lomda-mkt-lec2",cover:"cover60",eyebrow:"מבוא לניהול השיווק · שיעור 2",title:"ניתוח הסביבה העסקית",about:"לפני שמחליטים מה למכור ולמי, צריך להבין איפה פועלים. הלומדה עוברת על שלוש רמות הסביבה, מגמות ו־PESTEL, חמשת הכוחות של פורטר, מבנה הענף והניידות בו, וניתוח החברה: 5C, ייעוד, ערכים וחזון.",note:"מבוסס על מצגת שיעור 2 של ד״ר מירב ויס־סידי. הסבב הראשון שואל רק על מה שבלומדה. בסבב השני יש גם שאלות שחורגות מהמצגת, והן מסומנות בהסבר."};
+const CONFIG={podcast:{id:"18IlIL6WoJ8FzPs_PnBmkdPLLPVXR5XjG",min:14},pre:"לומדת מצגת",slides:1,noCards:1,noMaps:1,sumT:"סיכום המצגת",sumD:"כל השיעור בעמוד אחד, לחזרה לפני מבחן",key:"lomda-mkt-lec2",cover:"cover60",eyebrow:"מבוא לניהול השיווק · שיעור 2",title:"ניתוח הסביבה העסקית",about:"לפני שמחליטים מה למכור ולמי, צריך להבין איפה פועלים. הלומדה עוברת על שלוש רמות הסביבה, מגמות ו־PESTEL, חמשת הכוחות של פורטר, מבנה הענף והניידות בו, וניתוח החברה: 5C, ייעוד, ערכים וחזון.",note:"מבוסס על מצגת שיעור 2 של ד״ר מירב ויס־סידי. הסבב הראשון שואל רק על מה שבלומדה. בסבב השני יש גם שאלות שחורגות מהמצגת, והן מסומנות בהסבר."};
 const I={
  building:'<path d="M4 21V5l8-3 8 3v16M2 21h20M8 8h2M14 8h2M8 12h2M14 12h2M10 21v-4h4v4"/>',
  people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/>',
@@ -886,7 +886,7 @@ function home(dir="up"){
     <button class="primary big-cta" id="go"><span>${resumeLabel}</span>${ic("arrowL")}</button>
    </section>
    <section class="tools" aria-label="כלי הלומדה">${tools.map((x,k)=>`<button class="tool" id="${x.id}" style="--i:${k}" ${x.off?"disabled":""}><span class="ti">${ic(x.i)}</span><span class="tt"><b>${x.t}</b><small>${x.d}</small></span></button>`).join("")}</section>
-   ${CONFIG.podcast?`<section id="podbox" class="podbox" hidden><div class="pod-head"><span class="ti">${ic("headphones")}</span><div><b>פודקאסט: ${CONFIG.he||CONFIG.title}</b><small>נוצר ב־Gemini Notebook מקריאת החובה. כמו כל סיכום אוטומטי הוא עלול לטעות, והקריאה עצמה קובעת.</small></div></div><div class="podframe"></div></section>`:""}
+   ${CONFIG.podcast?`<section id="podbox" class="podbox" hidden><div class="pod-head"><span class="ti">${ic("headphones")}</span><div><b>פודקאסט: ${CONFIG.he||CONFIG.title}</b><small>${CONFIG.slides?"נוצר ב־Gemini Notebook ממצגת השיעור. כמו כל סיכום אוטומטי הוא עלול לטעות, והמצגת עצמה קובעת.":"נוצר ב־Gemini Notebook מקריאת החובה. כמו כל סיכום אוטומטי הוא עלול לטעות, והקריאה עצמה קובעת."}</small></div></div><div class="podframe"></div></section>`:""}
    <section class="topics"><div class="sec-h"><h2>נושאי הלומדה</h2><span>${T.length} נושאים</span></div><ol class="tlist" id="list"></ol></section>
    <footer class="foot"><span>${CONFIG.note}</span><button class="ghost" id="reset">איפוס התקדמות</button></footer>
   </div>`,dir);
