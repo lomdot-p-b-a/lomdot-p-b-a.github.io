@@ -771,7 +771,7 @@ function qCard(id,onDone,label){
       wrap.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.a){x.classList.add("right");x.querySelector(".k").innerHTML=ic("check")}});
       if(!ok){b.classList.add("wrong");b.querySelector(".k").innerHTML=ic("x")}
       const fb=document.createElement("div");fb.className="fb "+(ok?"ok":"no");
-      fb.innerHTML=`<div class="fbi"><strong>${ok?"נכון":"לא בדיוק"}</strong><p>${exE(v.e)}</p></div>`;box.appendChild(fb);
+      fb.innerHTML=`<div class="fbi"><strong>${ok?"נכון":"לא בדיוק"}</strong><p>${esc(v.e)}</p></div>`;box.appendChild(fb);
       const nx=document.createElement("button");nx.className="primary next";nx.innerHTML=`<span>המשך</span>${ic("arrowL")}`;
       nx.onclick=()=>onDone(ok);box.appendChild(nx);nx.focus({preventScroll:true});setTimeout(()=>nx.scrollIntoView({block:"nearest",behavior:REDUCED?"auto":"smooth"}),120);
     };wrap.appendChild(b)});
@@ -913,7 +913,7 @@ function checkBox(t,bi){
         wrap.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.a){x.classList.add("right");x.querySelector(".k").innerHTML=ic("check")}});
         if(!ok){b.classList.add("wrong");b.querySelector(".k").innerHTML=ic("x")}
         const fb=document.createElement("div");fb.className="fb "+(ok?"ok":"no");
-        fb.innerHTML=`<div class="fbi"><strong>${ok?"נכון":"לא בדיוק"}</strong><p>${exE(v.e)}${ok?"":" כדאי לחזור לטקסט ולקרוא שוב."}</p></div>`;box.appendChild(fb);
+        fb.innerHTML=`<div class="fbi"><strong>${ok?"נכון":"לא בדיוק"}</strong><p>${esc(v.e)}${ok?"":" כדאי לחזור לטקסט ולקרוא שוב."}</p></div>`;box.appendChild(fb);
         if(i+1<list.length){const nx=document.createElement("button");nx.className="ghost";nx.innerHTML=`<span>לשאלה ${i+2}</span>${ic("arrowL")}`;
           nx.onclick=()=>{const y=scrollY;showQ(i+1);scrollTo(0,y)};box.appendChild(nx)}
         else{const d=document.createElement("p");d.className="cknote";const r=(S.ck[key]||[]).filter(Boolean).length;d.textContent=`סיימתם את בדיקת ההבנה של הקטע: ${r} מתוך ${list.length} נכון.`;box.appendChild(d)}
@@ -998,7 +998,7 @@ function grade(items){
     c.innerHTML=`<span class="eyebrow">${esc(t.title)}</span><div class="qtext">${esc(it.v.q)}</div>${acrNote(it.v.q,it.v.a,it.pick,it.v.e)}
      <div class="opt wrong" aria-disabled="true"><span class="k">${ic("x")}</span><span class="ot"><b>התשובה שלך:</b> ${esc(it.pick)}</span></div>
      <div class="opt right" aria-disabled="true"><span class="k">${ic("check")}</span><span class="ot"><b>התשובה הנכונה:</b> ${esc(it.v.a)}</span></div>
-     <div class="fb no"><div class="fbi"><strong>למה?</strong><p>${exE(it.v.e)}</p></div></div>
+     <div class="fb no"><div class="fbi"><strong>למה?</strong><p>${esc(it.v.e)}</p></div></div>
      <div class="row"><button class="go">${ic("book")}<span>חזרה על הנושא: ${esc(t.title)}</span></button></div>`;
     c.querySelector(".go").onclick=()=>topic(ti,0,"fwd");wl.appendChild(c)});
   app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");app.querySelector("#again").onclick=exam;
@@ -1180,6 +1180,20 @@ const TERM_BLOCKS=deriveTerms();
 const DECK=CONFIG.noCards?[]:typeof CARDS!=="undefined"&&CARDS.length?CARDS:autoCards(TERM_BLOCKS);
 const MAPSET=CONFIG.noMaps?[]:(typeof MAPS!=="undefined"?MAPS:[]).concat([autoMap(TERM_BLOCKS)].filter(Boolean));
 const _h=location.hash;if(_h)history.replaceState(null,"",location.pathname+location.search);if(_h==="#abs"&&typeof SUM!=="undefined"&&SUM.includes('id="abs"'))absView();else if(_h.startsWith("#sum")&&typeof SUM!=="undefined")summary(+_h.slice(5)||0);else if(_h.startsWith("#topic-")&&T[+_h.slice(7)-1])topic(+_h.slice(7)-1,0);else if(_h==="#quiz")exam();else if(_h==="#cards"&&DECK.length)flashcards();else if(_h==="#map"&&MAPSET.length)mindmap(0);else if(_h==="#pod"&&CONFIG.podcast){home();const pb=document.querySelector("#pod");if(pb)pb.click()}else home();
+
+/* slide mentions anywhere in the module become links to the slide image (CONFIG.slideLinks) */
+(()=>{const L=(typeof CONFIG!=="undefined"&&CONFIG.slideLinks)||null;if(!L||!app)return;
+const RE=/שק(?:ף|פים)\s+((?:\d+\s*(?:,|–|-|ו־|ו)\s*)*\d+)/g;
+const mk=n=>{const a=document.createElement("a");a.className="slink";a.href=`https://drive.google.com/file/d/${L[n]}/view`;a.target="_blank";a.rel="noopener";a.textContent=n+" ↗";return a};
+const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>{if(!t.nodeValue.includes("שק"))return 2;let p=t.parentNode;while(p&&p!==root.parentNode){if(p.nodeType===1&&(p.tagName==="A"||p.tagName==="SCRIPT"||p.tagName==="STYLE"||p.tagName==="TEXT"||p.tagName==="tspan"||p.namespaceURI==="http://www.w3.org/2000/svg"))return 2;p=p.parentNode}return 1}});
+ const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ for(const t of ns){const s=t.nodeValue;RE.lastIndex=0;if(!RE.test(s))continue;RE.lastIndex=0;const f=document.createDocumentFragment();let last=0,m;
+  while((m=RE.exec(s))){const pre=s.slice(last,m.index);if(pre)f.appendChild(document.createTextNode(pre));
+   if(/^\d+$/.test(m[1])&&L[m[1]]){const a=mk(m[1]);a.textContent=m[0]+" ↗";f.appendChild(a);last=m.index+m[0].length;continue}const head=m[0].slice(0,m[0].length-m[1].length);f.appendChild(document.createTextNode(head));
+   m[1].split(/(\d+)/).forEach(x=>{if(/^\d+$/.test(x)&&L[x])f.appendChild(mk(x));else if(x)f.appendChild(document.createTextNode(x))});last=m.index+m[0].length}
+  if(last<s.length)f.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(f,t)}};
+let q=0;const run=()=>{q=0;mo.disconnect();fix(app);mo.observe(app,{childList:true,subtree:true,characterData:true})};
+const mo=new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)});run()})();
 </script>
 <script src="../_engine/ai-config.js"></script><script src="../_engine/ai.js"></script>
 </body>
