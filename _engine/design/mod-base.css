@@ -371,3 +371,5 @@ svg text{font-family:var(--body)}
   .fb{animation:open var(--dur-l) var(--ease) both}
   .next{animation:rise var(--dur) var(--ease) .12s both}
 }
+.slink{display:inline-block;padding:1px 9px;margin:0 2px;border-radius:999px;border:1px solid var(--accent,currentColor);color:var(--accent,inherit);font-weight:700;text-decoration:none;white-space:nowrap}
+.slink:hover,.slink:focus-visible{background:color-mix(in srgb,var(--accent,#0a7) 12%,transparent)}

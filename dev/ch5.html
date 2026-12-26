@@ -382,6 +382,8 @@ svg text{font-family:var(--body)}
   .fb{animation:open var(--dur-l) var(--ease) both}
   .next{animation:rise var(--dur) var(--ease) .12s both}
 }
+.slink{display:inline-block;padding:1px 9px;margin:0 2px;border-radius:999px;border:1px solid var(--accent,currentColor);color:var(--accent,inherit);font-weight:700;text-decoration:none;white-space:nowrap}
+.slink:hover,.slink:focus-visible{background:color-mix(in srgb,var(--accent,#0a7) 12%,transparent)}
 
 /* Style 3 · צבעוני: the original course colours, carried with confidence; soft depth and springy motion */
 :root{
@@ -906,6 +908,7 @@ const SUM=`<h2>סיכום: פרק 5 - למידה, התפתחות מוטורית 
 <li><b>מערכות דינמיות</b>, לא לוח זמנים גנטי: אין סדר אחד קבוע לכולם.</li>
 <li><b>תינוק בן 3 שבועות מעדיף משבצות גדולות</b> בגלל ראייה מטושטשת (ניגוד), לא כי הוא ״לא אוהב מורכבות״.</li>
 </ul></div>`;
+const exE=t=>{const h=esc(t),L=(typeof CONFIG!=="undefined"&&CONFIG.slideLinks)||null;return L?h.replace(/שקף (\d+)/g,(m,n)=>L[n]?`<a class="slink" href="https://drive.google.com/file/d/${L[n]}/view" target="_blank" rel="noopener">שקף ${n} ↗</a>`:m):h};
 Object.assign(I,{
  headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="1.8"/><rect x="16.5" y="14" width="5" height="7" rx="1.8"/>',
  play:'<path d="M8 5.5v13l11-6.5z"/>',
@@ -973,7 +976,7 @@ function qCard(id,onDone,label){
       wrap.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.a){x.classList.add("right");x.querySelector(".k").innerHTML=ic("check")}});
       if(!ok){b.classList.add("wrong");b.querySelector(".k").innerHTML=ic("x")}
       const fb=document.createElement("div");fb.className="fb "+(ok?"ok":"no");
-      fb.innerHTML=`<div class="fbi"><strong>${ok?"נכון":"לא בדיוק"}</strong><p>${esc(v.e)}</p></div>`;box.appendChild(fb);
+      fb.innerHTML=`<div class="fbi"><strong>${ok?"נכון":"לא בדיוק"}</strong><p>${exE(v.e)}</p></div>`;box.appendChild(fb);
       const nx=document.createElement("button");nx.className="primary next";nx.innerHTML=`<span>המשך</span>${ic("arrowL")}`;
       nx.onclick=()=>onDone(ok);box.appendChild(nx);nx.focus({preventScroll:true});setTimeout(()=>nx.scrollIntoView({block:"nearest",behavior:REDUCED?"auto":"smooth"}),120);
     };wrap.appendChild(b)});
@@ -1115,7 +1118,7 @@ function checkBox(t,bi){
         wrap.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.a){x.classList.add("right");x.querySelector(".k").innerHTML=ic("check")}});
         if(!ok){b.classList.add("wrong");b.querySelector(".k").innerHTML=ic("x")}
         const fb=document.createElement("div");fb.className="fb "+(ok?"ok":"no");
-        fb.innerHTML=`<div class="fbi"><strong>${ok?"נכון":"לא בדיוק"}</strong><p>${esc(v.e)}${ok?"":" כדאי לחזור לטקסט ולקרוא שוב."}</p></div>`;box.appendChild(fb);
+        fb.innerHTML=`<div class="fbi"><strong>${ok?"נכון":"לא בדיוק"}</strong><p>${exE(v.e)}${ok?"":" כדאי לחזור לטקסט ולקרוא שוב."}</p></div>`;box.appendChild(fb);
         if(i+1<list.length){const nx=document.createElement("button");nx.className="ghost";nx.innerHTML=`<span>לשאלה ${i+2}</span>${ic("arrowL")}`;
           nx.onclick=()=>{const y=scrollY;showQ(i+1);scrollTo(0,y)};box.appendChild(nx)}
         else{const d=document.createElement("p");d.className="cknote";const r=(S.ck[key]||[]).filter(Boolean).length;d.textContent=`סיימתם את בדיקת ההבנה של הקטע: ${r} מתוך ${list.length} נכון.`;box.appendChild(d)}
@@ -1200,7 +1203,7 @@ function grade(items){
     c.innerHTML=`<span class="eyebrow">${esc(t.title)}</span><div class="qtext">${esc(it.v.q)}</div>${acrNote(it.v.q,it.v.a,it.pick,it.v.e)}
      <div class="opt wrong" aria-disabled="true"><span class="k">${ic("x")}</span><span class="ot"><b>התשובה שלך:</b> ${esc(it.pick)}</span></div>
      <div class="opt right" aria-disabled="true"><span class="k">${ic("check")}</span><span class="ot"><b>התשובה הנכונה:</b> ${esc(it.v.a)}</span></div>
-     <div class="fb no"><div class="fbi"><strong>למה?</strong><p>${esc(it.v.e)}</p></div></div>
+     <div class="fb no"><div class="fbi"><strong>למה?</strong><p>${exE(it.v.e)}</p></div></div>
      <div class="row"><button class="go">${ic("book")}<span>חזרה על הנושא: ${esc(t.title)}</span></button></div>`;
     c.querySelector(".go").onclick=()=>topic(ti,0,"fwd");wl.appendChild(c)});
   app.querySelector("#back").onclick=()=>home("back");app.querySelector("#hm").onclick=()=>home("back");app.querySelector("#again").onclick=exam;
