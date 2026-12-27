@@ -100,6 +100,7 @@ const COURSES=[
   {cat:"s",title:"דף הנוסחאות, מוסבר",sub:"כל נוסחה: מתי משתמשים ודוגמה",href:"stat/formulas.html",key:"lomda-stat-formulas",total:9,ord:0,when:"דף נוסחאות"},
  ]},
  {id:"econ",name:"מבוא למיקרו כלכלה",tag:"מנהל עסקים",items:[
+  {cat:"s",title:"עלויות הייצור",sub:"שיעור 9 · FC, VC, ממוצעים, עלות שולית",href:"econ/lec9.html",key:"lomda-econ-lec9",total:8,ord:7,when:"שיעור 9"},
   {cat:"s",title:"מבחן תרגול 3",sub:"שיעורים 7-8 · הקצאה, שכר ורווח",href:"econ/exam3.html",key:"lomda-econ-exam3",total:6,ord:9,when:"מבחן תרגול"},
   {cat:"s",title:"מבחן תרגול 2",sub:"שיעורים 5-6 · גורמי ייצור וסחר",href:"econ/exam2.html",key:"lomda-econ-exam2",total:6,ord:8,when:"מבחן תרגול"},
   {cat:"s",title:"מבחן תרגול 1",sub:"שיעורים 1-4 · עקומה, עלויות, עובדים",href:"econ/exam1.html",key:"lomda-econ-exam1",total:6,ord:7,when:"מבחן תרגול"},
