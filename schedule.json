@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-27",
  "note": "cancellations: status=בוטל; postponed: status=נדחה + newDate (YYYY-MM-DD)",
  "lessons": [
   {
@@ -862,9 +862,9 @@
    "mods": [
     "lomda-mgmt-ch9"
    ],
-   "status": "",
+   "status": "בוטל",
    "newDate": "",
-   "note": "תאריך משוער - הסילבוס לא נותן תאריכים",
+   "note": "הודעת הפקולטה 27/12 - השיעור בוטל",
    "est": true
   },
   {
